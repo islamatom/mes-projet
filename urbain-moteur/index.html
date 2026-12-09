@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Urbain Moteur · Garage, entretien et réparation</title>
+<meta name="description" content="Urbain Moteur : entretien, réparation, diagnostic, toutes marques. Prenez RDV en ligne en 30 secondes.">
+<meta property="og:title" content="Urbain Moteur · Votre garage">
+<meta property="og:description" content="Entretien, réparation, diagnostic. Prenez RDV en ligne en 30 secondes.">
+<meta property="og:image" content="https://islamatom.github.io/mes-projet/urbain-moteur/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1114">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1114;--card:#181b20;--card2:#20242b;--ink:#f3f4f6;--soft:#9aa1ab;--line:#2a2f37;--acc:#ff6a1a;--acc2:#ffb380;--ok:#22c55e;--red:#ef4444}
+body.jour{--bg:#f4f5f7;--card:#ffffff;--card2:#eef0f3;--ink:#111318;--soft:#5d6470;--line:#e2e5ea;--acc:#f05a0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.titre{font-family:Anton,sans-serif;font-size:clamp(32px,8vw,54px);line-height:1;letter-spacing:1px;text-transform:uppercase}
+.titre em{font-style:normal;color:var(--acc)}
+.eti{display:inline-block;color:var(--acc);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.sous{color:var(--soft);margin:10px 0 26px}
+section.s{padding:60px 0}
+/* barre */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque img{width:40px;height:40px;border-radius:10px}
+.marque b{font-family:Anton;font-size:20px;letter-spacing:1px;line-height:1}
+.marque b span{display:block;color:var(--acc);font-size:14px;letter-spacing:4px}
+.rond{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;cursor:pointer;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:14px;border:0;font:600 15px Poppins;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.b1{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px var(--acc)}
+.b2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+/* hero */
+.hero{position:relative;padding:34px 0 40px;overflow:hidden}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:30px;font-size:13px;color:var(--soft);animation:monte .8s both}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+.hero h1{margin:16px 0 12px;animation:monte .8s .15s both}
+.hero p{color:var(--soft);max-width:520px;animation:monte .8s .3s both}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px;animation:monte .8s .45s both}
+.urg{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:600;font-size:14px;text-decoration:none;animation:monte .8s .6s both}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+/* voiture */
+.scene{position:relative;height:200px;margin-top:26px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.route{position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,var(--acc) 0 40px,transparent 40px 80px);opacity:.6;animation:route .6s linear infinite}
+@keyframes route{to{background-position:-80px 0}}
+.car{position:absolute;left:50%;bottom:26px;width:300px;transform:translateX(-50%);animation:roule 1.2s ease-in-out infinite}
+@keyframes roule{50%{transform:translateX(-50%) translateY(-2px)}}
+.car .roue{transform-box:fill-box;transform-origin:center;animation:tourne .5s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.car .phare{opacity:.35;transition:opacity .2s}
+.scene.on .car .phare{opacity:1}
+.scene.on .faisceau{opacity:.5}
+.faisceau{position:absolute;bottom:52px;left:calc(50% + 140px);width:160px;height:60px;background:linear-gradient(90deg,#ffd36b,transparent);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);opacity:0;transition:opacity .2s}
+.vitesse{position:absolute;left:8%;top:20px;font-size:12px;color:var(--soft)}
+.touche{position:absolute;right:6%;top:10px;font-size:12px;color:var(--soft);animation:flotte 2s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-6px)}}
+.fumee{position:absolute;bottom:40px;left:calc(50% - 160px);width:12px;height:12px;border-radius:50%;background:var(--soft);opacity:0;animation:fumee 1.2s linear infinite}
+.fumee:nth-of-type(2){animation-delay:.4s}.fumee:nth-of-type(3){animation-delay:.8s}
+@keyframes fumee{0%{opacity:.35;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-50px,-14px) scale(2)}}
+/* à propos */
+.ap{display:grid;gap:16px}
+@media(min-width:850px){.ap{grid-template-columns:1.2fr 1fr;align-items:start}}
+.ap .txt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;line-height:1.7;color:var(--soft)}
+.ap .txt b{color:var(--ink)}
+.res{display:grid;gap:10px}
+.res a{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;text-decoration:none;color:#fff;transition:transform .2s}
+.res a:active,.res a:hover{transform:translateY(-3px)}
+.res .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.res .nb{font-family:Anton;font-size:30px;letter-spacing:1px;line-height:1}
+.res small{opacity:.9}
+.res .go{margin-left:auto;font-size:22px}
+.insta{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af)}
+.tiktok{background:#000;box-shadow:inset 3px 0 0 #25f4ee,inset -3px 0 0 #fe2c55}
+.atouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.atout{background:var(--card2);border-radius:16px;padding:14px;font-size:13px;color:var(--soft)}
+.atout b{display:block;color:var(--ink);font-size:14px;margin:4px 0 2px}
+/* services */
+.servs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:850px){.servs{grid-template-columns:repeat(4,1fr)}}
+.serv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px;cursor:pointer;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+.serv:hover,.serv:active{transform:translateY(-4px);border-color:var(--acc)}
+.serv .ico{font-size:32px;display:block;margin-bottom:8px;transition:transform .4s}
+.serv:hover .ico{transform:rotate(-12deg) scale(1.15)}
+.serv h3{font-size:15px}
+.serv p{font-size:12.5px;color:var(--soft);margin-top:4px}
+.serv .rdv{font-size:12px;color:var(--acc);font-weight:600;margin-top:8px}
+/* étapes */
+.etapes{display:grid;gap:12px}
+@media(min-width:850px){.etapes{grid-template-columns:repeat(3,1fr)}}
+.etape{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px}
+.etape .n{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;font:22px Anton;display:grid;place-items:center;flex:none}
+.etape h3{font-size:16px}
+.etape p{font-size:13.5px;color:var(--soft);margin-top:4px}
+/* rdv */
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;max-width:640px}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.prog i.on{background:var(--acc)}
+.pas{display:none;animation:monte .4s both}
+.pas.on{display:block}
+.pas h3{font-size:18px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch{margin-bottom:12px}
+.ch label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:15px Poppins;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puces button{padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:500 13.5px Poppins;cursor:pointer}
+.puces button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.puces button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.jours{display:grid;grid-auto-flow:column;grid-auto-columns:64px;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.jours button{padding:10px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px Poppins;cursor:pointer;line-height:1.3}
+.jours button small{display:block;font-weight:400;color:var(--soft);font-size:11px}
+.jours button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.jours button.on small{color:#fff}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1}
+.urgbox{display:flex;gap:10px;align-items:center;margin:10px 0;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);font-size:13.5px;font-weight:600;cursor:pointer}
+.urgbox input{width:20px;height:20px;accent-color:var(--red)}
+.priv{font-size:12px;color:var(--soft);margin-top:10px}
+/* horaires */
+.hor{display:grid;gap:14px}
+@media(min-width:850px){.hor{grid-template-columns:1fr 1fr}}
+.hor .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.hor li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;list-style:none}
+.hor li.auj{color:var(--acc);font-weight:600}
+.carte{height:220px;border-radius:16px;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;position:relative;overflow:hidden}
+.carte .pin{font-size:40px;animation:flotte 1.6s ease-in-out infinite}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;text-align:center;color:var(--soft);font-size:13px}
+/* flottant */
+.flot{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:flex;gap:8px;justify-content:center;transition:transform .35s}
+.flot.cache{transform:translateY(120px)}
+.flot .btn{flex:1;max-width:340px;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rev.vu{opacity:1;transform:none}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.mod.ouv{display:flex}
+.mod .box{background:var(--card);border-radius:24px;padding:26px 20px;max-width:400px;width:100%;text-align:center;animation:monte .4s both}
+.mod .gros{font-size:50px}
+.mod h3{font-family:Anton;font-size:28px;letter-spacing:1px;margin:6px 0}
+.mod p{color:var(--soft);font-size:14px}
+.recap{text-align:left;background:var(--card2);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.7}
+.badge{position:fixed;top:72px;right:10px;z-index:40;background:var(--acc);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="badge">Aperçu</div>
+
+<header><div class="wrap bar">
+ <a class="marque" href="#top"><img src="img/icone-192.png" alt=""><b>URBAIN<span>MOTEUR</span></b></a>
+ <button class="rond" id="mode" aria-label="Mode jour / nuit">☀️</button>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <span class="tag"><i></i> Garage · Sur rendez-vous · Toutes marques</span>
+ <h1 class="titre">Votre voiture<br>entre de <em>bonnes mains</em></h1>
+ <p>Entretien, réparation, diagnostic : on s'occupe de votre voiture de A à Z. Réservez en ligne en 30 secondes, sans appeler.</p>
+ <div class="btns">
+  <a class="btn b1" href="#rdv">📅 Prendre un RDV</a>
+  <a class="btn b2" href="#services">🔧 Nos services</a>
+ </div>
+ <a class="urg" href="#rdv" onclick="urgence()">🚨 En panne ? Demande d'urgence pour aujourd'hui →</a>
+ <div class="scene" id="scene">
+  <span class="touche">👆 Touchez la voiture</span>
+  <span class="fumee"></span><span class="fumee"></span><span class="fumee"></span>
+  <div class="faisceau"></div>
+  <svg class="car" viewBox="0 0 300 110">
+   <path d="M20 78 L28 52 Q34 40 52 38 L95 34 L128 12 Q138 6 152 6 L205 6 Q222 6 234 18 L258 38 L278 44 Q292 48 292 62 L292 80 Q292 86 286 86 L18 86 Q12 86 14 80 Z" fill="var(--acc)"/>
+   <path d="M108 36 L136 16 Q142 12 150 12 L178 12 L178 36 Z" fill="#cfe7ff" opacity=".85"/>
+   <path d="M186 12 L206 12 Q218 12 226 22 L240 36 L186 36 Z" fill="#cfe7ff" opacity=".85"/>
+   <rect x="182" y="12" width="4" height="24" fill="var(--acc)"/>
+   <rect x="150" y="44" width="16" height="4" rx="2" fill="#0f1114" opacity=".4"/>
+   <rect x="214" y="44" width="16" height="4" rx="2" fill="#0f1114" opacity=".4"/>
+   <path class="phare" d="M276 50 L290 54 L290 62 L274 60 Z" fill="#ffe08a"/>
+   <rect x="14" y="56" width="10" height="8" rx="2" fill="#ff3b3b"/>
+   <g class="roue"><circle cx="70" cy="86" r="20" fill="#111"/><circle cx="70" cy="86" r="10" fill="#bbb"/><rect x="68" y="72" width="4" height="28" fill="#777"/><rect x="56" y="84" width="28" height="4" fill="#777"/></g>
+   <g class="roue"><circle cx="236" cy="86" r="20" fill="#111"/><circle cx="236" cy="86" r="10" fill="#bbb"/><rect x="234" y="72" width="4" height="28" fill="#777"/><rect x="222" y="84" width="28" height="4" fill="#777"/></g>
+  </svg>
+  <div class="route"></div>
+ </div>
+</div></div>
+
+<section class="s" id="apropos"><div class="wrap">
+ <span class="eti rev">À propos</span>
+ <h2 class="titre rev">Urbain <em>Moteur</em></h2>
+ <p class="sous rev">Motivés et motivants : un garage où l'on vous parle franchement.</p>
+ <div class="ap">
+  <div class="txt rev">
+   Chez <b>Urbain Moteur</b>, on s'occupe de votre voiture comme si c'était la nôtre : <b>entretien</b>, <b>freins</b>, <b>diagnostic</b>, <b>embrayage</b>, <b>climatisation</b>, <b>batterie</b>… Toutes marques, essence, diesel et hybride.<br><br>
+   Un prix clair avant chaque intervention, pas de mauvaise surprise, et un SMS dès que votre voiture est prête.
+   <div class="atouts">
+    <div class="atout">🚘<b>Toutes marques</b>Essence, diesel, hybride</div>
+    <div class="atout">💬<b>Devis clair</b>Prix annoncé avant les travaux</div>
+    <div class="atout">📱<b>SMS quand c'est prêt</b>Vous n'avez pas à appeler</div>
+    <div class="atout">📅<b>Sans attente</b>Pris en charge à l'heure</div>
+   </div>
+  </div>
+  <div class="res">
+   <a class="insta rev" href="https://www.instagram.com/rabah_elkhalwi.dz/" target="_blank"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span><span><span class="nb" data-c="229" data-u=" k">229 k</span><br><small>abonnés sur Instagram</small></span><span class="go">›</span></a>
+   <a class="tiktok rev" href="https://www.tiktok.com/@rabah.khalwi.dz" target="_blank"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></svg></span><span><span class="nb" data-c="2.6" data-u=" M">2,6 M</span><br><small>abonnés sur TikTok · 38,8 M j'aime</small></span><span class="go">›</span></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="services" style="padding-top:20px"><div class="wrap">
+ <span class="eti rev">Atelier</span>
+ <h2 class="titre rev">Ce qu'on fait <em>pour vous</em></h2>
+ <p class="sous rev">Touchez un service pour prendre RDV directement.</p>
+ <div class="servs" id="servs"></div>
+</div></section>
+
+<section class="s" id="comment" style="padding-top:20px"><div class="wrap">
+ <span class="eti rev">Simple comme bonjour</span>
+ <h2 class="titre rev">Comment ça <em>marche</em> ?</h2>
+ <p class="sous rev"></p>
+ <div class="etapes">
+  <div class="etape rev"><div class="n">1</div><div><h3>Choisissez le service</h3><p>Vidange, freins, diagnostic… ou expliquez simplement votre problème.</p></div></div>
+  <div class="etape rev"><div class="n">2</div><div><h3>Choisissez l'heure</h3><p>Seuls les créneaux libres sont affichés. Pas besoin d'appeler.</p></div></div>
+  <div class="etape rev"><div class="n">3</div><div><h3>Le garage valide</h3><p>Vous recevez un SMS de confirmation, puis un SMS dès que votre voiture est prête.</p></div></div>
+ </div>
+</div></section>
+
+<section class="s" id="rdv"><div class="wrap">
+ <span class="eti rev">Rendez-vous</span>
+ <h2 class="titre rev">Réservez votre <em>passage</em></h2>
+ <p class="sous rev">3 petites étapes, et votre demande arrive directement au garage.</p>
+ <form class="form rev" id="f" onsubmit="return envoyer(event)">
+  <div class="prog"><i class="on"></i><i></i><i></i></div>
+
+  <div class="pas on" data-p="0">
+   <h3>👤 Vos coordonnées</h3>
+   <div class="g2"><div class="ch"><label>Prénom *</label><input id="prenom" required></div><div class="ch"><label>Nom *</label><input id="nom" required></div></div>
+   <div class="ch"><label>Téléphone *</label><input id="tel" type="tel" placeholder="06 12 34 56 78" required></div>
+   <div class="ch"><label>E-mail *</label><input id="mail" type="email" placeholder="vous@email.fr" required></div>
+  </div>
+
+  <div class="pas" data-p="1">
+   <h3>🚗 Votre voiture</h3>
+   <div class="g2"><div class="ch"><label>Marque *</label><input id="marque" placeholder="Peugeot, Renault…" required></div><div class="ch"><label>Modèle *</label><input id="modele" placeholder="208, Clio…" required></div></div>
+   <div class="g2"><div class="ch"><label>Carburant *</label><select id="carbu"><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></div><div class="ch"><label>Année *</label><input id="annee" inputmode="numeric" placeholder="2018" required></div></div>
+   <div class="ch"><label>Plaque (facultatif)</label><input id="plaque" placeholder="AB-123-CD" style="text-transform:uppercase"></div>
+  </div>
+
+  <div class="pas" data-p="2">
+   <h3>📅 Votre besoin, le jour et l'heure</h3>
+   <div class="ch"><label>Pourquoi venez-vous ? *</label><div class="puces" id="besoin"></div></div>
+   <div class="ch"><textarea id="detail" rows="2" placeholder="Expliquez en quelques mots (bruit, voyant allumé…)"></textarea></div>
+   <label class="urgbox"><input type="checkbox" id="urg" onchange="majUrg()"> 🚨 Panne : demande d'urgence pour aujourd'hui</label>
+   <div id="choixDate">
+    <div class="ch"><label>Quel jour ? *</label><div class="jours" id="jours"></div></div>
+    <div class="ch"><label>Quelle heure ? *</label><div class="puces" id="heures"><span style="color:var(--soft);font-size:13px">Choisissez d'abord un jour</span></div></div>
+   </div>
+   <p class="priv">🔒 Vos données servent uniquement à gérer votre RDV et vos SMS (voiture prête, rappel la veille).</p>
+  </div>
+
+  <div class="nav">
+   <button type="button" class="btn b2" id="prec" onclick="aller(-1)" style="display:none">← Retour</button>
+   <button type="button" class="btn b1" id="suiv" onclick="aller(1)">Suivant →</button>
+  </div>
+ </form>
+</div></section>
+
+<section class="s" id="horaires" style="padding-top:20px"><div class="wrap">
+ <span class="eti rev">Horaires & accès</span>
+ <h2 class="titre rev">Nos <em>horaires</em></h2>
+ <p class="sous rev"></p>
+ <div class="hor">
+  <div class="box rev"><ul id="hor"></ul></div>
+  <div class="box rev"><div class="carte"><div><div class="pin">📍</div>Urbain Moteur<br><small>Adresse du garage à compléter</small><br><br><span class="btn b1" style="padding:10px 16px;font-size:13px">🧭 Itinéraire</span></div></div></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="img/icone-192.png" alt="" style="width:56px;margin:0 auto 10px;border-radius:14px;display:block">
+ <b style="font-family:Anton;letter-spacing:1px;color:var(--ink)">URBAIN MOTEUR</b><br>Garage · Entretien · Réparation · Diagnostic
+</div></footer>
+
+<div class="flot cache" id="flot"><a class="btn b1" href="#rdv">📅 Prendre un RDV</a></div>
+
+<div class="mod" id="mod"><div class="box">
+ <div class="gros">✅</div>
+ <h3>DEMANDE ENVOYÉE</h3>
+ <p>Merci <span id="mNom"></span> ! Le garage valide votre RDV et vous envoie un SMS de confirmation.</p>
+ <div class="recap" id="recap"></div>
+ <p>📱 Vous recevrez aussi un rappel la veille.</p>
+ <button class="btn b1" style="width:100%;margin-top:14px" onclick="document.getElementById('mod').classList.remove('ouv')">Parfait</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SERV=[['🛢️','Vidange & entretien','Huile, filtres, révision complète'],['🛑','Freins','Plaquettes, disques, liquide'],['💻','Diagnostic','Voyant allumé, perte de puissance'],['⚙️','Embrayage','Patinage, pédale dure, bruit'],['❄️','Climatisation','Recharge et contrôle'],['🔋','Batterie & électricité','Démarrage, alternateur'],['🔩','Suspension','Amortisseurs, rotules, silentblocs'],['⛓️','Distribution','Courroie, galets, pompe à eau']];
+$('servs').innerHTML=SERV.map((s,k)=>`<div class="serv rev" style="transition-delay:${k*50}ms" onclick="choisirServ('${s[1]}')"><span class="ico">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="rdv">Prendre RDV →</div></div>`).join('');
+const BES=SERV.map(s=>s[1]).concat(['Autre / je ne sais pas']);let besoin='',jour=null,heure='',pas=0;
+function puces(){$('besoin').innerHTML=BES.map(b=>`<button type="button" class="${b===besoin?'on':''}">${b}</button>`).join('')}
+$('besoin').onclick=e=>{if(e.target.tagName!=='BUTTON')return;besoin=e.target.textContent;puces()};puces();
+function choisirServ(n){besoin=n;puces();allerA(0);$('rdv').scrollIntoView({behavior:'smooth'})}
+// jours
+const J=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],M=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];const jours=[];
+for(let d=new Date(),i=0;jours.length<12;i++){const x=new Date(d);x.setDate(d.getDate()+i+1);if(x.getDay()!==0)jours.push(x)}
+$('jours').innerHTML=jours.map((x,k)=>`<button type="button" data-k="${k}">${J[x.getDay()]}<small>${x.getDate()} ${M[x.getMonth()]}</small></button>`).join('');
+$('jours').onclick=e=>{const b=e.target.closest('button');if(!b)return;jour=jours[b.dataset.k];heure='';[...$('jours').children].forEach(c=>c.classList.toggle('on',c===b));heures()};
+function heures(){const sam=jour.getDay()===6,H=sam?['09:00','10:00','11:00','12:00']:['08:30','09:30','10:30','11:30','14:00','15:00','16:00','17:00'];const seed=jour.getDate();
+$('heures').innerHTML=H.map((h,k)=>`<button type="button" ${(k*7+seed)%5===0?'disabled':''} class="${h===heure?'on':''}">${h}</button>`).join('')}
+$('heures').onclick=e=>{if(e.target.tagName!=='BUTTON'||e.target.disabled)return;heure=e.target.textContent;heures()};
+function urgence(){setTimeout(()=>{allerA(2);$('urg').checked=true;majUrg()},300)}
+function majUrg(){$('choixDate').style.display=$('urg').checked?'none':'block'}
+function allerA(p){pas=p;document.querySelectorAll('.pas').forEach(x=>x.classList.toggle('on',+x.dataset.p===p));document.querySelectorAll('.prog i').forEach((x,k)=>x.classList.toggle('on',k<=p));$('prec').style.display=p?'flex':'none';$('suiv').textContent=p===2?'Envoyer ma demande ✅':'Suivant →'}
+function valide(p){const ok=[...document.querySelectorAll(`.pas[data-p="${p}"] [required]`)].every(i=>i.reportValidity());if(!ok)return false;
+ if(p===2){if(!besoin){alert('Choisissez pourquoi vous venez 🙂');return false}if(!$('urg').checked&&(!jour||!heure)){alert('Choisissez un jour et une heure 🙂');return false}}return true}
+function aller(d){if(d>0&&!valide(pas))return;if(d>0&&pas===2)return envoyer();allerA(pas+d);$('rdv').scrollIntoView({behavior:'smooth'})}
+function envoyer(e){if(e)e.preventDefault();$('mNom').textContent=$('prenom').value;
+ const quand=$('urg').checked?'🚨 Urgence pour aujourd\'hui':`${J[jour.getDay()]} ${jour.getDate()} ${M[jour.getMonth()]} à ${heure}`;
+ $('recap').innerHTML=`🔧 <b>${besoin}</b><br>🚗 ${$('marque').value} ${$('modele').value} · ${$('carbu').value} · ${$('annee').value}<br>📅 ${quand}`;$('mod').classList.add('ouv');return false}
+// horaires
+const HOR=[['Lundi','8h30 – 12h · 13h30 – 18h'],['Mardi','8h30 – 12h · 13h30 – 18h'],['Mercredi','8h30 – 12h · 13h30 – 18h'],['Jeudi','8h30 – 12h · 13h30 – 18h'],['Vendredi','8h30 – 12h · 13h30 – 18h'],['Samedi','9h – 12h30'],['Dimanche','Fermé']];
+const auj=(new Date().getDay()+6)%7;$('hor').innerHTML=HOR.map((h,k)=>`<li class="${k===auj?'auj':''}"><span>${h[0]}${k===auj?' · aujourd\'hui':''}</span><span>${h[1]}</span></li>`).join('');
+// voiture
+$('scene').onclick=()=>{const s=$('scene');s.classList.add('on');setTimeout(()=>s.classList.remove('on'),220);setTimeout(()=>s.classList.add('on'),400);setTimeout(()=>s.classList.remove('on'),620)};
+// mode
+const md=$('mode');function setMode(j){document.body.classList.toggle('jour',j);md.textContent=j?'🌙':'☀️';try{localStorage.umJour=j?1:0}catch(e){}}
+try{setMode(localStorage.umJour==='1')}catch(e){}
+md.onclick=()=>setMode(!document.body.classList.contains('jour'));
+// apparitions + compteurs
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,fin=parseFloat(el.dataset.c),u=el.dataset.u,dec=fin<10?1:0,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=fin*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',')+u;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll('[data-c]').forEach(el=>cio.observe(el));
+const fl=$('flot');addEventListener('scroll',()=>{const r=$('rdv').getBoundingClientRect();fl.classList.toggle('cache',scrollY<400||(r.top<innerHeight&&r.bottom>0))},{passive:true});
+</script>
+</body>
+</html>
