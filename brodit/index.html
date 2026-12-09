@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brod'it · Broderie personnalisée en Algérie</title>
+<meta name="description" content="Une idée en tête ? Just Brod'it 🪡 Broderie personnalisée sur hoodies, t-shirts, pulls, tote bags… Livraison 58 wilayas.">
+<meta property="og:title" content="Brod'it · Broderie personnalisée">
+<meta property="og:description" content="Une idée en tête ? Just Brod'it 🪡 Livraison dans les 58 wilayas.">
+<meta property="og:image" content="https://islamatom.github.io/mes-projet/brodit/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fcf5e5">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf5e5;--card:#fffaf0;--ink:#1b1714;--soft:#6f655b;--line:#e9dcc3;--acc:#b8324a;--acc2:#e9a8b4;--green:#1f5a3d}
+body.nuit{--bg:#15120f;--card:#211c17;--ink:#f6ecd9;--soft:#b5a894;--line:#3a3128;--acc:#e5687f;--acc2:#7a3d48}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .5s,color .5s;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+h2{font-family:Fraunces,serif;font-size:clamp(28px,6vw,44px);line-height:1.1;margin-bottom:8px}
+.sous{color:var(--soft);margin-bottom:26px}
+.script{font-family:'Dancing Script',cursive;color:var(--acc)}
+/* barre */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px}
+.bar .logo{height:46px;border-radius:10px;mix-blend-mode:multiply}
+body.nuit .bar .logo,body.nuit .hero-logo{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.bar-d{display:flex;gap:8px;align-items:center}
+.rond{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;cursor:pointer;color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:40px;border:0;font:600 15px Poppins;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.b1{background:var(--ink);color:var(--bg)}
+.b2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.b1:hover{box-shadow:0 10px 30px -10px var(--ink)}
+/* hero */
+.hero{position:relative;padding:40px 0 50px;text-align:center;overflow:hidden}
+.hero-logo{width:min(330px,80vw);margin:0 auto;mix-blend-mode:multiply;animation:apparait 1.2s ease both}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(30px,8vw,58px);line-height:1.05;margin:6px 0 12px;animation:monte 1s .3s both}
+.hero p{color:var(--soft);max-width:520px;margin:0 auto 24px;animation:monte 1s .5s both}
+.hero .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:monte 1s .7s both}
+.fil{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;opacity:.55}
+.fil path{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:9 7;stroke-linecap:round;animation:couture 14s linear infinite}
+.bobine{position:absolute;font-size:30px;animation:flotte 6s ease-in-out infinite}
+@keyframes couture{to{stroke-dashoffset:-320}}
+@keyframes flotte{50%{transform:translateY(-16px) rotate(12deg)}}
+@keyframes apparait{from{opacity:0;transform:scale(.85);filter:blur(6px)}}
+@keyframes monte{from{opacity:0;transform:translateY(24px)}}
+.chiffres{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px;animation:monte 1s .9s both}
+.chip{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:30px;font-size:14px}
+.chip b{color:var(--acc)}
+/* créations */
+section{padding:56px 0}
+.galerie{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.galerie::-webkit-scrollbar{display:none}
+.galerie figure{scroll-snap-align:center;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--line)}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie figure:hover img{transform:scale(1.06)}
+.galerie figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,250,240,.92);color:#1b1714;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500}
+@media(min-width:800px){.galerie{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}}
+/* articles */
+.articles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:800px){.articles{grid-template-columns:repeat(4,1fr)}}
+.art{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;cursor:pointer;transition:transform .25s,border-color .25s}
+.art:hover,.art:active{transform:translateY(-4px);border-color:var(--acc)}
+.art .ico{font-size:38px;display:block;margin-bottom:6px;transition:transform .4s}
+.art:hover .ico{transform:rotate(-8deg) scale(1.15)}
+.art h3{font-size:15px;font-weight:600}
+.art .prix{color:var(--soft);font-size:13px;margin-top:4px}
+.art .prix b{color:var(--acc);font-size:16px}
+/* créateur */
+.atelier{display:grid;gap:22px}
+@media(min-width:850px){.atelier{grid-template-columns:1fr 1fr;align-items:start}.apercu{position:sticky;top:80px}}
+.apercu{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;text-align:center}
+.vet{position:relative;width:230px;height:250px;margin:6px auto 10px;transition:color .4s}
+.vet svg{width:100%;height:100%}
+.brod{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:120px;font-family:'Dancing Script',cursive;font-size:26px;line-height:1;text-align:center;word-break:break-word;transition:color .3s}
+.brod.serif{font-family:Fraunces,serif;font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.brod.ar{font-family:'Noto Naskh Arabic',serif;font-size:20px}
+.brod.pos-manche{left:16%;top:62%;width:50px;font-size:14px}
+.brod.pos-dos{top:38%}
+.tot{font-size:14px;color:var(--soft);margin-top:4px}
+.tot b{font-size:24px;color:var(--ink);font-family:Fraunces,serif}
+form .champ{margin-bottom:16px}
+form label.t{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px Poppins;outline:none;transition:border .2s}
+select:focus,input:focus,textarea:focus{border-color:var(--acc)}
+.pastilles{display:flex;gap:10px;flex-wrap:wrap}
+.past{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .2s}
+.past.on{box-shadow:0 0 0 2.5px var(--acc);transform:scale(1.12)}
+.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix button{padding:10px 14px;border-radius:30px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Poppins;cursor:pointer}
+.choix button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-idee{display:flex;align-items:center;gap:10px;padding:14px;border:1.5px dashed var(--line);border-radius:14px;cursor:pointer;color:var(--soft);font-size:14px}
+.note{font-size:13px;color:var(--soft);background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:14px;margin-bottom:16px}
+/* étapes */
+.etapes{display:grid;gap:12px}
+@media(min-width:800px){.etapes{grid-template-columns:repeat(3,1fr)}}
+.etape{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.etape .n{font-family:Fraunces,serif;font-size:40px;color:var(--acc);line-height:1}
+.etape h3{margin:6px 0 4px;font-size:17px}
+.etape p{color:var(--soft);font-size:14px}
+/* avis */
+.avis{display:grid;grid-auto-flow:column;grid-auto-columns:85%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+@media(min-width:800px){.avis{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}}
+.avi{scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.avi .et{color:#e0a400;letter-spacing:2px}
+.avi p{margin:8px 0;font-size:15px}
+.avi small{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:34px 0 100px;text-align:center;color:var(--soft);font-size:14px}
+footer .res{display:flex;gap:10px;justify-content:center;margin:14px 0}
+/* bouton flottant */
+.flot{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center;transition:transform .4s}
+.flot.cache{transform:translateY(120px)}
+.flot .btn{width:100%;max-width:420px;box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}
+/* révélation */
+.rev{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rev.vu{opacity:1;transform:none}
+/* modal */
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.mod.ouv{display:flex}
+.mod .box{background:var(--card);color:var(--ink);border-radius:26px;padding:28px 22px;max-width:400px;width:100%;text-align:center;animation:apparait .5s both}
+.mod .box .gros{font-size:52px}
+.mod h3{font-family:Fraunces,serif;font-size:26px;margin:6px 0}
+.mod p{color:var(--soft);font-size:14px;margin-bottom:6px}
+.recap{text-align:left;background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.7}
+.badge-apercu{position:fixed;top:70px;right:10px;z-index:40;background:var(--acc);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;opacity:.85}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="badge-apercu">Aperçu</div>
+
+<header><div class="wrap bar">
+ <img class="logo" src="img/logo.png" alt="Brod'it">
+ <div class="bar-d">
+  <a class="rond" href="https://www.instagram.com/broditstore/" target="_blank" aria-label="Instagram">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <button class="rond" id="mode" aria-label="Mode jour / nuit">🌙</button>
+ </div>
+</div></header>
+
+<div class="hero">
+ <svg class="fil" viewBox="0 0 400 600" preserveAspectRatio="none"><path d="M-10,90 C90,20 160,180 240,110 S380,40 420,140"/><path d="M-10,520 C80,440 170,600 260,520 S370,450 420,540"/></svg>
+ <span class="bobine" style="left:6%;top:18%">🧵</span>
+ <span class="bobine" style="right:7%;top:30%;animation-delay:-2s">🪡</span>
+ <span class="bobine" style="left:12%;bottom:12%;animation-delay:-4s">🧶</span>
+ <div class="wrap">
+  <img class="hero-logo" src="img/logo.png" alt="Brod'it">
+  <h1>Une idée en tête ?<br><span class="script">Just Brod'it</span></h1>
+  <p>Broderie personnalisée faite main, sur hoodies, pulls, t-shirts, tote bags… Ton prénom, ta date, ton dessin : on le brode pour toi.</p>
+  <div class="btns">
+   <a class="btn b1" href="#atelier">🪡 Créer ma broderie</a>
+   <a class="btn b2" href="#creations">Voir nos créations</a>
+  </div>
+  <div class="chiffres">
+   <span class="chip"><b>89 k</b> abonnés Insta</span>
+   <span class="chip">🇩🇿 <b>58</b> wilayas</span>
+   <span class="chip">🚚 Livraison <b>Yalidine</b></span>
+   <span class="chip">💵 Paiement à la livraison</span>
+  </div>
+ </div>
+</div>
+
+<section id="creations"><div class="wrap">
+ <h2 class="rev">Nos <span class="script">créations</span></h2>
+ <p class="sous rev">Chaque pièce est brodée avec amour, pour toi ou pour offrir.</p>
+ <div class="galerie rev">
+  <figure><img src="img/couple-hoodies.jpg" alt="Hoodies couple Husband Wife" loading="lazy"><figcaption>Couple · Husband & Wife 💍</figcaption></figure>
+  <figure><img src="img/algerie.jpg" alt="Broderie Algérie" loading="lazy"><figcaption>Fierté algérienne 🇩🇿</figcaption></figure>
+  <figure><img src="img/arabe-rose.jpg" alt="Broderie en arabe" loading="lazy"><figcaption>Calligraphie arabe 🤍</figcaption></figure>
+  <figure><img src="img/wife-husband.jpg" alt="Sweats Wife Husband" loading="lazy"><figcaption>Initiales sur la manche ♥</figcaption></figure>
+  <figure><img src="img/hug.jpg" alt="Hoodie message dans la capuche" loading="lazy"><figcaption>Message caché dans la capuche</figcaption></figure>
+  <figure><img src="img/hoodie-rouge.jpg" alt="Hoodie rouge brodé" loading="lazy"><figcaption>Ta phrase, ton style ❤️</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="articles"><div class="wrap">
+ <h2 class="rev">Choisis ton <span class="script">article</span></h2>
+ <p class="sous rev">Touche un article pour le personnaliser.</p>
+ <div class="articles" id="listeArt"></div>
+</div></section>
+
+<section id="atelier"><div class="wrap">
+ <h2 class="rev">L'atelier <span class="script">Brod'it</span></h2>
+ <p class="sous rev">Crée ta broderie et vois le résultat en direct.</p>
+ <div class="atelier">
+  <div class="apercu rev">
+   <div class="vet" id="vet">
+    <svg viewBox="0 0 200 220"><path id="forme" fill="currentColor" stroke="rgba(0,0,0,.15)" stroke-width="2" d=""/></svg>
+    <div class="brod" id="brod">Ton texte</div>
+   </div>
+   <div id="resArt" style="font-weight:600">Hoodie à capuche</div>
+   <div class="tot">À partir de <b id="prix">4 800</b> DA <br><small>+ livraison Yalidine selon ta wilaya</small></div>
+  </div>
+
+  <form id="fcmd" class="rev" onsubmit="return commander(event)">
+   <div class="champ"><label class="t">1. Article</label><select id="sArt"></select></div>
+   <div class="champ"><label class="t">2. Couleur de l'article</label><div class="pastilles" id="pVet"></div></div>
+   <div class="champ"><label class="t">3. Taille</label><div class="choix" id="cTaille"></div></div>
+   <div class="champ"><label class="t">4. Ce qu'on brode</label><input type="text" id="txt" maxlength="40" placeholder="Ex : Amina · Est. 2026 · حبيبتي"></div>
+   <div class="champ"><label class="t">5. Style d'écriture</label><div class="choix" id="cStyle"></div></div>
+   <div class="champ"><label class="t">6. Couleur du fil</label><div class="pastilles" id="pFil"></div></div>
+   <div class="champ"><label class="t">7. Emplacement</label><div class="choix" id="cPos"></div></div>
+   <div class="champ"><label class="photo-idee" for="idee">📷 <span id="ideeT">Tu as un dessin ou une photo d'idée ? Ajoute-la (facultatif)</span></label><input type="file" id="idee" accept="image/*" hidden></div>
+   <div class="champ"><label class="t">8. Tes coordonnées</label>
+    <div class="deux"><input type="text" id="nom" placeholder="Nom et prénom" required><input type="tel" id="tel" placeholder="Téléphone 05 / 06 / 07" required></div></div>
+   <div class="champ"><div class="deux"><select id="wil" required><option value="">Wilaya</option></select><input type="text" id="com" placeholder="Commune" required></div></div>
+   <div class="champ"><div class="choix" id="cLiv"></div></div>
+   <div class="note">💵 Tu paies à la livraison. Brod'it te contacte pour confirmer ta commande avant la broderie.</div>
+   <button class="btn b1" style="width:100%">Commander ma broderie 🪡</button>
+  </form>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="rev">Comment ça <span class="script">marche</span> ?</h2>
+ <p class="sous rev">Simple comme un point de croix.</p>
+ <div class="etapes">
+  <div class="etape rev"><div class="n">01</div><h3>Tu crées</h3><p>Choisis ton article, ta couleur et le texte ou le dessin à broder.</p></div>
+  <div class="etape rev"><div class="n">02</div><h3>On brode</h3><p>Brod'it confirme avec toi par téléphone, puis brode ta pièce avec soin.</p></div>
+  <div class="etape rev"><div class="n">03</div><h3>Tu reçois</h3><p>Livraison Yalidine dans les 58 wilayas. Tu paies à la réception.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="rev">Vos <span class="script">avis</span></h2>
+ <p class="sous rev">Merci, tout ça c'est grâce à vous 🫶</p>
+ <div class="avis rev">
+  <div class="avi"><div class="et">★★★★★</div><p>« Le hoodie couple est trop beau, mon mari a adoré ! La broderie est super propre. »</p><small>Sara · Alger</small></div>
+  <div class="avi"><div class="et">★★★★★</div><p>« Livrée en 3 jours à Oran, exactement comme je l'avais imaginé. »</p><small>Imane · Oran</small></div>
+  <div class="avi"><div class="et">★★★★★</div><p>« Cadeau parfait pour l'anniversaire de ma sœur, elle a pleuré 🥹 »</p><small>Lina · Constantine</small></div>
+ </div>
+ <p class="sous" style="font-size:12px;margin-top:10px">(Avis d'exemple pour l'aperçu : on mettra les vrais feedbacks de tes clientes.)</p>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="img/logo.png" alt="Brod'it" style="width:120px;margin:auto;border-radius:12px">
+ <div class="res">
+  <a class="rond" href="https://www.instagram.com/broditstore/" target="_blank" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="rond" href="https://www.tiktok.com/@broditstore" target="_blank" aria-label="TikTok">♪</a>
+ </div>
+ Broderie personnalisée · Algérie 🇩🇿 · Worldwide shipping 🌎
+</div></footer>
+
+<div class="flot cache" id="flot"><a class="btn b1" href="#atelier">🪡 Créer ma broderie</a></div>
+
+<div class="mod" id="mod"><div class="box">
+ <div class="gros">🪡</div>
+ <h3>Merci <span id="mNom"></span> !</h3>
+ <p>Ta commande est bien envoyée à Brod'it.</p>
+ <div class="recap" id="recap"></div>
+ <p>On t'appelle très vite pour confirmer. Paiement à la livraison.</p>
+ <button class="btn b1" style="width:100%;margin-top:10px" onclick="document.getElementById('mod').classList.remove('ouv')">Super !</button>
+</div></div>
+
+<script>
+const ARTS=[
+ {id:'hoodie',n:'Hoodie à capuche',p:4800,i:'🧥',f:'hood'},
+ {id:'sweat',n:'Hoodie sans capuche',p:4800,i:'👚',f:'sweat'},
+ {id:'zip',n:'Zipper',p:4500,i:'🧥',f:'hood'},
+ {id:'tshirt',n:'T-shirt',p:3800,i:'👕',f:'tee'},
+ {id:'polo',n:'Polo',p:4000,i:'👔',f:'tee'},
+ {id:'tote',n:'Tote bag',p:1700,i:'👜',f:'tote'},
+ {id:'tablier',n:'Tablier',p:3000,i:'🍳',f:'apron'},
+ {id:'sac',n:'Sac à dos',p:3200,i:'🎒',f:'bag'}];
+const FORMES={
+ hood:'M70 30 Q100 5 130 30 L165 45 L195 120 L170 130 L160 95 L160 210 L40 210 L40 95 L30 130 L5 120 L35 45 Z',
+ sweat:'M75 30 Q100 45 125 30 L165 45 L195 120 L170 130 L160 95 L160 210 L40 210 L40 95 L30 130 L5 120 L35 45 Z',
+ tee:'M75 25 Q100 45 125 25 L170 45 L195 85 L165 100 L158 85 L158 210 L42 210 L42 85 L35 100 L5 85 L30 45 Z',
+ tote:'M70 60 Q70 15 100 15 Q130 15 130 60 L120 60 Q120 28 100 28 Q80 28 80 60 Z M35 60 L165 60 L170 210 L30 210 Z',
+ apron:'M70 10 L130 10 L130 60 L175 75 L165 210 L35 210 L25 75 L70 60 Z',
+ bag:'M50 50 Q50 15 100 15 Q150 15 150 50 L160 200 Q160 212 148 212 L52 212 Q40 212 40 200 Z'};
+const VET=[['Crème','#f3ead6'],['Blanc','#fbfbf8'],['Noir','#1d1d1d'],['Rose','#f4c2cc'],['Vert','#1f5a3d'],['Beige','#d9c7a3'],['Gris','#9b9b9b'],['Rouge','#b3202f'],['Bleu nuit','#1e2a4a']];
+const FIL=[['Blanc','#ffffff'],['Noir','#141414'],['Rouge','#c1121f'],['Rose','#e75480'],['Vert','#2d6a4f'],['Or','#c9a227'],['Bleu','#2c5aa0'],['Bordeaux','#7b1e3a']];
+const TAILLES=['S','M','L','XL','XXL'],STYLES=[['Manuscrit','script'],['Majuscules','serif'],['Arabe','ar']],POS=[['Poitrine','poitrine'],['Manche','manche'],['Dos','dos']],LIV=[['🏠 À domicile','domicile'],['📦 Stop desk Yalidine','stopdesk']];
+const W='Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M\'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M\'Ghair,El Meniaa'.split(',');
+const S={art:ARTS[0],vet:VET[0],fil:FIL[1],taille:'M',style:'script',pos:'poitrine',liv:'domicile'};
+const $=id=>document.getElementById(id);
+// articles
+$('listeArt').innerHTML=ARTS.map((a,k)=>`<div class="art rev" style="transition-delay:${k*60}ms" onclick="choisir('${a.id}')"><span class="ico">${a.i}</span><h3>${a.n}</h3><div class="prix">à partir de<br><b>${a.p.toLocaleString('fr-FR')} DA</b></div></div>`).join('');
+$('sArt').innerHTML=ARTS.map(a=>`<option value="${a.id}">${a.n} · dès ${a.p.toLocaleString('fr-FR')} DA</option>`).join('');
+$('wil').innerHTML+=W.map((w,k)=>`<option>${String(k+1).padStart(2,'0')} · ${w}</option>`).join('');
+function pastilles(el,list,key){$(el).innerHTML=list.map((c,k)=>`<span class="past${S[key]===c?' on':''}" title="${c[0]}" style="background:${c[1]}" data-k="${k}"></span>`).join('');$(el).onclick=e=>{const k=e.target.dataset.k;if(k==null)return;S[key]=list[k];pastilles(el,list,key);maj()}}
+function choix(el,list,key){$(el).innerHTML=list.map(c=>{const[v,l]=Array.isArray(c)?[c[1],c[0]]:[c,c];return `<button type="button" class="${S[key]===v?'on':''}" data-v="${v}">${l}</button>`}).join('');$(el).onclick=e=>{const v=e.target.dataset.v;if(!v)return;S[key]=v;choix(el,list,key);maj()}}
+pastilles('pVet',VET,'vet');pastilles('pFil',FIL,'fil');choix('cTaille',TAILLES,'taille');choix('cStyle',STYLES,'style');choix('cPos',POS,'pos');choix('cLiv',LIV,'liv');
+function maj(){const a=S.art;$('forme').setAttribute('d',FORMES[a.f]);$('vet').style.color=S.vet[1];const b=$('brod');b.textContent=$('txt').value||'Ton texte';b.style.color=S.fil[1];b.className='brod '+(S.style==='script'?'':S.style)+(S.pos!=='poitrine'?' pos-'+S.pos:'');$('resArt').textContent=a.n+' · '+S.vet[0];$('prix').textContent=a.p.toLocaleString('fr-FR');$('sArt').value=a.id}
+$('txt').oninput=maj;$('sArt').onchange=e=>{S.art=ARTS.find(a=>a.id===e.target.value);maj()};
+$('idee').onchange=e=>{if(e.target.files[0])$('ideeT').textContent='✅ '+e.target.files[0].name};
+function choisir(id){S.art=ARTS.find(a=>a.id===id);maj();$('atelier').scrollIntoView({behavior:'smooth'})}
+function commander(e){e.preventDefault();$('mNom').textContent=$('nom').value.split(' ')[0];$('recap').innerHTML=`<b>${S.art.n}</b> · ${S.vet[0]} · ${S.taille}<br>Broderie : « ${$('txt').value||'à définir avec Brod\'it'} » · fil ${S.fil[0].toLowerCase()} · ${S.pos}<br>${$('wil').value} · ${$('com').value} · ${S.liv==='domicile'?'à domicile':'stop desk'}<br>À partir de <b>${S.art.p.toLocaleString('fr-FR')} DA</b> + livraison`;$('mod').classList.add('ouv');return false}
+maj();
+// mode jour/nuit
+const md=$('mode');function setMode(n){document.body.classList.toggle('nuit',n);md.textContent=n?'☀️':'🌙';try{localStorage.brodNuit=n?1:0}catch(e){}}
+try{setMode(localStorage.brodNuit==='1')}catch(e){}
+md.onclick=()=>setMode(!document.body.classList.contains('nuit'));
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+// bouton flottant
+const fl=$('flot'),at=$('atelier');addEventListener('scroll',()=>{const r=at.getBoundingClientRect();fl.classList.toggle('cache',scrollY<400||(r.top<innerHeight&&r.bottom>0))},{passive:true});
+</script>
+</body>
+</html>
