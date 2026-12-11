@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aperçu Zéro Retard 1.4</title>
+<style>
+:root{--bg:#f4f4f8;--card:#fff;--tx:#17172b;--mu:#7a7a90;--ln:#ececf3;--ok:#22c55e}
+.dark{--bg:#0f0f17;--card:#1b1b28;--tx:#f2f2f8;--mu:#9a9ab0;--ln:#2a2a3a}
+*{box-sizing:border-box;margin:0;font-family:-apple-system,system-ui,sans-serif}
+body{background:#d9d9e3;display:flex;justify-content:center;padding:16px}
+.ph{width:375px;height:780px;background:var(--bg);color:var(--tx);border-radius:40px;overflow:hidden;position:relative;box-shadow:0 20px 60px #0004;border:10px solid #111}
+.scr{position:absolute;inset:0;overflow:auto;padding:54px 18px 90px;transition:.35s}
+.hide{opacity:0;pointer-events:none;transform:translateX(30px)}
+h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tg{border:0;background:var(--card);color:var(--tx);border-radius:20px;padding:6px 10px;font-size:16px}
+.bill{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px;margin:8px 0;animation:up .4s both}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:18px;position:relative;overflow:hidden;box-shadow:0 4px 10px #0002,inset 0 -2px 0 #0002}.ic:before{content:'';position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(#fff4,#fff0)}.ic svg{position:relative;filter:drop-shadow(0 1px 1px #0003)}
+.ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bi{flex:1;min-width:0}.bi b{display:block;font-size:15px}.bi small{color:var(--mu);font-size:12px}
+.pb{border:0;border-radius:14px;padding:10px 12px;font-weight:700;background:#ff5a3c;color:#fff;font-size:13px}
+.paid .pb{background:var(--ok)}
+.tag{font-size:11px;color:var(--ok);display:block;margin-top:2px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:78px;background:var(--card);display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--ln);z-index:5}
+.nav button{border:0;background:0;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button.on{color:#ff4d6d}.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;padding:22px 20px 30px;transform:translateY(110%);transition:.35s;z-index:20;box-shadow:0 -10px 40px #0003}
+.sheet.op{transform:none}.ov{position:absolute;inset:0;background:#0005;opacity:0;pointer-events:none;transition:.3s;z-index:19}.ov.op{opacity:1;pointer-events:auto}
+.opt{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--ln);border-radius:16px;margin:8px 0;cursor:pointer}
+.opt.sel{border-color:#ff4d6d;background:#ff4d6d14}
+.big{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#ff8a3c,#ff4d6d);color:#fff;margin-top:10px}
+.lnk{width:100%;border:0;background:0;color:var(--mu);padding:12px;font-size:15px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who div{background:var(--card);border-radius:18px;padding:18px 10px;text-align:center;font-weight:700;font-size:14px;border:2px solid transparent;cursor:pointer}
+.who div.sel{border-color:#ff4d6d}.who span{font-size:30px;display:block;margin-bottom:6px}
+.toast{position:absolute;top:12px;left:12px;right:12px;background:var(--card);border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0003;transform:translateY(-140%);transition:.4s;z-index:30;font-size:13px}
+.toast.op{transform:none}
+#splash{position:absolute;inset:0;background:linear-gradient(160deg,#ff8a3c,#ff4d6d 60%,#e83e8c);z-index:50;display:grid;place-items:center;transition:opacity .5s}
+#splash .lg{width:110px;height:110px;background:#fff;border-radius:30px;display:grid;place-items:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+#splash svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .6s forwards}
+#splash p{color:#fff;font-weight:800;font-size:24px;text-align:center;margin-top:14px;animation:up .5s .8s both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.pro{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:16px;padding:12px;margin:6px 0}
+.badge{font-size:11px;background:#5b4bff22;color:#7c6cff;border-radius:8px;padding:2px 6px;margin-left:4px}
+.note{background:#fff7d6;color:#6b5500;border-radius:12px;padding:10px;font-size:12px;margin-top:14px}
+</style></head><body>
+<div class="ph" id="ph">
+<div id="splash"><div><div class="lg"><svg width="64" height="64" viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="6" fill="#ff7a3c"/><path d="M22 33l8 8 14-16" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Zéro Retard</p></div></div>
+
+<!-- DÉMARRAGE (1re ouverture) -->
+<div id="ob" style="position:absolute;inset:0;background:var(--bg);z-index:40">
+ <div class="scr" id="ob1">
+  <div class="mu">Étape 1 sur 4</div><h1 style="margin:8px 0">Bienvenue 👋<br>Comment tu t'appelles ?</h1>
+  <input id="nm" placeholder="Ton prénom" style="width:100%;padding:16px;border-radius:16px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font-size:18px;margin-top:14px">
+  <button class="big" onclick="if(!nm.value.trim()){nm.focus();return}obGo(5)">Continuer</button>
+ </div>
+ <div class="scr hide" id="ob5">
+  <button class="lnk" style="width:auto;padding:0 0 10px;text-align:left" onclick="obGo(1)">← Retour</button><div class="mu">Étape 2 sur 4</div><h1 style="margin:8px 0">C'est pour quoi, <span class="nmx"></span> ?</h1>
+  <p class="mu">On adapte l'app pour toi.</p>
+  <div class="who" style="grid-template-columns:1fr;margin-top:16px">
+   <div onclick="usage('perso',this)" style="display:flex;align-items:center;gap:12px;padding:16px;text-align:left"><span style="margin:0;font-size:28px">🏠</span><div>Perso<br><small class="mu" style="font-weight:400">Les factures de la maison</small></div></div>
+   <div onclick="usage('pro',this)" style="display:flex;align-items:center;gap:12px;padding:16px;text-align:left"><span style="margin:0;font-size:28px">💼</span><div>Ma société<br><small class="mu" style="font-weight:400">Indépendant, entreprise</small></div></div>
+   <div onclick="usage('both',this)" style="display:flex;align-items:center;gap:12px;padding:16px;text-align:left"><span style="margin:0;font-size:28px">🏠💼</span><div>Les 2<br><small class="mu" style="font-weight:400">Perso et société, bien séparés</small></div></div>
+  </div>
+ </div>
+ <div class="scr hide" id="ob2">
+  <button class="lnk" style="width:auto;padding:0 0 10px;text-align:left" onclick="obGo(5)">← Retour</button><div class="mu">Étape 3 sur 4</div><h1 style="margin:8px 0">Salut <span id="nm2"></span> !<br>Tu gères les factures seul(e) ou avec quelqu'un ?</h1>
+  <div class="who" style="margin-top:16px;grid-template-columns:1fr">
+   <div onclick="pick(this);setTimeout(()=>obGo(3),300)" style="display:flex;align-items:center;gap:12px;padding:16px;text-align:left"><span style="margin:0;font-size:28px">🙋</span>Seul(e)<br><small class="mu" style="font-weight:400">Je m'occupe de tout</small></div>
+  </div>
+  <p class="mu" style="margin:16px 0 4px">Avec quelqu'un ? Il ou elle verra les mêmes factures et sera prévenu(e) quand tu paies.</p>
+  <div class="who" style="margin-top:8px">
+   <div onclick="pick(this)"><span>💑</span>Ma femme<br>Mon mari</div>
+   <div onclick="pick(this)"><span>👦</span>Mon fils<br>Ma fille</div>
+   <div onclick="pick(this)"><span>🤝</span>Mon meilleur ami<br>Ma meilleure amie</div>
+   <div onclick="pick(this)"><span>➕</span>Autre<br>&nbsp;</div>
+  </div>
+  <button class="big" onclick="obGo(3)">Inviter maintenant</button>
+  <button class="lnk" onclick="obGo(3)">Plus tard (dans Compte → Mon foyer)</button>
+  <p class="mu" style="text-align:center;font-size:12px">Seul(e) aujourd'hui ? Tu pourras inviter quelqu'un à tout moment.</p>
+ </div>
+ <div class="scr hide" id="ob3">
+  <button class="lnk" style="width:auto;padding:0 0 10px;text-align:left" onclick="obGo(2)">← Retour</button><div class="mu">Étape 4 sur 4</div><h1 style="margin:8px 0">Quelles factures tu paies chaque mois ?</h1>
+  <p class="mu">Touche celles que tu as. Le montant n'est pas obligatoire.</p>
+  <div id="fx" style="margin-top:12px"></div>
+  <button class="big" onclick="obEnd()">C'est parti 🚀</button>
+  <button class="lnk" onclick="obEnd()">Je les ajouterai plus tard</button>
+ </div>
+</div>
+
+<div class="toast" id="toast"><div class="ic" style="background:#22c55e;width:36px;height:36px">✓</div><div><b id="tt">Ma femme a payé Proximus</b><div class="mu" id="ts">45 € · preuve jointe 📷</div></div></div>
+
+<!-- ACCUEIL -->
+<div class="scr" id="s-home">
+ <div class="top"><div><div class="mu">Novembre 2026</div><h1>Mes factures</h1></div><button class="tg" onclick="ph.classList.toggle('dark')">☀/🌙</button></div>
+ <p class="mu" style="margin-top:6px">Touchez « Payer » quand c'est payé. C'est tout.</p>
+ <div id="list"></div>
+ <button class="big" onclick="notif()" style="background:#5b4bff">▶ Simuler : ma femme paie une facture</button>
+ <div class="note">Aperçu 1.4 — rien n'est envoyé. Clique partout pour tester.</div><button class="lnk" onclick="restart()">↺ Revoir le début</button>
+</div>
+
+<!-- FOYER -->
+<div class="scr hide" id="s-foyer">
+ <h1>Mon foyer</h1><p class="mu" style="margin:6px 0 14px">Invite quelqu'un qui vit avec toi. Vous voyez les mêmes factures, un seul abonnement.</p>
+ <div class="who" id="who">
+  <div onclick="pick(this,'Ma femme / Mon mari')"><span>💑</span>Ma femme<br>Mon mari</div>
+  <div onclick="pick(this,'Mon fils / Ma fille')"><span>👦</span>Mon fils<br>Ma fille</div>
+  <div onclick="pick(this,'Mon meilleur ami')"><span>🤝</span>Mon meilleur ami<br>Ma meilleure amie</div>
+  <div onclick="pick(this,prompt('Nom ?','Maman')||'Autre')"><span>➕</span>Ajouter<br>&nbsp;</div>
+ </div>
+ <button class="big" id="inv" onclick="this.textContent='✓ Invitation envoyée par WhatsApp / SMS'">Inviter</button>
+ <h2>Membres</h2>
+ <div class="pro"><span>👤 Moi</span><span class="mu">Paie l'abonnement</span></div>
+ <div class="pro"><span>💑 Ma femme</span><span class="mu" style="color:var(--ok)">Premium offert</span></div>
+</div>
+
+<!-- COMPTABLE -->
+<div class="scr hide" id="s-compta">
+ <h1>Pour mon comptable</h1><p class="mu" style="margin:6px 0 14px">Les factures marquées « Frais pro » 💼</p>
+ <div id="clist"></div>
+ <button class="big" onclick="this.textContent='✓ Envoyé à mon comptable (avec les photos)'">📧 Envoyer à mon comptable</button>
+ <div class="note">L'app prépare la liste ; c'est le comptable qui fait la déduction.</div>
+</div>
+
+<div class="nav">
+ <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Factures</button>
+ <button onclick="go('compta',this)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>Comptable</button>
+ <button onclick="go('foyer',this)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 20c0-3 1.5-5 4-5"/></svg>Foyer</button>
+</div>
+
+<div class="ov" id="ov" onclick="closeS()"></div>
+<div class="sheet" id="sh">
+ <h2 style="margin-top:0">✅ Payé ! <span class="mu" id="shn"></span></h2>
+ <p class="mu">Tu veux ajouter quelque chose ? (pas obligatoire)</p>
+ <div class="opt" id="o1" onclick="this.classList.toggle('sel');this.querySelector('b').textContent=this.classList.contains('sel')?'📷 Photo ajoutée ✓':'📷 Ajouter une photo (preuve)'"><b>📷 Ajouter une photo (preuve)</b></div>
+ <div class="opt" id="o2" onclick="this.classList.toggle('sel')"><b>💼 Frais pro : à déclarer au comptable</b></div>
+ <button class="big" onclick="save()">Terminé</button>
+ <button class="lnk" onclick="closeS()">Passer</button>
+</div>
+</div>
+<script>
+const I={el:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff" stroke="none"/>',
+net:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1.3" fill="#fff"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+home:'<path d="M12 2.8L2.5 11h2.6v9.2h13.8V11h2.6z" fill="#fff" stroke="none"/><rect x="15.6" y="4.2" width="2.4" height="4.2" fill="#fff" stroke="none"/><path d="M10 20.2v-5.4a2 2 0 014 0v5.4z" fill="#ff5a5f" stroke="none"/><rect x="6.8" y="12.6" width="2.4" height="2.4" rx=".4" fill="#ffb15c" stroke="none"/><rect x="14.8" y="12.6" width="2.4" height="2.4" rx=".4" fill="#ffb15c" stroke="none"/>',
+drop:'<path d="M12 3s7 8 7 12a7 7 0 01-14 0c0-4 7-12 7-12z" fill="#fff" fill-opacity=".25"/><path d="M9 15a3 3 0 003 3"/>',
+car:'<path d="M3 16v-4l2.5-5h13L21 12v4z"/><circle cx="7" cy="16.5" r="2" fill="#fff"/><circle cx="17" cy="16.5" r="2" fill="#fff"/><path d="M6 11h12"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+tax:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+pct:'<circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M19 5L5 19"/>',
+loan:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="#fff" fill-opacity=".2"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+social:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.2c3 .2 5.5 2.3 5.5 5.8"/>',
+calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1" fill="#fff" stroke="none"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01" stroke-width="2.6"/>',
+shop:'<path d="M3 9l2-5h14l2 5"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8"/><rect x="10" y="15" width="4" height="5" fill="#fff" stroke="none"/>',
+plug:'<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 01-12 0zM12 17v5"/>',
+wifi:'<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01" stroke-width="2.6"/><path d="M8 9a6 6 0 018 0M5.5 6.5a10 10 0 0113 0"/>',
+phonepro:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 8h4v3h-4zM12 8V6.5"/><path d="M11 18.5h2"/>'};
+const B=[
+ {n:'Engie',s:'Électricité',m:'85 €',d:'30/11',brand:'E',c:'#1e88e5'},
+ {n:'Proximus',s:'Internet',m:'45 €',d:'20/11',late:1,brand:'P',c:'#5c2d91'},
+ {n:'Loyer',s:'Maison',m:'750 €',d:'01/12',ic:'home',c:'linear-gradient(135deg,#ff8a3c,#ff4d6d)'},
+ {n:'SWDE',s:'Eau · tous les 3 mois',m:'120 €',d:'15/12',ic:'drop',c:'linear-gradient(135deg,#22d3ee,#0284c7)'},
+ {n:'TVA',s:'Impôts · tous les 3 mois',m:'—',d:'20/01',ic:'pct',c:'linear-gradient(135deg,#a78bfa,#6d28d9)'},
+ {n:'Assurance auto',s:'Voiture · chaque année',m:'540 €',d:'10/02',ic:'car',c:'linear-gradient(135deg,#34d399,#059669)'}];
+let cur=null;
+function ico(b){return `<div class="ic" style="background:${b.c}">${b.brand?b.brand:`<svg viewBox="0 0 24 24">${I[b.ic]}</svg>`}</div>`}
+function render(){list.innerHTML=B.map((b,i)=>`<div class="bill ${b.p?'paid':''}" ${b.late&&!b.p?'style="background:#e23b2e18;border:1.5px solid #e23b2e88"':''} style="animation-delay:${i*.07}s">${ico(b)}<div class="bi"><b>${b.n}</b><small ${b.late&&!b.p?'style="color:#e23b2e;font-weight:700"':''}>${b.s} · ${b.m} · ${b.late&&!b.p?'⚠ En retard depuis le '+b.d:'avant le '+b.d}</small>${b.p?`<span class="tag">✓ Payé par ${b.p} ${b.ph?'· 📷':''}${b.pro?'<span class="badge">💼 Comptable</span>':''}</span>`:''}</div><button class="pb" onclick="pay(${i})">${b.p?'✓':'Payer'}</button></div>`).join('');
+ const c=B.filter(b=>b.pro);clist.innerHTML=c.length?c.map(b=>`<div class="pro"><span>${b.n} <span class="mu">${b.m}</span></span><span>${b.ph?'📷':''} 💼</span></div>`).join(''):'<p class="mu">Rien pour l\'instant. Coche « Frais pro » quand tu paies une facture.</p>'}
+function pay(i){if(B[i].p)return;cur=i;shn.textContent='— '+B[i].n;o1.classList.remove('sel');o2.classList.remove('sel');o1.querySelector('b').textContent='📷 Ajouter une photo (preuve)';sh.classList.add('op');ov.classList.add('op')}
+function closeS(){if(cur!=null&&!B[cur].p){B[cur].p='Moi · 23/11 12:41';render()}sh.classList.remove('op');ov.classList.remove('op');cur=null}
+function save(){const b=B[cur];b.p='Moi · 23/11 12:41';b.ph=o1.classList.contains('sel');b.pro=o2.classList.contains('sel');render();sh.classList.remove('op');ov.classList.remove('op');cur=null}
+function notif(){const i=B.findIndex(b=>!b.p);if(i<0)return;B[i].p='Ma femme · 23/11 12:42';B[i].ph=true;tt.textContent='Ma femme a payé '+B[i].n;ts.textContent=B[i].m+' · preuve jointe 📷';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
+function go(s,b){['home','foyer','compta'].forEach(x=>document.getElementById('s-'+x).classList.toggle('hide',x!==s));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function pick(el){document.querySelectorAll('.who div').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+const FX=[['Loyer','home','linear-gradient(135deg,#ff8a3c,#ff4d6d)'],['Prêt (maison, voiture…)','loan','linear-gradient(135deg,#f59e0b,#d97706)'],['Électricité / gaz','el','linear-gradient(135deg,#facc15,#f97316)'],['Eau','drop','linear-gradient(135deg,#22d3ee,#0284c7)'],['Internet / TV','net','linear-gradient(135deg,#818cf8,#4f46e5)'],['Mobile (GSM)','phone','linear-gradient(135deg,#f472b6,#db2777)'],['Assurance','shield','linear-gradient(135deg,#34d399,#059669)']];
+fx.innerHTML=FX.map(f=>`<div class="opt" onclick="tg(this)" style="padding:10px 12px"><div class="ic" style="background:${f[2]};width:38px;height:38px"><svg viewBox="0 0 24 24" style="width:20px">${I[f[1]]}</svg></div><b style="flex:1">${f[0]}</b><input onclick="event.stopPropagation()" placeholder="€" inputmode="decimal" style="width:60px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);display:none"><input onclick="event.stopPropagation()" placeholder="le 1er" style="width:62px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);display:none;margin-left:4px"></div>`).join('')+'<div class="opt" onclick="tg(this)"><b>➕ Autre facture</b></div>';
+let U='perso';
+const FP=[['TVA (tous les 3 mois)','pct','linear-gradient(135deg,#a78bfa,#6d28d9)'],['Cotisations sociales','social','linear-gradient(135deg,#60a5fa,#2563eb)'],['Comptable','calc','linear-gradient(135deg,#94a3b8,#475569)'],['Leasing voiture','key','linear-gradient(135deg,#34d399,#059669)'],['Loyer du local','shop','linear-gradient(135deg,#fb923c,#ea580c)'],['Électricité du local','plug','linear-gradient(135deg,#facc15,#f97316)'],['Internet pro','wifi','linear-gradient(135deg,#818cf8,#4f46e5)'],['GSM pro','phonepro','linear-gradient(135deg,#f472b6,#db2777)']];
+function row(f){return `<div class="opt" onclick="tg(this)" style="padding:10px 12px"><div class="ic" style="background:${f[2]};width:38px;height:38px"><svg viewBox="0 0 24 24" style="width:20px">${I[f[1]]}</svg></div><b style="flex:1">${f[0]}</b><input onclick="event.stopPropagation()" placeholder="€" inputmode="decimal" style="width:60px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);display:none"><input onclick="event.stopPropagation()" placeholder="le 1er" style="width:62px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);display:none;margin-left:4px"></div>`}
+function usage(u,el){U=u;pick(el);const h=t=>`<h2>${t}</h2>`;fx.innerHTML=(u!='pro'?(u=='both'?h('🏠 Perso'):'')+FX.map(row).join(''):'')+(u!='perso'?h('💼 Société')+FP.map(row).join(''):'')+'<div class="opt" onclick="tg(this)"><b>➕ Autre facture</b></div>';document.querySelector('.nav button:nth-child(2)').style.display=u=='perso'?'none':'';setTimeout(()=>obGo(2),300)}
+function restart(){ob.style.display='';ob.style.opacity=1;obGo(1)}
+function tg(el){el.classList.toggle('sel');el.querySelectorAll('input').forEach(x=>x.style.display=el.classList.contains('sel')?'block':'none')}
+function obGo(n){nm2.textContent=nm.value.trim();document.querySelectorAll('.nmx').forEach(x=>x.textContent=nm.value.trim());[1,2,3,5].forEach(k=>document.getElementById('ob'+k).classList.toggle('hide',k!==n))}
+function obEnd(){ob.style.transition='opacity .4s';ob.style.opacity=0;setTimeout(()=>ob.style.display='none',400);document.querySelector('#s-home .mu').textContent='Novembre 2026 · Bonjour '+nm.value.trim()}
+render();setTimeout(()=>{splash.style.opacity=0;setTimeout(()=>splash.remove(),500)},1900);
+</script></body></html>
