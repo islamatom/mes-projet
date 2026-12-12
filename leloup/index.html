@@ -7,13 +7,13 @@
 <meta name="description" content="Commandez votre mazout en 1 minute. Livraison rapide à Héron, Wanze, Andenne, Burdinne, Hannut, Huy… Entreprise familiale depuis 1980.">
 <meta property="og:title" content="Leloup · Votre mazout livré chez vous">
 <meta property="og:description" content="Commandez votre mazout en 1 minute · Entreprise familiale en Hesbaye depuis 1980">
-<meta name="theme-color" content="#0b1f3a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M32 10C24 24 17 31 17 40a15 15 0 0 0 30 0c0-9-7-16-15-30z' fill='%23ff7a1a'/%3E%3Cpath d='M32 28c-4 7-7 10-7 14a7 7 0 0 0 14 0c0-4-3-7-7-14z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ff3d00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120302'/%3E%3Cpath d='M32 10C24 24 17 31 17 40a15 15 0 0 0 30 0c0-9-7-16-15-30z' fill='%23ff3d00'/%3E%3Cpath d='M32 28c-4 7-7 10-7 14a7 7 0 0 0 14 0c0-4-3-7-7-14z' fill='%23ffb300'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#0b1f3a;--mut:#5d6b80;--line:#e6e1d6;--or:#ff7a1a;--or2:#ffb020;--ok:#16a34a;--red:#e11d48;--sh:0 10px 30px rgba(11,31,58,.10)}
-body.dark{--bg:#07111f;--card:#0f1c30;--ink:#eef3fb;--mut:#93a3ba;--line:#1d2d46;--sh:0 10px 30px rgba(0,0,0,.4)}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1a0a0a;--mut:#5d6b80;--line:#e6e1d6;--or:#ff3d00;--or2:#ffb300;--ok:#16a34a;--red:#e11d48;--sh:0 10px 30px rgba(11,31,58,.10)}
+body.dark{--bg:#0d0707;--card:#1a1010;--ink:#f7eeee;--mut:#b8a3a3;--line:#2e1c1c;--sh:0 10px 30px rgba(0,0,0,.4)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
@@ -29,10 +29,10 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
 .drop{width:30px;height:30px;animation:flick 2.4s ease-in-out infinite}
 @keyframes flick{50%{transform:scale(1.08) rotate(-3deg)}}
 .sp{flex:1}
-.callb{background:var(--or);color:#fff;padding:10px 14px;border-radius:12px;font-weight:800;display:flex;gap:6px;align-items:center;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+.callb{background:var(--or);color:#fff;padding:10px 14px;border-radius:12px;font-weight:800;display:flex;gap:6px;align-items:center;box-shadow:0 6px 18px rgba(225,6,0,.35)}
 @media(max-width:420px){.callb span{display:none}}
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,rgba(255,122,26,.35),transparent),linear-gradient(160deg,#0b1f3a,#132f57 60%,#0b1f3a);color:#fff;padding:46px 0 120px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% 115%,rgba(255,120,0,.75),transparent 70%),radial-gradient(700px 300px at 85% -10%,rgba(255,61,0,.45),transparent),linear-gradient(180deg,#0c0302,#2a0703 55%,#5a1103);color:#fff;padding:46px 0 120px}
 .hero h1{font-size:clamp(34px,8vw,64px);line-height:1;font-weight:900;letter-spacing:-1px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{opacity:.85;font-size:18px;margin:14px 0 22px;max-width:520px}
@@ -42,18 +42,25 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{padding:15px 22px;border-radius:16px;font-weight:800;font-size:17px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
 .btn:active{transform:scale(.96)}
-.b1{background:linear-gradient(90deg,var(--or),var(--or2));color:#1a0d00;box-shadow:0 10px 30px rgba(255,122,26,.45)}
+.b1{background:linear-gradient(90deg,#d81b00,var(--or),var(--or2));background-size:200% 100%;animation:fireb 3s ease-in-out infinite;color:#fff;box-shadow:0 10px 30px rgba(225,6,0,.45)}
 .b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.price{margin-top:26px;display:inline-flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px}
-.price b{font-size:30px;font-weight:900;color:var(--or2)}
+.price{backdrop-filter:blur(6px);margin-top:26px;display:inline-flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px}
+.price b{font-size:30px;font-weight:900;background:linear-gradient(90deg,#ffd54f,#ff6d00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .price small{display:block;opacity:.7;font-size:12px}
-.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#06101f}
+.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0a0303}
 .road:before{content:"";position:absolute;top:33px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#ffd23f 0 40px,transparent 40px 80px);animation:road 1s linear infinite}
 @keyframes road{to{background-position:-80px 0}}
 .truck{position:absolute;bottom:22px;width:190px;animation:drive 9s linear infinite}
 @keyframes drive{from{left:-220px}to{left:110%}}
 .truck .wh{animation:spin .5s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
+.fire{position:absolute;left:0;right:0;bottom:62px;height:150px;pointer-events:none;filter:blur(3px);z-index:1;opacity:.85}
+.hero .wrap{position:relative;z-index:2}
+.fire i{position:absolute;bottom:0;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 85%,#fff3b0,#ffb300 25%,#ff3d00 55%,transparent 70%);mix-blend-mode:screen;animation:flame var(--d) ease-in infinite;opacity:0}
+@keyframes flame{0%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-60px) scaleX(.7) rotate(4deg)}100%{transform:translateY(-130px) scale(.15) rotate(-6deg);opacity:0}}
+@keyframes fireb{50%{background-position:100% 0}}
+.hero h1 em{background:linear-gradient(90deg,#ffd54f,#ff9100,#ff3d00,#ffd54f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fireb 4s linear infinite}
+.drop{filter:drop-shadow(0 0 8px rgba(255,120,0,.8))}
 /* sections */
 section{padding:56px 0}
 h2{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.5px}
@@ -173,7 +180,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
 <header><div class="wrap hd">
   <button class="ic" onclick="openPn()" aria-label="Espace Leloup">🔒</button>
   <a href="#" class="logo">
-    <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+    <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
     <div>LELOUP<small>MAZOUT · AGRICOLE</small></div>
   </a>
   <div class="sp"></div>
@@ -192,11 +199,11 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
     </div>
     <div class="price"><div>⛽</div><div><small>Prix du jour · mazout chauffage</small><b id="pj">1,02 €</b><small>/ litre TVAC · à partir de 1 000 L</small></div></div>
   </div>
-  <div class="road"></div>
+  <div class="fire" id="fire"></div><div class="road"></div>
   <svg class="truck" viewBox="0 0 200 80">
-    <rect x="4" y="18" width="120" height="40" rx="20" fill="#f4f4f4"/><rect x="4" y="34" width="120" height="8" fill="#ff7a1a"/>
+    <rect x="4" y="18" width="120" height="40" rx="20" fill="#f4f4f4"/><rect x="4" y="34" width="120" height="8" fill="#ff3d00"/>
     <text x="64" y="31" font-family="Outfit,sans-serif" font-weight="900" font-size="12" fill="#0b1f3a" text-anchor="middle">LELOUP</text>
-    <path d="M128 22h34l20 20v16h-54z" fill="#ffd23f"/><path d="M136 28h22l12 12h-34z" fill="#9fd3ff"/>
+    <path d="M128 22h34l20 20v16h-54z" fill="#ff3d00"/><path d="M136 28h22l12 12h-34z" fill="#9fd3ff"/>
     <rect x="0" y="56" width="186" height="6" rx="3" fill="#333"/>
     <g class="wh"><circle cx="34" cy="64" r="10" fill="#111"/><circle cx="34" cy="64" r="4" fill="#bbb"/><rect x="33" y="55" width="2" height="18" fill="#555"/></g>
     <g class="wh"><circle cx="96" cy="64" r="10" fill="#111"/><circle cx="96" cy="64" r="4" fill="#bbb"/><rect x="95" y="55" width="2" height="18" fill="#555"/></g>
@@ -302,13 +309,13 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
   </div>
 </div></section>
 
-<footer>© Leloup · Mazout & entreprise agricole · Héron</footer>
+<footer>Aperçu v1.2 · © Leloup · Mazout & entreprise agricole · Héron</footer>
 <a class="fab" href="https://wa.me/32475744609" target="_blank" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 
 <!-- ===== PANEL ===== -->
 <div id="pn">
   <div id="lk" class="lock">
-    <svg class="drop" style="width:60px;height:60px" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+    <svg class="drop" style="width:60px;height:60px" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
     <h2 style="margin-top:8px">Espace Leloup</h2>
     <p class="sub">Entrez votre code</p>
     <div class="code" id="cd"><i></i><i></i><i></i><i></i></div>
@@ -318,7 +325,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
   </div>
   <div id="app" style="display:none">
     <div class="ph">
-      <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+      <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
       <b style="font-size:18px">Panel Leloup</b><div class="sp"></div>
       <button class="ic" onclick="demoNew()" title="Simuler une commande">🔔</button>
       <button class="ic" onclick="theme()">🌓</button>
@@ -373,6 +380,7 @@ function send(){
 function reset(){['fn','ft','fa','fi'].forEach(i=>$('#'+i).value='');O={p:'std',l:1500};$('#lr').value=1500;renderProds();go(1)}
 renderProds();
 
+(()=>{const f=$('#fire');for(let k=0;k<38;k++){const i=document.createElement('i');const w=16+Math.random()*30;i.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*2.4}px;--d:${1.4+Math.random()*1.8}s;animation-delay:${-Math.random()*3}s`;f.appendChild(i)}})();
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
