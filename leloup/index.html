@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leloup · Mazout livré chez vous en Hesbaye depuis 1980</title>
+<meta name="description" content="Commandez votre mazout en 1 minute. Livraison rapide à Héron, Wanze, Andenne, Burdinne, Hannut, Huy… Entreprise familiale depuis 1980.">
+<meta property="og:title" content="Leloup · Votre mazout livré chez vous">
+<meta property="og:description" content="Commandez votre mazout en 1 minute · Entreprise familiale en Hesbaye depuis 1980">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M32 10C24 24 17 31 17 40a15 15 0 0 0 30 0c0-9-7-16-15-30z' fill='%23ff7a1a'/%3E%3Cpath d='M32 28c-4 7-7 10-7 14a7 7 0 0 0 14 0c0-4-3-7-7-14z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#0b1f3a;--mut:#5d6b80;--line:#e6e1d6;--or:#ff7a1a;--or2:#ffb020;--ok:#16a34a;--red:#e11d48;--sh:0 10px 30px rgba(11,31,58,.10)}
+body.dark{--bg:#07111f;--card:#0f1c30;--ink:#eef3fb;--mut:#93a3ba;--line:#1d2d46;--sh:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;height:62px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:18px;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:2px;margin-top:-3px}
+.drop{width:30px;height:30px;animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.08) rotate(-3deg)}}
+.sp{flex:1}
+.callb{background:var(--or);color:#fff;padding:10px 14px;border-radius:12px;font-weight:800;display:flex;gap:6px;align-items:center;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+@media(max-width:420px){.callb span{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,rgba(255,122,26,.35),transparent),linear-gradient(160deg,#0b1f3a,#132f57 60%,#0b1f3a);color:#fff;padding:46px 0 120px}
+.hero h1{font-size:clamp(34px,8vw,64px);line-height:1;font-weight:900;letter-spacing:-1px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{opacity:.85;font-size:18px;margin:14px 0 22px;max-width:520px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:99px;font-size:13px;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:15px 22px;border-radius:16px;font-weight:800;font-size:17px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.b1{background:linear-gradient(90deg,var(--or),var(--or2));color:#1a0d00;box-shadow:0 10px 30px rgba(255,122,26,.45)}
+.b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.price{margin-top:26px;display:inline-flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px}
+.price b{font-size:30px;font-weight:900;color:var(--or2)}
+.price small{display:block;opacity:.7;font-size:12px}
+.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#06101f}
+.road:before{content:"";position:absolute;top:33px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#ffd23f 0 40px,transparent 40px 80px);animation:road 1s linear infinite}
+@keyframes road{to{background-position:-80px 0}}
+.truck{position:absolute;bottom:22px;width:190px;animation:drive 9s linear infinite}
+@keyframes drive{from{left:-220px}to{left:110%}}
+.truck .wh{animation:spin .5s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.5px}
+.sub{color:var(--mut);margin:6px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+/* order */
+#commander{margin-top:-80px;position:relative;z-index:5;padding-top:0}
+.order{padding:22px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line);transition:.4s}
+.steps i.on{background:linear-gradient(90deg,var(--or),var(--or2))}
+.st{display:none;animation:in .4s}
+.st.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.st h3{font-size:22px;margin-bottom:12px}
+.prods{display:grid;gap:10px}
+.prod{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);text-align:left;color:var(--ink)}
+.prod.on{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--card))}
+.prod .em{font-size:28px}
+.prod b{display:block}
+.prod small{color:var(--mut)}
+.prod .pp{margin-left:auto;font-weight:900;white-space:nowrap}
+.lit{font-size:54px;font-weight:900;text-align:center;margin:6px 0}
+.lit span{font-size:22px;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--or);height:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chip{padding:9px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:700;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:16px;padding:14px;margin-top:12px}
+.tot b{font-size:26px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.f{display:grid;gap:10px}
+.f label{font-size:13px;font-weight:700;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1;justify-content:center}
+.bk{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.done{text-align:center;padding:20px 0}
+.done .big{font-size:70px;animation:pop .6s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}}
+/* why */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why{padding:20px}
+.why .e{font-size:34px}
+.why b{display:block;font-size:19px;margin:6px 0 4px}
+.why p{color:var(--mut);font-size:15px}
+.zones{display:flex;flex-wrap:wrap;gap:8px}
+.zones span{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.agri{background:linear-gradient(135deg,#14532d,#166534);color:#fff;border-radius:26px;padding:28px;position:relative;overflow:hidden}
+.agri:after{content:"🚜";position:absolute;right:-10px;bottom:-24px;font-size:140px;opacity:.18;animation:flick 4s infinite}
+.agri p{opacity:.85;margin:8px 0 14px;max-width:520px}
+.agri .zones span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.hist{display:grid;gap:14px}
+.yr{display:flex;gap:14px;align-items:flex-start}
+.yr b{font-size:24px;font-weight:900;color:var(--or);min-width:64px}
+.contact{padding:24px;display:grid;gap:12px}
+.cl{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--bg);font-weight:700}
+.cl .e{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff}
+footer{padding:30px 0 100px;text-align:center;color:var(--mut);font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25);animation:bob 2.5s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.v{opacity:1;transform:none}
+/* panel */
+#pn{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;overflow:auto}
+#pn.on{display:block;animation:in .3s}
+.lock{max-width:340px;margin:12vh auto;text-align:center;padding:26px}
+.code{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.code i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.code i.f{background:var(--or);border-color:var(--or)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:62px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:24px;font-weight:800;color:var(--ink)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs{display:flex;gap:6px;padding:12px 18px;overflow:auto;position:sticky;top:69px;background:var(--bg);z-index:2}
+.tab{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;white-space:nowrap;color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--bg)}
+.tab em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
+.pb{padding:6px 18px 40px;max-width:900px;margin:auto}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kp div{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.kp b{font-size:24px;display:block}
+.kp small{color:var(--mut)}
+.oc{padding:14px;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);animation:in .3s}
+.oc.new{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 25%,transparent)}
+.oc .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.oc b{font-size:17px}
+.oc .l{font-size:22px;font-weight:900;color:var(--or)}
+.oc .m{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button,.acts a{padding:9px 12px;border-radius:11px;font-weight:700;font-size:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.acts .wa{background:#25d366;color:#fff;border:0}
+.acts .go{background:var(--ink);color:var(--bg);border:0}
+.trk{border-radius:20px;background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:14px}
+.trk h4{display:flex;align-items:center;gap:8px;font-size:18px}
+.bar{height:12px;border-radius:9px;background:var(--line);margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--or2));transition:width .5s}
+.stop{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.stop .n{width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.stop.ok .n{background:var(--ok)}
+.stop.ok b{text-decoration:line-through;opacity:.6}
+.stop .x{flex:1;min-width:0}
+.stop .x small{color:var(--mut);display:block}
+.mv{display:flex;flex-direction:column;gap:2px}
+.mv button{background:var(--bg);border:1px solid var(--line);border-radius:8px;width:30px;height:24px;color:var(--ink)}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-120px);z-index:200;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;font-weight:700;transition:.4s;box-shadow:var(--sh);max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700}
+@media print{body *{visibility:hidden}#printz,#printz *{visibility:visible}#printz{position:absolute;inset:0;padding:20px;color:#000;background:#fff}}
+#printz{display:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap hd">
+  <button class="ic" onclick="openPn()" aria-label="Espace Leloup">🔒</button>
+  <a href="#" class="logo">
+    <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+    <div>LELOUP<small>MAZOUT · AGRICOLE</small></div>
+  </a>
+  <div class="sp"></div>
+  <button class="ic" id="th" onclick="theme()">🌙</button>
+  <a class="callb" href="tel:+3285712531">📞<span>Appeler</span></a>
+</div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="tag"><i class="dot"></i> Livraisons en cours en Hesbaye</div>
+    <h1>Votre mazout,<br><em>livré chez vous.</em></h1>
+    <p>Commandez en 1 minute depuis votre téléphone. Notre chauffeur passe remplir votre citerne, sans que vous ayez à appeler.</p>
+    <div class="cta">
+      <a class="btn b1" href="#commander">🔥 Commander mon mazout</a>
+      <a class="btn b2" href="tel:+3285712531">📞 085 71 25 31</a>
+    </div>
+    <div class="price"><div>⛽</div><div><small>Prix du jour · mazout chauffage</small><b id="pj">1,02 €</b><small>/ litre TVAC · à partir de 1 000 L</small></div></div>
+  </div>
+  <div class="road"></div>
+  <svg class="truck" viewBox="0 0 200 80">
+    <rect x="4" y="18" width="120" height="40" rx="20" fill="#f4f4f4"/><rect x="4" y="34" width="120" height="8" fill="#ff7a1a"/>
+    <text x="64" y="31" font-family="Outfit,sans-serif" font-weight="900" font-size="12" fill="#0b1f3a" text-anchor="middle">LELOUP</text>
+    <path d="M128 22h34l20 20v16h-54z" fill="#ffd23f"/><path d="M136 28h22l12 12h-34z" fill="#9fd3ff"/>
+    <rect x="0" y="56" width="186" height="6" rx="3" fill="#333"/>
+    <g class="wh"><circle cx="34" cy="64" r="10" fill="#111"/><circle cx="34" cy="64" r="4" fill="#bbb"/><rect x="33" y="55" width="2" height="18" fill="#555"/></g>
+    <g class="wh"><circle cx="96" cy="64" r="10" fill="#111"/><circle cx="96" cy="64" r="4" fill="#bbb"/><rect x="95" y="55" width="2" height="18" fill="#555"/></g>
+    <g class="wh"><circle cx="160" cy="64" r="10" fill="#111"/><circle cx="160" cy="64" r="4" fill="#bbb"/><rect x="159" y="55" width="2" height="18" fill="#555"/></g>
+  </svg>
+</div>
+
+<section id="commander"><div class="wrap">
+  <div class="card order">
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+    <div class="st on" id="s1">
+      <h3>1. Quel mazout ?</h3>
+      <div class="prods" id="prods"></div>
+    </div>
+
+    <div class="st" id="s2">
+      <h3>2. Combien de litres ?</h3>
+      <div class="lit"><b id="lv">1500</b> <span>litres</span></div>
+      <input type="range" id="lr" min="500" max="5000" step="100" value="1500">
+      <div class="chips" id="chips"></div>
+      <div class="tot"><div><small style="color:var(--mut)">Estimation</small><br><b id="tt">—</b></div><div style="text-align:right"><small style="color:var(--mut)">Prix / litre</small><br><b id="pl" style="font-size:18px">—</b></div></div>
+      <p class="note">💡 Plus vous prenez, moins le litre coûte cher. Le prix final est le prix officiel du jour de livraison.</p>
+      <div class="nav"><button class="btn bk" onclick="go(1)">← Retour</button><button class="btn b1" onclick="go(3)">Continuer →</button></div>
+    </div>
+
+    <div class="st" id="s3">
+      <h3>3. Où et quand ?</h3>
+      <div class="f">
+        <div><label>Nom et prénom</label><input id="fn" placeholder="Ex. Marie Dupont" autocomplete="name"></div>
+        <div><label>Téléphone</label><input id="ft" type="tel" placeholder="04xx xx xx xx" autocomplete="tel"></div>
+        <div><label>Adresse de livraison</label><input id="fa" placeholder="Rue et numéro" autocomplete="street-address"></div>
+        <div class="row2">
+          <div><label>Commune</label><select id="fc"></select></div>
+          <div><label>Quand ?</label><select id="fq"><option>Dès que possible</option><option>Cette semaine</option><option>Semaine prochaine</option><option>Pas pressé</option></select></div>
+        </div>
+        <div><label>Infos pour le chauffeur (accès citerne, chien…)</label><textarea id="fi" rows="2" placeholder="Ex. citerne derrière le garage, portail vert"></textarea></div>
+        <div><label>Paiement</label><select id="fp"><option>Payer au chauffeur (Bancontact / cash)</option><option>Virement après livraison</option><option>Payer en ligne</option></select></div>
+      </div>
+      <div class="nav"><button class="btn bk" onclick="go(2)">← Retour</button><button class="btn b1" onclick="send()">✅ Envoyer ma commande</button></div>
+    </div>
+
+    <div class="st" id="s4">
+      <div class="done">
+        <div class="big">🚚</div>
+        <h3>Commande reçue, merci !</h3>
+        <p class="sub" id="dm">On vous confirme le jour de passage par SMS ou WhatsApp.</p>
+        <button class="btn bk" onclick="reset()">Nouvelle commande</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Pourquoi Leloup ?</h2>
+  <p class="sub rv">Une entreprise familiale de Héron (à 40 km de Liège, aux portes de la province de Namur), pas une centrale d'appel.</p>
+  <div class="grid">
+    <div class="card why rv"><div class="e">👨‍👩‍👦</div><b>Famille depuis 1980</b><p>Les frères Leloup ont commencé, Paul puis Ludovic ont continué. Trois générations au service de la Hesbaye.</p></div>
+    <div class="card why rv"><div class="e">🚚</div><b>Nos propres camions</b><p>Nos chauffeurs connaissent la région et votre citerne. Ils remplissent et repartent, sans perte de temps.</p></div>
+    <div class="card why rv"><div class="e">⚡</div><b>Livraison rapide</b><p>Commande le matin, souvent livrée dans les jours qui suivent selon la tournée de votre commune.</p></div>
+    <div class="card why rv"><div class="e">🔥</div><b>5 mazouts, 1 seul fournisseur</b><p>Chauffage, Premium, Extra, agricole et diesel. Et aussi huiles moteur, huiles hydrauliques et citernes.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv">On livre chez vous</h2>
+  <p class="sub rv">Plus de 130 communes en Hesbaye, provinces de Liège et de Namur.</p>
+  <div class="card rv" style="padding:16px;margin-bottom:14px"><label style="font-weight:800">🔎 Votre commune est-elle livrée ?</label><input id="zs" list="cmn" placeholder="Tapez votre commune…" style="width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px"><datalist id="cmn"></datalist><p id="zr" style="margin-top:10px;font-weight:600"></p></div>
+  <div class="zones rv" id="zones"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="agri rv">
+    <h2>Travaux agricoles & terrassement</h2>
+    <p>Une flotte de machines récentes et une équipe flexible pour vos champs et vos terrains.</p>
+    <div class="zones"><span>🚜 Labours</span><span>🌱 Semis (maïs, betteraves, chicorées, céréales)</span><span>💧 Pulvérisations</span><span>🧪 Engrais (liquides, solides, poudre)</span><span>💩 Épandage (écumes, fumier, compost, boues)</span><span>✂️ Fauchage (foin, herbes)</span><span>🌀 Broyage (jachères, pâtures)</span><span>🌽 Ensilage (herbe, maïs)</span><span>🌾 Moisson (escourgeon, froment, épeautre…)</span><span>🧱 Pressage (préfané, foin, paille)</span><span>🎁 Emballage des ballots</span><span>🥕 Arrachage (chicorées, betteraves)</span><span>🏗️ Terrassement (bennes TP)</span></div>
+    <div class="cta" style="margin-top:18px"><a class="btn b1" href="tel:+3285712531">📞 Demander un devis</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="grid">
+  <div class="card why rv"><div class="e">🛢️</div><b>Huiles</b><p>Huiles hydrauliques et huiles moteur pour la plupart des véhicules du marché.</p></div>
+  <div class="card why rv"><div class="e">🧯</div><b>Citernes</b><p>Beaucoup de modèles disponibles : appelez-nous, on vous conseille la bonne.</p></div>
+  <div class="card why rv"><div class="e">🏗️</div><b>Terrassement</b><p>Bennes pour travaux publics.</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Notre histoire</h2>
+  <div class="hist card rv" style="padding:22px;margin-top:16px">
+    <div class="yr"><b>1980</b><p>Jean-Louis et Paul reprennent le matériel de leurs parents et un commerce de combustible : naissance de « Leloup Frères ».</p></div>
+    <div class="yr"><b>1996</b><p>Paul reprend seul les rênes de l'entreprise.</p></div>
+    <div class="yr"><b>2004</b><p>Ludovic, le fils, rejoint l'aventure avec la même passion.</p></div>
+    <div class="yr"><b>Auj.</b><p>Mazout livré dans toute la Hesbaye, machines agricoles renouvelées sans cesse, une secrétaire et deux livreurs toujours souriants.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Contact</h2>
+  <div class="card contact rv" style="margin-top:16px">
+    <a class="cl" href="tel:+3285712531"><span class="e" style="background:var(--or)">📞</span>085 71 25 31</a>
+    <a class="cl" href="tel:+3281833392"><span class="e" style="background:var(--ink)">☎️</span>081 83 33 92 · 085 71 13 39</a>
+    <a class="cl" href="https://wa.me/32475744609" target="_blank"><span class="e" style="background:#25d366">💬</span>WhatsApp</a>
+    <a class="cl" href="https://www.google.com/maps/dir/?api=1&destination=Route+de+Burdinne+1,+4217+H%C3%A9ron" target="_blank"><span class="e" style="background:#3b82f6">📍</span>Route de Burdinne 1, 4217 Héron · Itinéraire</a>
+  </div>
+</div></section>
+
+<footer>© Leloup · Mazout & entreprise agricole · Héron</footer>
+<a class="fab" href="https://wa.me/32475744609" target="_blank" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<!-- ===== PANEL ===== -->
+<div id="pn">
+  <div id="lk" class="lock">
+    <svg class="drop" style="width:60px;height:60px" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+    <h2 style="margin-top:8px">Espace Leloup</h2>
+    <p class="sub">Entrez votre code</p>
+    <div class="code" id="cd"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <p class="note" style="margin-top:14px">Aperçu : code 0000</p>
+    <button class="btn bk" style="margin-top:14px" onclick="closePn()">← Retour au site</button>
+  </div>
+  <div id="app" style="display:none">
+    <div class="ph">
+      <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff7a1a"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd23f"/></svg>
+      <b style="font-size:18px">Panel Leloup</b><div class="sp"></div>
+      <button class="ic" onclick="demoNew()" title="Simuler une commande">🔔</button>
+      <button class="ic" onclick="theme()">🌓</button>
+      <button class="ic" onclick="closePn()">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-t="cmd">📥 Commandes<em id="bn">0</em></button>
+      <button class="tab" data-t="tour">🚚 Tournées</button>
+      <button class="tab" data-t="hist">✅ Livrées</button>
+      <button class="tab" data-t="prix">⛽ Prix du jour</button>
+    </div>
+    <div class="pb" id="pbody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printz"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const COMMUNES=["Abolens", "Accosse", "Aineffe", "Aische-en-Refail", "Amay", "Ambresin", "Ampsin", "Andenne", "Antheit", "Avennes", "Avernas-le-Bauduin", "Avin", "Bas-Oha", "Ben-Ahin", "Berloz", "Bertrée", "Bierwart", "Blehen", "Boëlhe", "Bolinne", "Boneffe", "Bonneville", "Borlez", "Borset", "Braives", "Branchon", "Burdinale", "Burdinne", "Ciplet", "Cognelée", "Cortil-Wodon", "Couthuin", "Coutisse", "Cras-Avernas", "Crehen", "Dhuy", "Éghezée", "Faimes", "Fallais", "Fernelmont", "Fize-Fontaine", "Flône", "Forseilles", "Forville", "Franc-Waret", "Fumal", "Geer", "Gelbressée", "Gingelom", "Grand-Hallet", "Hambraine", "Hannêche", "Hannut", "Hanret", "Hemptinne", "Héron", "Hingeon", "Hollogne-sur-Geer", "Huccorgne", "Huy", "Jambes", "Jauche", "Lamontzée", "Landen", "Landenne", "Latinne", "Lavoir", "Lens-Saint-Remy", "Lens-Saint-Servais", "Leuze", "Liernu", "Lincent", "Longchamps", "Loyers", "Maizeret", "Marche-les-Dames", "Marchin", "Marchovelette", "Marneffe", "Meeffe", "Mehaigne", "Merdorp", "Modave", "Moha", "Moxhe", "Namêche", "Namur", "Nannine", "Noville-les-Bois", "Noville-sur-Mehaigne", "Ombret", "Orp", "Oteppe", "Petit-Hallet", "Petit-Warêt", "Pontillas", "Poucet", "Racour", "Ramillies", "Saint-Georges-sur-Meuse", "Saint-Germain", "Sclayn", "Seilles", "Seron", "Surlemez", "Taviers", "Terwagne", "Thisnes", "Tihange", "Tillier", "Tinlot", "Tourinne", "Trognée", "Upigny", "Velaine", "Verlaine", "Vezin", "Vierset-Barse", "Vieux-Waleffe", "Ville-en-Hesbaye", "Villers-le-Bouillet", "Villers-le-Peuplier", "Vinalmont", "Vissoul", "Vyle-et-Tharoul", "Wansin", "Wanze", "Waremme", "Waret-la-Chaussée", "Waret-l'Évêque", "Warnant-Dreye", "Wasseiges"];const TOP=["Héron","Couthuin","Wanze","Andenne","Huy","Hannut","Burdinne","Braives","Éghezée","Fernelmont","Waremme","Namur"];
+let PRIX=Object.assign({std:1.02,pre:1.06,ext:1.08,agr:0.98,die:1.65},ls.get('ll_prix',{}));
+const PRODS=[{k:'std',e:'🔥',n:'Mazout de chauffage',d:'Le classique, au prix du marché'},{k:'pre',e:'⭐',n:'Mazout Premium',d:'Additifs : vous consommez moins, chaudière protégée, moins d\'odeur'},{k:'ext',e:'💎',n:'Mazout Extra',d:'Basse teneur en soufre · chaudières à condensation'},{k:'agr',e:'🚜',n:'Mazout agricole (rouge)',d:'Pour vos tracteurs et engins agricoles'},{k:'die',e:'🚛',n:'Diesel',d:'Pour voitures et camions'}];
+const TRUCKS=[{k:'T1',n:'Camion 1',cap:12000},{k:'T2',n:'Camion 2',cap:9000}];
+const eur=v=>v.toLocaleString('fr-BE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let O={p:'std',l:1500};
+
+/* theme */
+function theme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');$('#th').textContent=d?'☀️':'🌙';ls.set('ll_dark',d)}
+if(ls.get('ll_dark',false)){document.body.classList.add('dark');$('#th').textContent='☀️'}
+
+/* site */
+$('#pj').textContent=PRIX.std.toFixed(2).replace('.',',')+' €';
+$('#zones').innerHTML=TOP.map(c=>`<span>📍 ${c}</span>`).join('')+`<span style="background:var(--or);color:#fff;border:0">+ ${COMMUNES.length-TOP.length} autres communes</span>`;$('#cmn').innerHTML=COMMUNES.map(c=>`<option value="${c}">`).join('');$('#zs').oninput=e=>{const v=e.target.value.trim().toLowerCase();const r=$('#zr');if(v.length<2){r.textContent='';return}const m=COMMUNES.filter(c=>c.toLowerCase().startsWith(v));r.innerHTML=m.length?`✅ Oui, on livre à <b>${m.slice(0,3).join(', ')}</b> !`:'🤔 Pas dans notre liste, mais appelez-nous : on regarde avec plaisir.';};
+$('#fc').innerHTML=[...COMMUNES].sort((a,b)=>a.localeCompare(b,'fr')).map(c=>`<option ${c=='Héron'?'selected':''}>${c}</option>`).join('')+'<option>Autre</option>';
+function renderProds(){$('#prods').innerHTML=PRODS.map(p=>`<button class="prod ${O.p==p.k?'on':''}" onclick="pick('${p.k}')"><span class="em">${p.e}</span><span><b>${p.n}</b><small>${p.d}</small></span><span class="pp">${PRIX[p.k].toFixed(2).replace('.',',')} €/L</span></button>`).join('')}
+function pick(k){O.p=k;renderProds();setTimeout(()=>go(2),250)}
+const ppl=()=>{let p=PRIX[O.p];if(O.l>=2000)p-=.02;else if(O.l>=1000)p-=.01;return p};
+function calc(){$('#lv').textContent=O.l.toLocaleString('fr-BE');$('#pl').textContent=ppl().toFixed(3).replace('.',',')+' €';$('#tt').textContent='≈ '+eur(ppl()*O.l);$$('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.v==O.l))}
+$('#chips').innerHTML=[500,1000,1500,2000,3000].map(v=>`<button class="chip" data-v="${v}">${v} L</button>`).join('');
+$$('.chip').forEach(c=>c.onclick=()=>{O.l=+c.dataset.v;$('#lr').value=O.l;calc()});
+$('#lr').oninput=e=>{O.l=+e.target.value;calc()};
+function go(n){$$('.st').forEach((s,i)=>s.classList.toggle('on',i==n-1));$$('.steps i').forEach((s,i)=>s.classList.toggle('on',i<n));if(n==2)calc();$('#commander').scrollIntoView({behavior:'smooth'})}
+function send(){
+  const n=$('#fn').value.trim(),t=$('#ft').value.trim(),a=$('#fa').value.trim();
+  if(!n||!t||!a){toast('⚠️ Il manque votre nom, téléphone ou adresse');return}
+  const o={id:Date.now(),n,t,a,c:$('#fc').value,q:$('#fq').value,i:$('#fi').value.trim(),pay:$('#fp').value,p:O.p,l:O.l,pr:ppl(),st:'new',tr:'',d:new Date().toISOString()};
+  const L=ls.get('ll_orders',seed());L.unshift(o);ls.set('ll_orders',L);
+  $('#dm').innerHTML=`${o.l} L de ${PRODS.find(p=>p.k==o.p).n.toLowerCase()} à ${o.c}.<br>On vous confirme le jour de passage par SMS ou WhatsApp.`;
+  go(4);ding();
+}
+function reset(){['fn','ft','fa','fi'].forEach(i=>$('#'+i).value='');O={p:'std',l:1500};$('#lr').value=1500;renderProds();go(1)}
+renderProds();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* panel */
+function seed(){const now=Date.now();return[
+ {id:now-1,n:'Jean Lambert',t:'0478 12 34 56',a:'Rue de Wanze 14',c:'Héron',q:'Dès que possible',i:'Citerne derrière la maison',pay:'Payer au chauffeur (Bancontact / cash)',p:'std',l:2000,pr:1.00,st:'new',tr:'',d:new Date(now-36e5).toISOString()},
+ {id:now-2,n:'Sophie Martin',t:'0495 22 11 33',a:'Chaussée de Wavre 102',c:'Hannut',q:'Cette semaine',i:'',pay:'Virement après livraison',p:'ext',l:1000,pr:1.07,st:'new',tr:'',d:new Date(now-72e5).toISOString()},
+ {id:now-3,n:'Ferme Delvaux',t:'0472 55 66 77',a:'Rue du Moulin 3',c:'Burdinne',q:'Dès que possible',i:'Gasoil pour 2 tracteurs',pay:'Virement après livraison',p:'agr',l:3000,pr:.96,st:'plan',tr:'T1',d:new Date(now-1e8).toISOString()},
+ {id:now-4,n:'Luc Renard',t:'0486 90 80 70',a:'Rue Haute 27',c:'Couthuin',q:'Cette semaine',i:'Chien gentil dans le jardin',pay:'Payer au chauffeur (Bancontact / cash)',p:'std',l:1500,pr:1.01,st:'plan',tr:'T1',d:new Date(now-1.2e8).toISOString()},
+ {id:now-5,n:'Anne Petit',t:'0491 44 55 66',a:'Place communale 5',c:'Wanze',q:'Semaine prochaine',i:'',pay:'Payer au chauffeur (Bancontact / cash)',p:'std',l:800,pr:1.02,st:'plan',tr:'T2',d:new Date(now-1.5e8).toISOString()},
+ {id:now-6,n:'Pierre Collin',t:'0473 10 20 30',a:'Rue de la Gare 8',c:'Andenne',q:'Dès que possible',i:'',pay:'Virement après livraison',p:'std',l:1200,pr:1.01,st:'ok',tr:'T2',d:new Date(now-2e8).toISOString(),liv:1180}
+]}
+let D=ls.get('ll_orders',null);if(!D){D=seed();ls.set('ll_orders',D)}
+const save=()=>ls.set('ll_orders',D);
+let tab='cmd',code='';
+function openPn(){$('#pn').classList.add('on');document.body.style.overflow='hidden';if(sessionStorage.getItem('ll_in')){showApp()}}
+function closePn(){$('#pn').classList.remove('on');document.body.style.overflow=''}
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('');
+$$('#pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='⌫')code=code.slice(0,-1);else if(code.length<4)code+=k;dots();if(code.length==4){if(code=='0000'){try{sessionStorage.setItem('ll_in',1)}catch(e){}setTimeout(showApp,200)}else{$('#cd').classList.add('shake');setTimeout(()=>{$('#cd').classList.remove('shake');code='';dots()},400)}}});
+function dots(){$$('#cd i').forEach((d,i)=>d.classList.toggle('f',i<code.length))}
+function showApp(){$('#lk').style.display='none';$('#app').style.display='block';D=ls.get('ll_orders',D);render();if('Notification'in window&&Notification.permission=='default')Notification.requestPermission()}
+$$('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;$$('.tab').forEach(x=>x.classList.toggle('on',x==t));render()});
+const pn=k=>PRODS.find(p=>p.k==k)||PRODS[0];
+const wa=(t,msg)=>'https://wa.me/32'+t.replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(msg);
+function render(){
+  $('#bn').textContent=D.filter(o=>o.st=='new').length;
+  const b=$('#pbody');
+  if(tab=='cmd'){
+    const nw=D.filter(o=>o.st=='new');
+    const lit=D.filter(o=>o.st!='ok').reduce((s,o)=>s+o.l,0);
+    b.innerHTML=`<div class="kp"><div><b>${nw.length}</b><small>À planifier</small></div><div><b>${D.filter(o=>o.st=='plan').length}</b><small>Dans un camion</small></div><div><b>${lit.toLocaleString('fr-BE')} L</b><small>À livrer</small></div></div>`+
+    (nw.length?nw.map(o=>card(o)).join(''):'<p class="sub">✅ Toutes les commandes sont dans un camion.</p>');
+  }
+  if(tab=='tour'){
+    b.innerHTML=`<p class="sub" style="margin-top:8px">Rangez l'ordre des arrêts avec ▲▼, puis envoyez la liste au chauffeur.</p>`+TRUCKS.map(T=>{
+      const S=D.filter(o=>o.tr==T.k&&o.st=='plan');const tot=S.reduce((s,o)=>s+o.l,0);const pc=Math.min(100,tot/T.cap*100);
+      return `<div class="trk"><h4>🚚 ${T.n}<span class="sp"></span><small style="color:var(--mut)">${tot.toLocaleString('fr-BE')} / ${T.cap.toLocaleString('fr-BE')} L</small></h4>
+      <div class="bar"><i style="width:${pc}%;${pc>95?'background:var(--red)':''}"></i></div>
+      ${S.length?S.map((o,i)=>`<div class="stop"><span class="n">${i+1}</span><div class="x"><b>${o.n} · ${o.l} L</b><small>${o.a}, ${o.c} · ${pn(o.p).e} ${pn(o.p).n}${o.i?' · ⚠️ '+o.i:''}</small></div>
+        <div class="mv"><button onclick="mv(${o.id},-1)">▲</button><button onclick="mv(${o.id},1)">▼</button></div>
+        <button class="acts" style="all:unset;cursor:pointer;font-size:24px" onclick="liv(${o.id})" title="Livrée">✅</button></div>`).join(''):'<p class="sub">Aucun arrêt pour l\'instant.</p>'}
+      ${S.length?`<div class="acts" style="margin-top:10px"><a class="wa" href="${waDriver(T,S)}" target="_blank">💬 Envoyer au chauffeur</a><a class="go" href="${route(S)}" target="_blank">🗺️ Itinéraire</a><button onclick="printT('${T.k}')">🖨️ Imprimer</button></div>`:''}</div>`}).join('');
+  }
+  if(tab=='hist'){
+    const H=D.filter(o=>o.st=='ok');
+    b.innerHTML=`<div class="kp"><div><b>${H.length}</b><small>Livrées</small></div><div><b>${H.reduce((s,o)=>s+(o.liv||o.l),0).toLocaleString('fr-BE')} L</b><small>Total livré</small></div><div><b>${eur(H.reduce((s,o)=>s+(o.liv||o.l)*o.pr,0))}</b><small>Chiffre</small></div></div>`+
+    H.map(o=>`<div class="oc"><div class="t"><div><b>${o.n}</b><div class="m">${o.a}, ${o.c} · ${pn(o.p).n}</div></div><div class="l">${(o.liv||o.l)} L</div></div><div class="acts"><a class="wa" href="${wa(o.t,`Bonjour ${o.n}, votre citerne a été remplie : ${o.liv||o.l} L de ${pn(o.p).n.toLowerCase()}, soit ${eur((o.liv||o.l)*o.pr)}. Merci ! Leloup 🔥`)}" target="_blank">💬 Envoyer le reçu</a></div></div>`).join('');
+  }
+  if(tab=='prix'){
+    b.innerHTML=`<div class="oc"><b>⛽ Prix du jour (€/L TVAC)</b><p class="m">Changez-les chaque matin selon le prix officiel : le site se met à jour tout seul.</p>
+    ${PRODS.map(p=>`<div class="f" style="margin-bottom:10px"><label>${p.e} ${p.n}</label><input type="number" step="0.001" value="${PRIX[p.k]}" onchange="setP('${p.k}',this.value)"></div>`).join('')}</div>`;
+  }
+}
+function card(o){
+  const msg=`Bonjour ${o.n}, ici Leloup 🔥 Votre commande de ${o.l} L de ${pn(o.p).n.toLowerCase()} est bien reçue. Notre chauffeur passera à ${o.c} ${o.q=='Dès que possible'?'très bientôt':o.q.toLowerCase()}. On vous prévient la veille. Merci !`;
+  return `<div class="oc ${o.st=='new'?'new':''}"><div class="t"><div><b>${o.n}</b><div class="m">📍 ${o.a}, ${o.c}<br>📞 ${o.t} · ⏱️ ${o.q}<br>${pn(o.p).e} ${pn(o.p).n} · 💳 ${o.pay}${o.i?'<br>⚠️ '+o.i:''}</div></div><div class="l">${o.l} L</div></div>
+  <div class="acts"><a class="wa" href="${wa(o.t,msg)}" target="_blank">💬 Confirmer</a><a href="tel:${o.t.replace(/\s/g,'')}">📞</a>
+  <select class="sm" onchange="assign(${o.id},this.value)"><option value="">🚚 Mettre dans…</option>${TRUCKS.map(T=>`<option value="${T.k}">${T.n}</option>`).join('')}</select></div></div>`;
+}
+function assign(id,t){if(!t)return;const o=D.find(x=>x.id==id);o.tr=t;o.st='plan';save();toast('🚚 Ajoutée à '+TRUCKS.find(T=>T.k==t).n);render()}
+function mv(id,d){const S=D.filter(o=>o.st=='plan'&&o.tr==D.find(x=>x.id==id).tr);const i=S.findIndex(o=>o.id==id),j=i+d;if(j<0||j>=S.length)return;const a=D.indexOf(S[i]),b=D.indexOf(S[j]);[D[a],D[b]]=[D[b],D[a]];save();render()}
+function liv(id){const o=D.find(x=>x.id==id);const v=prompt(`Litres réellement livrés chez ${o.n} ?`,o.l);if(v===null)return;o.liv=+v||o.l;o.st='ok';save();toast('✅ Livrée !');render()}
+function waDriver(T,S){return 'https://wa.me/?text='+encodeURIComponent(`🚚 Tournée ${T.n} · ${new Date().toLocaleDateString('fr-BE')}\n\n`+S.map((o,i)=>`${i+1}. ${o.n} · ${o.l} L ${pn(o.p).n}\n📍 ${o.a}, ${o.c}\n📞 ${o.t}${o.i?'\n⚠️ '+o.i:''}`).join('\n\n')+`\n\nTotal : ${S.reduce((s,o)=>s+o.l,0)} L`)}
+function route(S){const p=S.map(o=>encodeURIComponent(o.a+', '+o.c+', Belgique'));return 'https://www.google.com/maps/dir/Route+de+Burdinne+1,+4217+H%C3%A9ron/'+p.join('/')}
+function printT(k){const T=TRUCKS.find(x=>x.k==k),S=D.filter(o=>o.tr==k&&o.st=='plan');const z=$('#printz');z.style.display='block';z.innerHTML=`<h2>🚚 ${T.n} · ${new Date().toLocaleDateString('fr-BE')}</h2><table style="width:100%;border-collapse:collapse;margin-top:12px">`+S.map((o,i)=>`<tr style="border-bottom:1px solid #999"><td style="padding:8px">${i+1}</td><td><b>${o.n}</b><br>${o.a}, ${o.c}<br>${o.t}${o.i?'<br>⚠ '+o.i:''}</td><td>${o.l} L<br>${pn(o.p).n}</td><td>Livré : ______ L</td></tr>`).join('')+`</table><p style="margin-top:10px"><b>Total : ${S.reduce((s,o)=>s+o.l,0)} L</b></p>`;window.print();setTimeout(()=>z.style.display='none',500)}
+function setP(k,v){PRIX[k]=+v;ls.set('ll_prix',PRIX);$('#pj').textContent=PRIX.std.toFixed(2).replace('.',',')+' €';renderProds();toast('⛽ Prix mis à jour sur le site')}
+const NOMS=['Marc Dubois','Julie Lemaire','Famille Henrard','Thierry Gilson','Nathalie Wéry'];
+function demoNew(){const o={id:Date.now(),n:NOMS[Math.random()*5|0],t:'0470 00 00 00',a:'Rue de l\'Église '+(1+Math.random()*60|0),c:COMMUNES[Math.random()*COMMUNES.length|0],q:'Dès que possible',i:'',pay:'Payer au chauffeur (Bancontact / cash)',p:'std',l:[800,1000,1500,2000][Math.random()*4|0],pr:PRIX.std,st:'new',tr:'',d:new Date().toISOString()};D.unshift(o);save();ding();notif(o);tab='cmd';$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t=='cmd'));render()}
+function notif(o){toast(`🔔 Nouvelle commande : ${o.n} · ${o.l} L · ${o.c}`);try{if(Notification.permission=='granted')new Notification('Nouvelle commande de mazout',{body:`${o.n} · ${o.l} L · ${o.c}`})}catch(e){}}
+function ding(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[880,1175,1568].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(1,a.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+.35);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+.4)})}catch(e){}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+</script>
+</body>
+</html>
