@@ -7,8 +7,8 @@
 <meta name="description" content="Commandez votre mazout en 1 minute. Livraison rapide à Héron, Wanze, Andenne, Burdinne, Hannut, Huy… Entreprise familiale depuis 1980.">
 <meta property="og:title" content="Leloup · Votre mazout livré chez vous">
 <meta property="og:description" content="Commandez votre mazout en 1 minute · Entreprise familiale en Hesbaye depuis 1980">
-<meta name="theme-color" content="#ff3d00">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120302'/%3E%3Cpath d='M32 10C24 24 17 31 17 40a15 15 0 0 0 30 0c0-9-7-16-15-30z' fill='%23ff3d00'/%3E%3Cpath d='M32 28c-4 7-7 10-7 14a7 7 0 0 0 14 0c0-4-3-7-7-14z' fill='%23ffb300'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://islamatom.github.io/mes-projet/leloup/og.jpg?v=14"><meta property="og:url" content="https://islamatom.github.io/mes-projet/leloup/"><meta name="theme-color" content="#ff3d00">
+<link rel="icon" href="icon.png?v=14"><link rel="apple-touch-icon" href="icon.png?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,10 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
 @keyframes fireb{50%{background-position:100% 0}}
 .hero h1 em{background:linear-gradient(90deg,#ffd54f,#ff9100,#ff3d00,#ffd54f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fireb 4s linear infinite}
 .drop{filter:drop-shadow(0 0 8px rgba(255,120,0,.8))}
+.lg{height:50px;width:auto;background:#fff;border-radius:12px;padding:3px 6px;box-shadow:0 4px 14px rgba(255,61,0,.25);animation:flick 3s ease-in-out infinite}
+.hd{height:68px}
+.hlogo{display:block;width:150px;background:#fff;border-radius:26px;padding:10px;margin-bottom:18px;box-shadow:0 0 0 4px rgba(255,179,0,.35),0 0 50px rgba(255,90,0,.7);animation:glow 2.5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,179,0,.5),0 0 80px rgba(255,90,0,.95);transform:scale(1.03)}}
 /* sections */
 section{padding:56px 0}
 h2{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.5px}
@@ -137,7 +141,7 @@ footer{padding:30px 0 100px;text-align:center;color:var(--mut);font-size:13px}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .ph{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
-.tabs{display:flex;gap:6px;padding:12px 18px;overflow:auto;position:sticky;top:69px;background:var(--bg);z-index:2}
+.tabs{display:flex;gap:6px;padding:12px 18px;overflow:auto;position:sticky;top:73px;background:var(--bg);z-index:2}
 .tab{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;white-space:nowrap;color:var(--ink)}
 .tab.on{background:var(--ink);color:var(--bg)}
 .tab em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
@@ -179,10 +183,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
 
 <header><div class="wrap hd">
   <button class="ic" onclick="openPn()" aria-label="Espace Leloup">🔒</button>
-  <a href="#" class="logo">
-    <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
-    <div>LELOUP<small>MAZOUT · AGRICOLE</small></div>
-  </a>
+  <a href="#" class="logo"><img class="lg" src="logo.png" alt="Leloup Mazout"></a>
   <div class="sp"></div>
   <button class="ic" id="th" onclick="theme()">🌙</button>
   <a class="callb" href="tel:+3285712531">📞<span>Appeler</span></a>
@@ -190,6 +191,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
 
 <div class="hero">
   <div class="wrap">
+    <img class="hlogo" src="logo.png" alt="Leloup Mazout · Entreprise agricole · Distributeur officiel Q8 Oils">
     <div class="tag"><i class="dot"></i> Livraisons en cours en Hesbaye</div>
     <h1>Votre mazout,<br><em>livré chez vous.</em></h1>
     <p>Commandez en 1 minute depuis votre téléphone. Notre chauffeur passe remplir votre citerne, sans que vous ayez à appeler.</p>
@@ -286,7 +288,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="grid">
-  <div class="card why rv"><div class="e">🛢️</div><b>Huiles</b><p>Huiles hydrauliques et huiles moteur pour la plupart des véhicules du marché.</p></div>
+  <div class="card why rv"><div class="e">🛢️</div><b>Huiles · distributeur officiel Q8 Oils</b><p>Huiles hydrauliques et huiles moteur pour la plupart des véhicules du marché.</p></div>
   <div class="card why rv"><div class="e">🧯</div><b>Citernes</b><p>Beaucoup de modèles disponibles : appelez-nous, on vous conseille la bonne.</p></div>
   <div class="card why rv"><div class="e">🏗️</div><b>Terrassement</b><p>Bennes pour travaux publics.</p></div>
 </div></div></section>
@@ -310,13 +312,13 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
   </div>
 </div></section>
 
-<footer>Aperçu v1.4 · © Leloup · Mazout & entreprise agricole · Héron</footer>
+<footer><img src="logo.png" alt="Leloup" style="width:90px;background:#fff;border-radius:16px;padding:6px;margin-bottom:10px"><br>Aperçu v1.5 · © Leloup · Mazout & entreprise agricole · Héron</footer>
 <a class="fab" href="https://wa.me/32475744609" target="_blank" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 
 <!-- ===== PANEL ===== -->
 <div id="pn">
   <div id="lk" class="lock">
-    <svg class="drop" style="width:60px;height:60px" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
+    <img src="logo.png" alt="Leloup" style="width:110px;background:#fff;border-radius:20px;padding:8px;box-shadow:var(--sh)">
     <h2 style="margin-top:8px">Espace Leloup</h2>
     <p class="sub">Entrez votre code</p>
     <div class="code" id="cd"><i></i><i></i><i></i><i></i></div>
@@ -326,7 +328,7 @@ select.sm{padding:8px;border-radius:10px;border:1px solid var(--line);background
   </div>
   <div id="app" style="display:none">
     <div class="ph">
-      <svg class="drop" viewBox="0 0 64 64"><path d="M32 6C23 22 14 30 14 41a18 18 0 0 0 36 0C50 30 41 22 32 6z" fill="#ff3d00"/><path d="M32 27c-5 8-8 11-8 16a8 8 0 0 0 16 0c0-5-3-8-8-16z" fill="#ffd54f"/></svg>
+      <img src="logo.png" alt="" style="height:44px;background:#fff;border-radius:10px;padding:3px">
       <b style="font-size:18px">Panel Leloup</b><div class="sp"></div>
       <button class="ic" onclick="demoNew()" title="Simuler une commande">🔔</button>
       <button class="ic" onclick="theme()">🌓</button>
