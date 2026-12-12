@@ -126,12 +126,18 @@ footer{text-align:center;padding:30px 18px 110px;color:var(--mut);font-size:13px
 /* PATRON + ATELIER */
 .boss{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(227,18,58,.25)}
 .boss img,.shop img{width:100%;display:block}
-.boss.on img,.shop.on img{animation:kb 2.5s ease-out both}
-.boss::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.92))}
+.boss.on>img:first-child,.shop.on img{animation:kb 2.5s ease-out both}
+.boss::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.92))}
 .boss .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:2;color:#fff}
+.boss>img:first-child{height:min(600px,150vw);object-fit:cover;object-position:center 20%}
+.boss .inset{position:absolute;right:16px;top:16px;width:92px!important;height:92px;border-radius:50%;z-index:3;border:3px solid #fff;box-shadow:0 0 0 4px var(--red),0 10px 30px rgba(0,0,0,.5);opacity:0}
+.boss.on .inset{animation:popin .6s 1.3s cubic-bezier(.2,1.6,.4,1) both,ringp 2.4s 2s infinite}
+@keyframes popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.boss .spec{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;padding:7px 12px;border-radius:30px;background:linear-gradient(135deg,var(--red),var(--pink))}
+@keyframes ringp{50%{box-shadow:0 0 0 8px rgba(227,18,58,.5),0 10px 30px rgba(0,0,0,.5)}}
 .boss .cap h3{font-size:34px;font-weight:900;line-height:1}
 .boss .cap p{opacity:.85;margin-top:6px}
-.tag{position:absolute;top:18px;right:14px;z-index:2;background:#fff;color:#111;font-weight:900;font-size:16px;padding:8px 12px;border-radius:8px;border:3px solid var(--red);transform:rotate(-8deg);opacity:0}
+.tag{position:absolute;top:22px;left:14px;z-index:2;background:#fff;color:#111;font-weight:900;font-size:16px;padding:8px 12px;border-radius:8px;border:3px solid var(--red);transform:rotate(-8deg);opacity:0}
 .boss.on .tag{animation:stamp .6s .8s both}
 .soc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .soc a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:700}
@@ -276,8 +282,9 @@ footer{text-align:center;padding:30px 18px 110px;color:var(--mut);font-size:13px
 <section>
  <h2 class="reveal">Le <i>patron</i></h2>
  <p class="lead reveal">Derrière Optimal Center, il y a Seb — et sa communauté <b>seb.automobiles</b>.</p>
- <div class="boss reveal"><img src="seb2.jpg" alt="Seb, Optimal Center"><div class="tag">#salut.ma.couille</div>
-  <div class="cap"><h3>Seb</h3><p>Fondateur d'Optimal Center · seb.automobiles</p></div></div>
+ <div class="boss reveal"><img src="seb.jpg" alt="Seb, Optimal Center"><div class="tag">#salut.ma.couille</div>
+  <img class="inset" src="seb-rond.jpg" alt="">
+  <div class="cap"><h3>Seb</h3><p>Fondateur d'Optimal Center · seb.automobiles</p><div class="spec">⚙️ Grosse mécanique · spécialiste rectification moteur</div></div></div>
  <div class="soc reveal">
   <a href="https://www.instagram.com/seb.automobiles/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e1306c"/></svg>Instagram</a>
   <a href="https://www.tiktok.com/@seb.automobiles" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></svg>TikTok</a>
