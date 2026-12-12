@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Optimal Center — Mécanique · FAP · Detailing · Pneus</title>
-<meta name="description" content="Optimal Center à Fernelmont : mécanique, nettoyage FAP, detailing et pneus, à domicile et en atelier.">
+<meta name="description" content="Optimal Center à Fernelmont : mécanique, nettoyage FAP, detailing et pneus, à domicile et en atelier. Rendez-vous en ligne.">
 <meta property="og:title" content="Optimal Center — Mécanique · FAP · Detailing · Pneus">
-<meta property="og:description" content="À domicile & en atelier — Fernelmont. Prenez rendez-vous en ligne.">
+<meta property="og:description" content="À domicile & en atelier — Fernelmont. Prenez rendez-vous en ligne en 1 minute.">
 <meta property="og:image" content="https://islamatom.github.io/mes-projet/seb-automobile/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.png">
@@ -15,159 +15,378 @@
 <style>
 :root{--red:#e3123a;--pink:#ff2d6f;--bg:#0d0d0f;--card:#17171b;--line:#2a2a30;--txt:#f3f3f5;--mut:#a3a3ad}
 [data-theme=light]{--bg:#f4f4f6;--card:#fff;--line:#e2e2e8;--txt:#141417;--mut:#5d5d68}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);transition:background .4s,color .4s;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(var(--bg),transparent)}
+button{font:inherit;color:inherit}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;transition:.3s}
+.top.s{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .mini{height:34px;border-radius:8px;opacity:0;transition:.3s}
+.top.s .mini{opacity:1}
 .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;cursor:pointer}
+.rgt{display:flex;gap:8px}
 /* HERO */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 18px 30px;position:relative;overflow:hidden;
- background:radial-gradient(ellipse at 50% 30%,rgba(227,18,58,.22),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),#0d0d0f;color:#fff}
-.logo{width:min(320px,80vw);border-radius:18px;animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 0 25px rgba(227,18,58,.45))}
-.logo-wrap{position:relative}
+ background:radial-gradient(ellipse at 50% 28%,rgba(227,18,58,.25),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),#0d0d0f;color:#fff;perspective:900px}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);animation:rise linear infinite;opacity:0}
+.logo-wrap{position:relative;transform-style:preserve-3d;will-change:transform}
+.logo{width:min(320px,80vw);border-radius:18px;display:block;animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 0 25px rgba(227,18,58,.45))}
 .logo-wrap::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s 1.2s infinite}
 .tags{margin:20px 0 6px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.tags span{padding:7px 12px;border:1px solid rgba(255,255,255,.18);border-radius:30px;font-weight:700;font-size:13px;letter-spacing:.5px;opacity:0;animation:up .6s both}
+.tags span{padding:7px 12px;border:1px solid rgba(255,255,255,.18);border-radius:30px;font-weight:700;font-size:13px;letter-spacing:.5px;animation:up .6s both}
 .tags span:nth-child(1){animation-delay:.6s}.tags span:nth-child(2){animation-delay:.75s}.tags span:nth-child(3){animation-delay:.9s}.tags span:nth-child(4){animation-delay:1.05s}
 .tags b{color:var(--pink)}
 .sub{color:#c9c9d1;margin-top:8px;animation:up .6s 1.2s both}
 .car{width:min(560px,105vw);margin-top:18px;animation:drive 1.4s 1s cubic-bezier(.15,.8,.25,1) both;mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 60%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 60%,transparent 100%)}
 .road{width:70%;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 18px var(--red);animation:glow 2s infinite alternate}
 .cta{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;margin-top:22px;animation:up .6s 1.6s both}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:14px;font-weight:800;font-size:16px;border:0;cursor:pointer}
-.btn.red{background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;box-shadow:0 8px 25px rgba(227,18,58,.4);animation:pulse 2.2s 2.5s infinite}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:14px;font-weight:800;font-size:16px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;box-shadow:0 8px 25px rgba(227,18,58,.4)}
+.btn.big{font-size:18px;padding:19px;animation:pulse 2.2s 2.5s infinite}
 .btn.ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn.soft{background:var(--card);border:1px solid var(--line)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scroll{margin-top:24px;font-size:12px;color:#888;animation:bob 2s infinite}
 /* SECTIONS */
 section{padding:50px 18px;max-width:900px;margin:auto}
-h2{font-size:26px;font-weight:900;margin-bottom:6px}
+h2{font-size:27px;font-weight:900;margin-bottom:6px}
 h2 i{font-style:normal;color:var(--red)}
-.lead{color:var(--mut);margin-bottom:22px}
+.lead{color:var(--mut);margin-bottom:22px;line-height:1.5}
 .grid{display:grid;gap:14px}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start;position:relative;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start;position:relative;overflow:hidden;cursor:pointer}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--red),var(--pink))}
-.card .e{font-size:30px;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--red);transition:transform .4s}
-.card:hover .e{transform:rotate(-12deg) scale(1.1)}
+.card .e{font-size:28px;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--red);transition:transform .4s}
+.card:hover .e,.card.on .e{transform:rotate(-12deg) scale(1.1)}
 .card h3{font-size:17px;margin-bottom:4px}.card p{color:var(--mut);font-size:14px;line-height:1.45}
 .where{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--red)}
+.go{position:absolute;right:14px;bottom:12px;font-size:12px;font-weight:800;color:var(--red)}
 .reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.8,.3,1)}
 .reveal.on{opacity:1;transform:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
-.box .n{font-size:32px}.box b{display:block;margin:6px 0 2px}.box small{color:var(--mut)}
-/* RDV */
-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
-label{font-size:13px;font-weight:700;color:var(--mut)}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:16px;margin-top:5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{padding:10px 14px;border-radius:30px;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px;background:var(--bg)}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
-.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:230px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center}
+.box .n{font-size:28px}.box b{display:block;margin:6px 0 2px;font-size:14px}.box small{color:var(--mut);font-size:12px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.st{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.st::before{counter-increment:s;content:counter(s);width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--red),var(--pink))}
+.st small{color:var(--mut);display:block}
+.zones{display:flex;flex-wrap:wrap;gap:8px}
+.zones span{padding:8px 12px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:230px;margin-top:14px}
 .map iframe{width:100%;height:100%;border:0}
-footer{text-align:center;padding:30px 18px 100px;color:var(--mut);font-size:13px}
+footer{text-align:center;padding:30px 18px 110px;color:var(--mut);font-size:13px}
 .fab{position:fixed;right:16px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 25px rgba(0,0,0,.35);animation:bob 2.5s infinite}
 .fab svg{width:30px;fill:#fff}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,40px);opacity:0;background:#111;color:#fff;padding:14px 18px;border-radius:14px;border:1px solid var(--red);z-index:50;transition:.4s;width:max-content;max-width:90vw;text-align:center}
+.sticky{position:fixed;left:14px;right:84px;bottom:18px;z-index:29;transform:translateY(120px);transition:.4s}
+.sticky.on{transform:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,40px);opacity:0;background:#111;color:#fff;padding:14px 18px;border-radius:14px;border:1px solid var(--red);z-index:200;transition:.4s;width:max-content;max-width:90vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:none;place-items:center;padding:20px}
-.modal.on{display:grid}
-.modal .in{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:340px;text-align:center}
-.modal input{text-align:center;font-size:26px;letter-spacing:10px}
-@keyframes pop{from{opacity:0;transform:scale(.6) translateY(-30px)}}
+/* INTRO RDV (logo + son) */
+#launch{position:fixed;inset:0;z-index:150;background:#000;display:none;place-items:center;overflow:hidden}
+#launch.on{display:grid}
+#launch .beam{position:absolute;width:200vmax;height:200vmax;background:conic-gradient(from 0deg,transparent,rgba(227,18,58,.35),transparent 30%);animation:spin 1.2s linear infinite}
+#launch img{width:min(300px,75vw);border-radius:18px;position:relative;animation:ignite 1.9s cubic-bezier(.2,1.2,.3,1) both}
+#launch .flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.9),transparent 60%);opacity:0;animation:flash 1.9s both}
+#launch p{position:absolute;bottom:18%;color:#fff;font-weight:800;letter-spacing:3px;font-size:13px;animation:up .5s .6s both}
+#launch .bar{position:absolute;bottom:14%;width:60%;max-width:260px;height:4px;border-radius:4px;background:#222;overflow:hidden}
+#launch .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--pink));animation:fill 1.8s ease-in both}
+/* RDV SHEET */
+#rdv{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;flex-direction:column}
+#rdv.on{display:flex;animation:slide .45s cubic-bezier(.2,.9,.3,1)}
+.rh{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+.rh img{height:38px;border-radius:8px}
+.rh .x{margin-left:auto}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--red),var(--pink));transition:width .5s}
+.rb{flex:1;overflow:auto;padding:20px 16px 120px}
+.pane{display:none;animation:fadein .4s}
+.pane.on{display:block}
+.pane h3{font-size:22px;margin-bottom:4px}
+.pane .lead{margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;width:100%}
+.opt .e{font-size:26px}
+.opt small{display:block;color:var(--mut);font-weight:400}
+.opt.on{border-color:var(--red);box-shadow:0 0 0 4px rgba(227,18,58,.15)}
+.lbl{font-size:13px;font-weight:800;color:var(--mut);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.day{flex:none;width:64px;padding:10px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:center;cursor:pointer}
+.day small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase}
+.day b{font-size:20px}
+.day.on{border-color:var(--red);background:var(--red);color:#fff}.day.on small{color:#fff}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hr{padding:12px 0;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.hr.on{border-color:var(--red);background:var(--red);color:#fff}
+.hr.off{opacity:.3;text-decoration:line-through;pointer-events:none}
+.f{display:grid;gap:12px}
+.f label{font-size:13px;font-weight:700;color:var(--mut)}
+.f input,.f textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;margin-top:5px;font-family:inherit}
+.f input.bad{border-color:var(--red);animation:shake .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{padding:10px 14px;border-radius:30px;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px;background:var(--card)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.rf{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;z-index:125}
+.rf .btn{flex:1}
+.rf .back{flex:0 0 56px}
+/* TICKET */
+.ok{text-align:center}
+.check{width:90px;height:90px;margin:10px auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--pink));display:grid;place-items:center;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 40px rgba(227,18,58,.6)}
+.check svg{width:46px;stroke:#fff;stroke-width:4;fill:none;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .4s forwards}
+.ticket{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;animation:up .5s .5s both}
+.ticket .th{background:linear-gradient(135deg,#1a0a0f,#2b0d16);padding:14px;display:flex;align-items:center;gap:10px;color:#fff}
+.ticket .th img{height:40px;border-radius:8px}
+.ticket .tl{padding:6px 16px 14px}
+.ticket .tl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ticket .tl div:last-child{border:0}
+.ticket .tl span{color:var(--mut)}
+.ticket .tl b{text-align:right}
+.acts{display:grid;gap:10px}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:300;animation:fall linear forwards;pointer-events:none}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:210;display:none;place-items:center;padding:20px}
+.mod.on{display:grid}
+.mod .in{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:340px;text-align:center}
+.mod input{width:100%;text-align:center;font-size:26px;letter-spacing:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
 @keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes fadein{from{opacity:0;transform:translateX(20px)}}
 @keyframes drive{from{opacity:0;transform:translateX(-60%) scale(.9)}}
 @keyframes glow{to{opacity:.4}}
-@keyframes pulse{50%{box-shadow:0 8px 35px rgba(255,45,111,.75)}}
+@keyframes pulse{50%{box-shadow:0 8px 38px rgba(255,45,111,.8)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70vh)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ignite{0%{opacity:0;transform:scale(.3) rotate(-8deg);filter:brightness(0)}35%{opacity:1;filter:brightness(.4)}55%{transform:scale(1.12);filter:brightness(2) drop-shadow(0 0 40px #ff2d6f)}62%{transform:scale(1) translateX(-4px)}66%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:scale(1);filter:brightness(1) drop-shadow(0 0 30px rgba(227,18,58,.7))}}
+@keyframes flash{0%,50%{opacity:0}55%{opacity:1}80%{opacity:0}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes slide{from{transform:translateY(100%)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="top">
+<div class="top" id="top">
  <button class="ic" id="lock" aria-label="Accès commerçant">🔒</button>
- <button class="ic" id="mode" aria-label="Mode jour / nuit">☀️</button>
+ <img class="mini" src="logo.jpg" alt="">
+ <div class="rgt"><button class="ic" id="snd" aria-label="Son">🔊</button><button class="ic" id="mode" aria-label="Mode jour / nuit">☀️</button></div>
 </div>
 
-<header class="hero">
- <div class="logo-wrap"><img class="logo" src="logo.jpg" alt="Optimal Center"></div>
+<header class="hero" id="hero">
+ <div class="logo-wrap" id="lw"><img class="logo" src="logo.jpg" alt="Optimal Center"></div>
  <div class="tags"><span>MÉCANIQUE</span><span><b>•</b> FAP</span><span><b>•</b> DETAILING</span><span><b>•</b> PNEUS</span></div>
- <p class="sub">À domicile & en atelier — Fernelmont, Namur et environs</p>
+ <p class="sub">À domicile & en atelier — Fernelmont, Namur, Charleroi et environs</p>
  <img class="car" src="car.jpg" alt="">
  <div class="road"></div>
  <div class="cta">
-  <a class="btn red" href="#rdv">📅 Prendre rendez-vous</a>
+  <button class="btn red big" data-rdv>📅 Prendre rendez-vous</button>
   <div class="row">
    <a class="btn ghost" href="tel:+32487577061">📞 Appeler</a>
    <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Franc-Waret+21A+5380+Fernelmont" target="_blank">📍 Itinéraire</a>
   </div>
  </div>
+ <div class="scroll">▼ Découvrir</div>
 </header>
 
 <section id="services">
  <h2 class="reveal">Nos <i>services</i></h2>
- <p class="lead reveal">Tout pour votre voiture, au même endroit — ou directement chez vous.</p>
+ <p class="lead reveal">Tout pour votre voiture, au même endroit — ou directement chez vous. Touchez un service pour réserver.</p>
  <div class="grid">
-  <div class="card reveal"><div class="e">🔧</div><div><h3>Mécanique générale</h3><p>Entretien, vidange, freins, distribution, diagnostic toutes marques.</p><span class="where">Atelier</span></div></div>
-  <div class="card reveal"><div class="e">💨</div><div><h3>Nettoyage FAP & décalaminage</h3><p>Filtre à particules bouché ? Perte de puissance ? On le nettoie sans le remplacer.</p><span class="where">Domicile & atelier</span></div></div>
-  <div class="card reveal"><div class="e">✨</div><div><h3>Detailing & esthétique</h3><p>Polissage, protection céramique, nettoyage intérieur en profondeur.</p><span class="where">Atelier</span></div></div>
-  <div class="card reveal"><div class="e">🛞</div><div><h3>Pneus</h3><p>Montage, équilibrage, changement saisonnier — on se déplace chez vous ou au travail.</p><span class="where">Domicile & atelier</span></div></div>
+  <div class="card reveal" data-rdv="0"><div class="e">🔧</div><div><h3>Mécanique générale</h3><p>Entretien, vidange, freins, distribution, diagnostic toutes marques.</p><span class="where">🏭 Atelier</span></div><span class="go">Réserver ›</span></div>
+  <div class="card reveal" data-rdv="1"><div class="e">💨</div><div><h3>Nettoyage FAP & décalaminage</h3><p>Voyant allumé ? Perte de puissance ? On nettoie votre filtre à particules sans le remplacer.</p><span class="where">🏠 Domicile · 🏭 Atelier</span></div><span class="go">Réserver ›</span></div>
+  <div class="card reveal" data-rdv="2"><div class="e">✨</div><div><h3>Detailing & esthétique</h3><p>Polissage, protection céramique, nettoyage intérieur en profondeur.</p><span class="where">🏭 Atelier</span></div><span class="go">Réserver ›</span></div>
+  <div class="card reveal" data-rdv="3"><div class="e">🛞</div><div><h3>Pneus</h3><p>Montage, équilibrage, changement été / hiver — on se déplace chez vous ou au travail.</p><span class="where">🏠 Domicile · 🏭 Atelier</span></div><span class="go">Réserver ›</span></div>
  </div>
 </section>
 
 <section>
- <div class="two">
+ <div class="stats">
   <div class="box reveal"><div class="n">🏠</div><b>À domicile</b><small>On vient à vous</small></div>
-  <div class="box reveal"><div class="n">🏭</div><b>En atelier</b><small>Fernelmont</small></div>
+  <div class="box reveal"><div class="n">🚗</div><b>Toutes marques</b><small>Essence, diesel, hybride</small></div>
+  <div class="box reveal"><div class="n">⚡</div><b>RDV rapide</b><small>En 1 minute</small></div>
  </div>
 </section>
 
-<section id="rdv">
- <h2 class="reveal">Prendre <i>rendez-vous</i></h2>
- <p class="lead reveal">Choisissez, envoyez — on vous confirme sur WhatsApp.</p>
- <form class="reveal" id="f">
-  <div><label>Service</label><div class="chips" id="chips"><span class="chip on">🔧 Mécanique</span><span class="chip">💨 FAP</span><span class="chip">✨ Detailing</span><span class="chip">🛞 Pneus</span></div></div>
-  <div><label>Où ?</label><div class="chips" id="lieu"><span class="chip on">🏭 À l'atelier</span><span class="chip">🏠 Chez moi</span></div></div>
-  <div><label>Date souhaitée</label><input type="date" required></div>
-  <div><label>Votre nom</label><input placeholder="Ex : Julien" required></div>
-  <div><label>Téléphone</label><input type="tel" placeholder="04xx xx xx xx" required></div>
-  <div><label>Voiture (marque / modèle)</label><input placeholder="Ex : Golf 7 diesel"></div>
-  <button class="btn red" type="submit">Envoyer ma demande</button>
- </form>
+<section>
+ <h2 class="reveal">Comment <i>ça marche</i></h2>
+ <p class="lead reveal">Simple, sans prise de tête.</p>
+ <div class="steps">
+  <div class="st reveal"><div><b>Vous réservez en ligne</b><small>Service, jour et heure — 1 minute</small></div></div>
+  <div class="st reveal"><div><b>On vous confirme sur WhatsApp</b><small>Rapidement, avec le prix si besoin</small></div></div>
+  <div class="st reveal"><div><b>On s'occupe de votre voiture</b><small>À l'atelier ou chez vous</small></div></div>
+ </div>
 </section>
 
 <section>
- <h2 class="reveal">Nous <i>trouver</i></h2>
- <p class="lead reveal">Rue de Franc-Waret 21A, 5380 Fernelmont</p>
+ <h2 class="reveal">Zones <i>desservies</i></h2>
+ <p class="lead reveal">Atelier à Fernelmont — à domicile dans toute la région.</p>
+ <div class="zones reveal"><span>📍 Fernelmont</span><span>Namur</span><span>Andenne</span><span>Éghezée</span><span>Gembloux</span><span>Charleroi</span><span>+ environs</span></div>
  <div class="map reveal"><iframe loading="lazy" src="https://www.google.com/maps?q=Rue+de+Franc-Waret+21A,+5380+Fernelmont&output=embed"></iframe></div>
+ <p class="lead reveal" style="margin-top:12px">Rue de Franc-Waret 21A, 5380 Fernelmont · <a href="tel:+32487577061" style="color:var(--red);font-weight:700">0487 57 70 61</a></p>
 </section>
 
 <footer>© Optimal Center — Mécanique · FAP · Detailing · Pneus</footer>
 
+<div class="sticky" id="sticky"><button class="btn red" data-rdv style="width:100%">📅 Prendre rendez-vous</button></div>
 <a class="fab" href="https://wa.me/32487577061" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg></a>
 
+<!-- Animation logo + moteur -->
+<div id="launch"><div class="beam"></div><div class="flash"></div><img src="logo.jpg" alt=""><p>DÉMARRAGE…</p><div class="bar"><i></i></div></div>
+
+<!-- Prise de RDV -->
+<div id="rdv">
+ <div class="rh"><img src="logo.jpg" alt=""><div><b>Rendez-vous</b><br><small style="color:var(--mut)" id="stp">Étape 1 sur 4</small></div><button class="ic x" id="close" aria-label="Fermer">✕</button></div>
+ <div class="prog"><i id="pg"></i></div>
+ <div class="rb" id="rb">
+  <div class="pane on" data-p="0">
+   <h3>Quel service ? 🔧</h3><p class="lead">Choisissez ce dont votre voiture a besoin.</p>
+   <div class="opts" id="svc">
+    <button class="opt"><span class="e">🔧</span><span><b>Mécanique générale</b><small>Entretien, freins, diagnostic…</small></span></button>
+    <button class="opt"><span class="e">💨</span><span><b>Nettoyage FAP & décalaminage</b><small>Filtre à particules, perte de puissance</small></span></button>
+    <button class="opt"><span class="e">✨</span><span><b>Detailing & esthétique</b><small>Polissage, céramique, intérieur</small></span></button>
+    <button class="opt"><span class="e">🛞</span><span><b>Pneus</b><small>Montage, équilibrage, été / hiver</small></span></button>
+   </div>
+   <div class="lbl">Où ?</div>
+   <div class="opts two" id="lieu">
+    <button class="opt on"><span class="e">🏭</span><span><b>À l'atelier</b><small>Fernelmont</small></span></button>
+    <button class="opt"><span class="e">🏠</span><span><b>Chez moi</b><small>On se déplace</small></span></button>
+   </div>
+  </div>
+  <div class="pane" data-p="1">
+   <h3>Quand ? 📅</h3><p class="lead">Choisissez un jour puis une heure.</p>
+   <div class="lbl">Jour</div><div class="days" id="days"></div>
+   <div class="lbl">Heure</div><div class="hours" id="hours"></div>
+  </div>
+  <div class="pane" data-p="2">
+   <h3>Votre voiture 🚗</h3><p class="lead">Pour qu'on prépare les bonnes pièces.</p>
+   <div class="f">
+    <div class="two"><div><label>Marque *</label><input id="marque" placeholder="Ex : BMW"></div><div><label>Modèle</label><input id="modele" placeholder="Ex : Série 1"></div></div>
+    <div><label>Carburant *</label><div class="chips" id="carbu"><span class="chip">Diesel</span><span class="chip">Essence</span><span class="chip">Hybride</span><span class="chip">Électrique</span></div></div>
+    <div><label>Année *</label><input id="annee" inputmode="numeric" maxlength="4" placeholder="Ex : 2016"></div>
+    <div><label>Le problème (facultatif)</label><textarea id="pb" rows="3" placeholder="Ex : voyant moteur allumé, bruit au freinage…"></textarea></div>
+   </div>
+  </div>
+  <div class="pane" data-p="3">
+   <h3>Vos coordonnées 👤</h3><p class="lead">Pour vous confirmer le rendez-vous.</p>
+   <div class="f">
+    <div class="two"><div><label>Prénom *</label><input id="prenom" autocomplete="given-name"></div><div><label>Nom *</label><input id="nom" autocomplete="family-name"></div></div>
+    <div><label>Téléphone (WhatsApp) *</label><input id="tel" type="tel" autocomplete="tel" placeholder="04xx xx xx xx"></div>
+    <div><label>E-mail *</label><input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.be"></div>
+    <div><label id="adrl">Adresse *</label><input id="adr" autocomplete="street-address" placeholder="Rue, n°, code postal, ville"></div>
+   </div>
+  </div>
+  <div class="pane ok" data-p="4">
+   <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+   <h3>C'est réservé, <span id="okn"></span> ! 🏁</h3>
+   <p class="lead">Votre demande est bien partie. Optimal Center vous confirme très vite sur WhatsApp.</p>
+   <div class="ticket"><div class="th"><img src="logo.jpg" alt=""><div><b>Votre rendez-vous</b><br><small style="opacity:.7" id="ref"></small></div></div><div class="tl" id="tl"></div></div>
+   <div class="acts">
+    <button class="btn red" id="cal">📆 Ajouter à mon agenda</button>
+    <a class="btn soft" id="iti" target="_blank">📍 Itinéraire</a>
+    <button class="btn soft" id="fin">Retour au site</button>
+   </div>
+  </div>
+ </div>
+ <div class="rf" id="rf"><button class="btn soft back" id="prev" aria-label="Retour">‹</button><button class="btn red" id="next">Continuer ›</button></div>
+</div>
+
 <div class="toast" id="t"></div>
-<div class="modal" id="m"><div class="in">
+<div class="mod" id="m"><div class="in">
  <h3 style="margin-bottom:6px">🔒 Espace commerçant</h3><p style="color:var(--mut);font-size:14px;margin-bottom:10px">Code d'accès</p>
  <input id="code" inputmode="numeric" maxlength="4" placeholder="••••">
- <button class="btn red" style="width:100%;margin-top:12px" id="ok">Entrer</button>
+ <button class="btn red" style="width:100%;margin-top:12px" id="okc">Entrer</button>
 </div></div>
 
 <script>
-const $=s=>document.querySelector(s),html=document.documentElement;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],html=document.documentElement;
 function toast(x){const t=$('#t');t.textContent=x;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),3000)}
-let th='dark';try{th=localStorage.getItem('oc-th')||'dark'}catch(e){}
-function setT(v){th=v;html.dataset.theme=v;$('#mode').textContent=v==='dark'?'☀️':'🌙';try{localStorage.setItem('oc-th',v)}catch(e){}}
+const ls={g(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* thème */
+let th=ls.g('oc-th','dark');function setT(v){th=v;html.dataset.theme=v;$('#mode').textContent=v==='dark'?'☀️':'🌙';ls.s('oc-th',v)}
 setT(th);$('#mode').onclick=()=>setT(th==='dark'?'light':'dark');
-document.querySelectorAll('.chips').forEach(g=>g.onclick=e=>{if(!e.target.classList.contains('chip'))return;g.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on')});
-$('#f').onsubmit=e=>{e.preventDefault();toast('✅ Demande envoyée ! On vous confirme très vite sur WhatsApp.');e.target.reset()};
+/* son */
+let sound=ls.g('oc-snd','1')==='1';function setS(v){sound=v;$('#snd').textContent=v?'🔊':'🔇';ls.s('oc-snd',v?'1':'0')}setS(sound);
+$('#snd').onclick=()=>{setS(!sound);if(sound)blip()};
+let ac;function A(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function engine(){ if(!sound)return; const c=A(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter(),ws=c.createWaveShaper();
+ const cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*4)}ws.curve=cv;
+ o.type='sawtooth';o2.type='square';f.type='lowpass';f.Q.value=6;
+ const F=o.frequency,F2=o2.frequency;
+ F.setValueAtTime(28,t);F.linearRampToValueAtTime(34,t+.35);F.exponentialRampToValueAtTime(150,t+.85);F.exponentialRampToValueAtTime(60,t+1.25);F.exponentialRampToValueAtTime(170,t+1.55);F.exponentialRampToValueAtTime(45,t+2.3);
+ F2.setValueAtTime(14,t);F2.linearRampToValueAtTime(17,t+.35);F2.exponentialRampToValueAtTime(75,t+.85);F2.exponentialRampToValueAtTime(30,t+1.25);F2.exponentialRampToValueAtTime(85,t+1.55);F2.exponentialRampToValueAtTime(22,t+2.3);
+ f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1400,t+.85);f.frequency.linearRampToValueAtTime(600,t+1.25);f.frequency.linearRampToValueAtTime(1600,t+1.55);f.frequency.linearRampToValueAtTime(350,t+2.3);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.08);g.gain.setValueAtTime(.35,t+1.9);g.gain.linearRampToValueAtTime(0,t+2.4);
+ o.connect(ws);o2.connect(ws);ws.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+2.5);o2.stop(t+2.5);
+ /* démarreur */ const n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.sin(i/c.sampleRate*2*Math.PI*18)>0?1:.3);
+ const ng=c.createGain(),nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=900;ng.gain.value=.25;n.buffer=b;n.connect(nf);nf.connect(ng);ng.connect(c.destination);n.start(t);
+}
+function blip(f=880){if(!sound)return;const c=A(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13)}
+function win(){if(!sound)return;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>blip(f),i*110))}
+/* étincelles hero */
+const hero=$('#hero');for(let i=0;i<22;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.bottom=Math.random()*30+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=Math.random()*5+'s';hero.appendChild(s)}
+/* 3D logo au défilement + barre */
+const lw=$('#lw');addEventListener('scroll',()=>{const y=scrollY,h=innerHeight;if(y<h){const p=y/h;lw.style.transform=`rotateY(${p*70}deg) rotateX(${p*20}deg) scale(${1-p*.35})`;lw.style.opacity=1-p*.9}
+ $('#top').classList.toggle('s',y>h*.6);$('#sticky').classList.toggle('on',y>h*.8)},{passive:true});
+/* apparition */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+/* ===== RDV ===== */
+const R={svc:null,lieu:0,day:null,hour:null,carbu:null};let step=0;
+const SV=['Mécanique générale','Nettoyage FAP & décalaminage','Detailing & esthétique','Pneus'];
+function openRdv(pre){ engine(); $('#launch').classList.add('on');
+ setTimeout(()=>{$('#launch').classList.remove('on');$('#rdv').classList.add('on');document.body.style.overflow='hidden';
+  if(pre!==undefined&&pre!==''){pick('#svc',+pre);R.svc=+pre}go(0)},1900)}
+$$('[data-rdv]').forEach(b=>b.onclick=()=>openRdv(b.dataset.rdv));
+function closeRdv(){$('#rdv').classList.remove('on');document.body.style.overflow=''}
+$('#close').onclick=closeRdv;$('#fin').onclick=()=>{closeRdv();reset()};
+function pick(sel,i){$$(sel+'>*').forEach((e,j)=>e.classList.toggle('on',j===i))}
+$$('#svc .opt').forEach((b,i)=>b.onclick=()=>{R.svc=i;pick('#svc',i);blip()});
+$$('#lieu .opt').forEach((b,i)=>b.onclick=()=>{R.lieu=i;pick('#lieu',i);blip()});
+$$('#carbu .chip').forEach((b,i)=>b.onclick=()=>{R.carbu=b.textContent;pick('#carbu',i);blip()});
+/* jours */
+const J=['dim','lun','mar','mer','jeu','ven','sam'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const days=[];for(let d=new Date(),n=0;days.length<12;n++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n+1);if(x.getDay()!==0)days.push(x)}
+$('#days').innerHTML=days.map((x,i)=>`<button class="day" data-i="${i}"><small>${J[x.getDay()]}</small><b>${x.getDate()}</b><small>${M[x.getMonth()]}</small></button>`).join('');
+const HS=['08:30','09:30','10:30','11:30','13:30','14:30','15:30','16:30'];
+function hours(){const x=days[R.day];const sat=x&&x.getDay()===6;
+ $('#hours').innerHTML=HS.map((h,i)=>{const off=!x||(sat&&i>3)||((x.getDate()*7+i*3)%5===0);return `<button class="hr${off?' off':''}${R.hour===h?' on':''}" data-h="${h}">${h}</button>`}).join('');
+ $$('#hours .hr').forEach(b=>b.onclick=()=>{R.hour=b.dataset.h;$$('#hours .hr').forEach(e=>e.classList.toggle('on',e===b));blip()})}
+hours();
+$$('#days .day').forEach(b=>b.onclick=()=>{R.day=+b.dataset.i;R.hour=null;$$('#days .day').forEach(e=>e.classList.toggle('on',e===b));hours();blip()});
+function go(s){step=s;$$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===s));$('#pg').style.width=Math.min(100,(s+1)*25)+'%';
+ $('#stp').textContent=s<4?`Étape ${s+1} sur 4`:'Confirmé ✅';$('#rf').style.display=s<4?'flex':'none';$('#prev').style.visibility=s?'visible':'hidden';
+ $('#next').textContent=s===3?'✅ Confirmer le rendez-vous':'Continuer ›';$('#rb').scrollTop=0;
+ $('#adrl').textContent=R.lieu===1?'Adresse où on vient * (votre voiture sera là)':'Adresse *'}
+$('#prev').onclick=()=>go(Math.max(0,step-1));
+function need(ids){let ok=true;ids.forEach(id=>{const e=$('#'+id);const bad=!e.value.trim()||(id==='mail'&&!/^\S+@\S+\.\S+$/.test(e.value))||(id==='tel'&&e.value.replace(/\D/g,'').length<9)||(id==='annee'&&!/^(19|20)\d\d$/.test(e.value));e.classList.toggle('bad',bad);if(bad)ok=false});return ok}
+$('#next').onclick=()=>{
+ if(step===0&&R.svc===null)return toast('👆 Choisissez un service');
+ if(step===1&&(R.day===null||!R.hour))return toast(R.day===null?'👆 Choisissez un jour':'👆 Choisissez une heure');
+ if(step===2&&(!need(['marque','annee'])||!R.carbu))return toast(R.carbu?'Complétez les champs en rouge':'👆 Choisissez le carburant');
+ if(step===3){if(!need(['prenom','nom','tel','mail','adr']))return toast('Complétez les champs en rouge');return done()}
+ blip(660);go(step+1)};
+function done(){const x=days[R.day],dt=`${['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][x.getDay()]} ${x.getDate()} ${M[x.getMonth()]} à ${R.hour}`;
+ const ref='OC-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ $('#okn').textContent=$('#prenom').value.trim();$('#ref').textContent='Réf. '+ref;
+ const rows=[['Service',SV[R.svc]],['Où',R.lieu?'🏠 Chez vous':'🏭 À l\'atelier'],['Quand',dt],['Voiture',`${($('#marque').value+' '+$('#modele').value).trim()} · ${R.carbu} · ${$('#annee').value}`],['Nom',`${$('#prenom').value} ${$('#nom').value}`]];
+ $('#tl').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
+ const dest=R.lieu?$('#adr').value:'Rue de Franc-Waret 21A, 5380 Fernelmont';$('#iti').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);$('#iti').textContent=R.lieu?'📍 Votre adresse sur la carte':'📍 Itinéraire vers l\'atelier';
+ R.ics={x,ref,dest};go(4);engine();setTimeout(win,600);confetti()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#cal').onclick=()=>{const{x,ref,dest}=R.ics,[h,mi]=R.hour.split(':'),p=n=>String(n).padStart(2,'0');
+ const s=`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${h}${mi}00`,e=`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(+h+1)}${mi}00`;
+ const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Optimal Center//RDV//FR\r\nBEGIN:VEVENT\r\nUID:${ref}@optimalcenter\r\nDTSTART:${s}\r\nDTEND:${e}\r\nSUMMARY:Optimal Center — ${SV[R.svc]}\r\nLOCATION:${dest}\r\nDESCRIPTION:Réf. ${ref} · 0487 57 70 61\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Rappel RDV Optimal Center demain\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rdv-optimal-center.ics';a.click();toast('📆 Ajouté — rappel la veille')};
+function confetti(){const C=['#e3123a','#ff2d6f','#fff','#c0c0c8'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=C[i%4];c.style.animationDuration=1.8+Math.random()*1.6+'s';c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
+function reset(){Object.assign(R,{svc:null,lieu:0,day:null,hour:null,carbu:null});$$('.opt.on,.chip.on,.day.on').forEach(e=>e.classList.remove('on'));pick('#lieu',0);$$('.f input,.f textarea').forEach(e=>{e.value='';e.classList.remove('bad')});hours()}
+/* cadenas */
 $('#lock').onclick=()=>{$('#m').classList.add('on');$('#code').focus()};
 $('#m').onclick=e=>{if(e.target.id==='m')$('#m').classList.remove('on')};
-$('#ok').onclick=()=>{if($('#code').value==='0000'){$('#m').classList.remove('on');toast('🔓 Le panel (RDV, notifications, rappels) sera dans la version finale.')}else toast('Code incorrect')};
+$('#okc').onclick=()=>{if($('#code').value==='0000'){$('#m').classList.remove('on');toast('🔓 Le panel (RDV, notifications, rappels) arrive dans la version finale.')}else toast('Code incorrect')};
 </script>
 </body>
 </html>
