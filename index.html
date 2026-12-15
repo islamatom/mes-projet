@@ -410,7 +410,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.26 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.27 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -418,7 +418,7 @@ main{padding-bottom:90px!important}
 <div id="fac"><div class="paper" id="paper"></div><div class="fac-acts" id="facActs" style="flex-wrap:wrap"></div></div>
 <div id="toast"></div>
 <iframe id="pjf" title="Mes projets" hidden></iframe>
-<button id="tomiBtn" onclick="tomi()" aria-label="Tomi, le robot d'Atom"><img src="img/tomi-bonjour.png" alt=""></button>
+<button id="tomiBtn" onclick="tomi()" aria-label="Atmos, le robot d'Atom"><img src="img/tomi-bonjour.png" alt=""></button>
 <nav id="tabs" aria-label="Onglets"><button class="on" data-tab="a" onclick="onglet('a')"><span>🏠</span>Accueil</button><button data-tab="c" onclick="onglet('c')"><span>👥</span>Clients<i id="tbC" hidden></i></button><button data-tab="m" onclick="onglet('m')"><span>💶</span>Paiements<i id="tbM" hidden></i></button><button data-tab="p" onclick="onglet('p')"><span>📁</span>Projets</button><button data-tab="plus" onclick="plusMenu()"><span>☰</span>Plus</button></nav>
 <div id="pin" role="dialog" aria-modal="true"><div class="pinb" id="pinb"></div></div>
 <div class="preview" id="pv" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:150">Aperçu local v5.0 : rien n'est enregistré en ligne</div>
@@ -1238,7 +1238,7 @@ async function supAtom(id){const c=D.clients.find(x=>x.id===id);if(!c)return;
   const A=window.SB_ASSETS;for(const d of [...(c.docs||[]),c.contrat].filter(Boolean)){try{if(A)await A.delete(d.id)}catch(e){}}
   D.clients=D.clients.filter(x=>x.id!==id);await delC(id);ov.classList.remove('open');render();toast('🗑 '+c.nom+' supprimé d\'Atom')}
 
-/* ---------- 🤖 Tomi, le robot d'Atom : tu écris, il fait ---------- */
+/* ---------- 🤖 Atmos, le robot d'Atom : tu écris, il fait ---------- */
 const GH_FN='https://ckepnrivozhjmquzcrfa.supabase.co/functions/v1/atom-github';
 let tomiLog=[];
 const sansAcc=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
@@ -1270,8 +1270,8 @@ async function tomiCmd(txt){const t=sansAcc(txt);tomiLog.push({de:'m',t:txt});co
   tomiDit('Je n\'ai pas compris 😅 Essaie comme ça :',tomiAide())}
 function tomiAide(){return ['supprime Brod\'it','envoie la facture de Dori','supprime la facture de Dori décembre','LT Autos a payé en cash','rappel Dori','contrat Washax','ouvre Mat Wash'].map(x=>`<button class="tm-s" onclick="tomiCmd(${JSON.stringify(x).replace(/"/g,'&quot;')})">${esc(x)}</button>`).join('')}
 function tomiRendu(){const b=document.getElementById('tmLog');if(!b)return;b.innerHTML=tomiLog.map(m=>m.de==='m'?`<div class="tm-m">${esc(m.t)}</div>`:`<div class="tm-t"><img src="img/tomi-bonjour.png" alt=""><div><p>${esc(m.t)}</p>${m.html||''}</div></div>`).join('');b.scrollTop=b.scrollHeight}
-function tomi(){if(!tomiLog.length)tomiLog.push({de:'t',t:'Salut Atom 👋 Écris-moi ce que tu veux faire, je m\'en occupe.',html:tomiAide()});
-  $('#sheet').innerHTML=`<div class="sh-h"><div class="row"><h3><img src="img/tomi-bonjour.png" alt="" style="width:30px;vertical-align:middle"> Tomi</h3><button class="btn b-ghost b-sm" onclick="ov.classList.remove('open')">✕</button></div></div>
+function tomi(){if(!tomiLog.length)tomiLog.push({de:'t',t:'Salut Atom 👋 Moi c\'est Atmos. Écris-moi ce que tu veux faire, je m\'en occupe.',html:tomiAide()});
+  $('#sheet').innerHTML=`<div class="sh-h"><div class="row"><h3><img src="img/tomi-bonjour.png" alt="" style="width:30px;vertical-align:middle"> Atmos</h3><button class="btn b-ghost b-sm" onclick="ov.classList.remove('open')">✕</button></div></div>
    <div class="sh-b"><div id="tmLog" class="tm-log"></div><form class="tm-f" onsubmit="event.preventDefault();const i=this.q;const v=i.value.trim();if(v){i.value='';tomiCmd(v).then(()=>{if(document.getElementById('tmLog'))tomiRendu()})}"><input name="q" class="inp" placeholder="Ex : supprime Brod'it" autocomplete="off"><button class="btn b-acc">➤</button></form></div>`;
   ov.classList.add('open');tomiRendu();setTimeout(()=>{const i=document.querySelector('.tm-f input');i&&i.focus()},200)}
 function supClient(id){if(supArm!==id){supArm=id;toast('Appuyez encore sur Supprimer pour confirmer');setTimeout(()=>supArm=0,3000);return}
