@@ -237,6 +237,7 @@ body:not([data-v=a]) main>[data-v=a],body:not([data-v=m]) main>[data-v=m],body:n
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pg button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg,rgba(127,127,127,.08));border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}.pg i{font-style:normal;font-size:24px}
 .ct-ok{display:flex;gap:12px;align-items:center;background:var(--okbg);border-radius:14px;padding:12px}.ct-ok>span{font-size:30px}.ct-ok b{display:block;word-break:break-word}.ct-ok small{color:var(--ink2);font-size:12.5px}
 .mc.off{background:rgba(127,127,127,.12);color:var(--ink2);text-decoration:line-through}
+.sp-l{display:block;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--ink);text-decoration:none;font-size:14.5px}.sp-l small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
 .qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .qkb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-weight:800;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
 .qkb span{font-size:26px;line-height:1}.qkb.ok{color:var(--ok)}.qkb.on{border:2px solid var(--accent)}
@@ -399,7 +400,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.24 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.25 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -709,6 +710,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     ${A?B('mensuel','🗓','Facture du mois'+((c.mensuel&&c.mensuel.on)?(()=>{const n=(c.mensuel.liste||[]).filter(f=>f.statut!=='payé').length;return n?`<i>${n}</i>`:' ✓'})():'')):''}
     ${B('contrat','📄',c.contrat?'Contrat signé ✓':'Contrat signé (à ajouter)',c.contrat?'':'warn')}
     ${A?B('peppol','🧾','Facture Peppol'):''}
+    ${!A?`<button class="rgb" style="color:var(--bad)" onclick="supPartout(${c.id})"><span>🗑</span>Supprimer ce projet partout</button>`:''}
     ${A?B('demandes','📩','Ses messages'+(nd?`<i>${nd}</i>`:'')):''}
     ${A?(s.etat==='bloque'?`<button class="rgb ok" onclick="etatPanel(${c.id},'actif')"><span>✅</span>Débloquer</button>`:B('bloquer','⛔','Avertir / bloquer','bad')):''}
     <button class="rgb" onclick="editClient(${c.id})"><span>✏️</span>Modifier${A?' (prix, infos)':''}</button>
@@ -1201,6 +1203,28 @@ function editClient(id,et0){const n=!id;const c=n?{id:Date.now(),nom:'',secteur:
     if(pr){const p=D.clients.find(x=>String(x.id)===pr);if(p){p.sp=p.sp||{etat:'actif',parrains:[]};p.sp.parrains=p.sp.parrains||[];p.sp.parrains.push({de:c.nom,deId:c.id,date:T});saveC(p);toast('+1 mois offert à '+p.nom+' ✓')}}
     render();reglClient(c.id);if(!pr)toast('Enregistré ✓')}}
 let supArm=0;
+
+/* ---------- 🗑 supprimer un projet pas actif partout (Atom, GitHub, discussion) ---------- */
+function liensProjet(c){const s=JSON.stringify(c),R=new Set(),F=new Set();
+  (s.match(/github\.com\/islamatom\/[A-Za-z0-9._-]+/g)||[]).forEach(x=>R.add(x.split('/')[2]));
+  (s.match(/islamatom\.github\.io\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._%-]+)?/g)||[]).forEach(x=>{const [,r,d]=x.split('/');if(r==='mes-projet'&&d)F.add(decodeURIComponent(d));else if(r&&r!=='mes-projet')R.add(r)});
+  R.delete('mes-projet');return{repos:[...R],dossiers:[...F]}}
+function supPartout(id){const c=D.clients.find(x=>x.id===id);if(!c)return;if(etp(c)==='actif'){toast('Un client actif ne se supprime pas ici');return}
+  const L=liensProjet(c);const msg=`Supprime partout le projet « ${c.nom} » (pas actif) : ${[...L.repos.map(r=>'dépôt GitHub islamatom/'+r),...L.dossiers.map(d=>'dossier mes-projet/'+d)].join(', ')||'ses aperçus sur GitHub'}, son entrée dans Mes projets et son dossier sur mon PC.`;
+  $('#sheet').innerHTML=`<div class="sh-h"><div class="row"><h3>🗑 Supprimer « ${esc(c.nom)} »</h3><button class="btn b-ghost b-sm" onclick="reglClient(${id})">✕</button></div></div><div class="sh-b">
+   <div class="box"><h4>1. Sur GitHub</h4>${L.repos.length||L.dossiers.length?`
+     ${L.repos.map(r=>`<a class="sp-l" target="_blank" rel="noopener" href="https://github.com/islamatom/${esc(r)}/settings#danger-zone">🐙 Dépôt <b>${esc(r)}</b><small>Tout en bas : « Delete this repository »</small></a>`).join('')}
+     ${L.dossiers.map(d=>`<a class="sp-l" target="_blank" rel="noopener" href="https://github.com/islamatom/mes-projet/tree/main/${encodeURIComponent(d)}">📁 Aperçu <b>mes-projet/${esc(d)}</b><small>Menu ⋯ en haut à droite : « Delete directory »</small></a>`).join('')}`
+     :`<p class="meta">Aucun lien GitHub trouvé dans sa fiche.</p>`}</div>
+   <div class="box"><h4>2. La discussion Claude</h4>${c.chat?`<a class="sp-l" target="_blank" rel="noopener" href="${esc(c.chat)}">💬 Ouvrir la discussion<small>Puis ⋯ à côté du titre : « Supprimer »</small></a>`:`<p class="meta">Pas de lien de discussion dans sa fiche.</p>`}</div>
+   <div class="box"><h4>Ou laisse Claude tout faire</h4><p class="meta" style="margin-bottom:8px">Copie ce message et colle-le dans ta conversation « Panel Atom client » : Claude supprime GitHub, Mes projets et le dossier PC (sauf la discussion, que toi seul peux supprimer).</p>
+     <button class="btn b-line" style="width:100%" onclick="navigator.clipboard.writeText(${JSON.stringify(msg).replace(/"/g,'&quot;')}).then(()=>toast('📋 Message copié'))">📋 Copier le message pour Claude</button></div>
+   <div class="box"><h4>3. Dans Atom</h4><p class="meta" style="margin-bottom:10px">Supprime sa fiche, ses documents et son contrat. À faire en dernier.</p>
+     <button class="btn b-bad" style="width:100%;padding:14px" onclick="supAtom(${id})">🗑 Supprimer « ${esc(c.nom)} » d'Atom</button></div></div>`;ov.classList.add('open')}
+async function supAtom(id){const c=D.clients.find(x=>x.id===id);if(!c)return;
+  if(prompt(`Pour confirmer, écris le nom : ${c.nom}`)!==c.nom){toast('Pas supprimé (nom différent)');return}
+  const A=window.SB_ASSETS;for(const d of [...(c.docs||[]),c.contrat].filter(Boolean)){try{if(A)await A.delete(d.id)}catch(e){}}
+  D.clients=D.clients.filter(x=>x.id!==id);await delC(id);ov.classList.remove('open');render();toast('🗑 '+c.nom+' supprimé d\'Atom')}
 function supClient(id){if(supArm!==id){supArm=id;toast('Appuyez encore sur Supprimer pour confirmer');setTimeout(()=>supArm=0,3000);return}
   D.clients=D.clients.filter(x=>x.id!==id);delC(id);ov.classList.remove('open');render();toast('Client supprimé')}
 
