@@ -257,3 +257,7 @@ if(R.bas)css.textContent+='#robotAtom{bottom:calc('+R.bas+'px + env(safe-area-in
 document.head.appendChild(css);
 window.ROBOT_ATOM_RECHARGER=charger;
 })();
+
+/* Facture mensuelle : tout panel avec un robot reçoit aussi sa facture (rien ne s'affiche s'il n'y a rien à payer). */
+(function(){const R=window.ROBOT_ATOM||{};if(!R.cle||R.factures===false||window.FACTURE_ATOM||document.querySelector('script[src*="facture-atom.js"]'))return;
+const F={cle:R.cle};['api','anon','couleur'].forEach(k=>{if(R[k])F[k]=R[k]});window.FACTURE_ATOM=F;const s=document.createElement('script');s.src='https://islamatom.github.io/mes-projet/js/facture-atom.js';s.defer=true;document.head.appendChild(s)})();
