@@ -445,7 +445,7 @@ setTimeout(async()=>{
   if(!db){try{const x=localStorage.getItem(LS);if(x){const v=JSON.parse(x);D.moi=Object.assign(D.moi,v.moi||{});if(v.code)D.code=v.code;D.clients=v.clients||[]}}catch(e){}
     if(!D.clients.length&&window.APERCU)D.clients=window.APERCU;D.clients.forEach(norm);if(window.APERCU)$('#pv').hidden=false;ready=true;clearTimeout(t);render();return}
   DB=db;online=true;
-  db.collection('clients').onSnapshot(snap=>{D.clients=snap.docs.map(d=>norm(d.data()));ready=true;clearTimeout(t);render();cloche();ajoutMatWash(db);ajoutWashax(db)},()=>{ready=true;render();toast('Connexion impossible, réessaie plus tard')});
+  db.collection('clients').onSnapshot(snap=>{D.clients=snap.docs.map(d=>norm(d.data()));ready=true;clearTimeout(t);render();cloche();ajoutMatWash(db);ajoutWashax(db);washaxPaye(db)},()=>{ready=true;render();toast('Connexion impossible, réessaie plus tard')});
   db.doc('reglages/moi').onSnapshot(sn=>{if(sn.exists){const v=sn.data();D.moi=Object.assign(D.moi,v.moi||{});if(v.code)D.code=v.code}render()});
 },0);
 
@@ -664,6 +664,15 @@ function ajoutWashax(db){if(_wxFait)return;_wxFait=true;
   envois:[{date:'2026-11-18',type:'✅ Parole donnée · site en ligne',txt:''}]};
  norm(c);D.clients.push(c);render();
  db.collection('clients').doc(String(c.id)).set(JSON.parse(JSON.stringify(c))).then(()=>toast("✅ Washax ajouté dans tes clients")).catch(()=>toast("Washax pas enregistré : vérifie ta connexion"))}
+/* ===== Washax : site payé le 15/12/2026 (mise à jour automatique une seule fois) ===== */
+let _wxPaye=false;
+function washaxPaye(db){if(_wxPaye)return;const ex=D.clients.find(c=>String(c.id)==='1795016000002'||/washax/i.test(c.nom||''));if(!ex)return;_wxPaye=true;
+ if((ex.paiements||[]).some(p=>p.date==='2026-12-15'))return;
+ ex.paiements=ex.paiements||[];ex.paiements.push({date:'2026-12-15',montant:500,mode:'Site payé (605 € TVAC)'});
+ ex.lignes=[["Création site + panel Washax (605 € TVAC)",500]];ex.abo=33.06;ex.periode=1;if(!ex.debut)ex.debut='2027-01-01';ex.etape='actif';ex.statut='actif';
+ ex.notes=(ex.notes||'').replace(/Prix : 500 € HTVA le site \+ 35 € HTVA\/mois\. Pas encore payé \(18\/11\/2026\)\./g,"Prix : 605 € TVAC le site (500 € HTVA) + 40 € TVAC/mois (33,06 € HTVA).\n✅ Site payé le 15/12/2026 : 605 € TVAC. Abonnement à partir du 01/01/2027.");
+ journal(ex,'💶 Site payé · 605 € TVAC','Abonnement 40 € TVAC/mois');
+ norm(ex);render();db.collection('clients').doc(String(ex.id)).set(JSON.parse(JSON.stringify(ex))).then(()=>toast('✅ Paiement de Washax enregistré')).catch(()=>{_wxPaye=false;toast('Paiement Washax pas enregistré : vérifie ta connexion')})}
 function journal(c,type,txt){c.envois=c.envois||[];c.envois.push({date:T,type,txt:(txt||'').slice(0,500)});if(c.envois.length>30)c.envois=c.envois.slice(-30)}
 function envoyerWA(c,txt){if(waNum(c)){location.href=waLink(c,txt);return true}copier(txt);toast('Pas de téléphone pour ce client : message copié');return false}
 function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=etat(c);const s=c.sp||{};const site=s.site||c.site;const E=etp(c),A=E==='actif';
