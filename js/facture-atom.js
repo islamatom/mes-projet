@@ -22,7 +22,10 @@
   const H = { apikey: C.anon, Authorization: 'Bearer ' + C.anon, 'Content-Type': 'application/json' };
   async function etat() { const r = await fetch(C.api + '/rest/v1/rpc/abo_etat', { method: 'POST', headers: H, body: JSON.stringify({ p_cle: C.cle }) }); if (!r.ok) throw 0; return r.json(); }
   async function fn(b) { const r = await fetch(C.api + '/functions/v1/sumup', { method: 'POST', headers: H, body: JSON.stringify(Object.assign({ cle: C.cle }, b)) }); const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'paiement'); return j; }
-  function appliquer(e) { if (!e || !Array.isArray(e.factures)) return; F = e.factures; ttc = +e.ttc || ttc; dessiner(); }
+  function appliquer(e) { if (!e || !Array.isArray(e.factures)) return; F = e.factures; ttc = +e.ttc || ttc;
+    const LK = 'fa_ouv_' + C.cle; let vu = []; try { vu = JSON.parse(localStorage.getItem(LK) || '[]'); } catch (x) { }
+    const nv = F.filter(f => f.statut === 'payé' && vu.includes(f.id)); try { localStorage.setItem(LK, JSON.stringify(aPayer().map(f => f.id))); } catch (x) { }
+    dessiner(); if (nv.length) { fermer(); merci(nv); } }
 
   const css = document.createElement('style');
   css.textContent = `#faBand{position:fixed;left:10px;right:10px;top:calc(${C.haut}px + env(safe-area-inset-top) + 8px);z-index:9000;display:flex;align-items:center;gap:10px;background:#111827;color:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;animation:faIn .5s ease}
@@ -70,8 +73,11 @@
     try { const r = await fn({ action: 'payer', id }); if (r.paye) { if (w) w.close(); return verifier(); } if (w) w.location = r.url; else location.href = r.url; btn.textContent = '💳 Rouvrir le paiement'; }
     catch (e) { if (w) w.close(); btn.textContent = 'Paiement indisponible, réessayez'; }
   }
-  async function verifier() { if (!aPayer().length) return; try { const avant = aPayer().length; appliquer(await fn({ action: 'verifier' })); if (aPayer().length < avant) { fermer(); merci(); } } catch (e) { } }
-  function merci() { const t = document.createElement('div'); t.id = 'faBand'; t.style.background = '#15803D'; t.innerHTML = '<span>✅ Merci ! Votre paiement est bien reçu.</span>'; document.body.appendChild(t); setTimeout(() => t.remove(), 4000); }
+  async function verifier() { if (!aPayer().length) return; try { const avant = aPayer().length; appliquer(await fn({ action: 'verifier' }));  } catch (e) { } }
+  function merci(L) { const tot = (L || []).reduce((t, f) => t + (+f.montant || 0), 0); let t = document.getElementById('faMerci'); if (!t) { t = document.createElement('div'); t.id = 'faMerci'; document.body.appendChild(t); }
+    t.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:2147483000;background:#15803D;color:#fff;border-radius:16px;padding:14px 16px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px -10px #0008;text-align:center;cursor:pointer';
+    t.innerHTML = '✅ Paiement bien reçu, merci !' + (L && L.length ? '<br><small style="font-weight:500;opacity:.9">' + L.map(f => moisNom(f.mois)).join(', ') + ' · ' + eur(tot) + '</small>' : '');
+    t.onclick = () => t.remove(); setTimeout(() => t.remove(), 10000); }
   async function charger() { try { appliquer(await etat()); } catch (e) { } if (aPayer().length) verifier(); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) verifier(); });
   setInterval(() => { const b = document.getElementById('faBand'); if (C.visible() !== !!b || (b && !b.isConnected)) dessiner(); }, 1500);
