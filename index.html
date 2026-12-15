@@ -238,9 +238,19 @@ body:not([data-v=a]) main>[data-v=a],body:not([data-v=m]) main>[data-v=m],body:n
 .ct-ok{display:flex;gap:12px;align-items:center;background:var(--okbg);border-radius:14px;padding:12px}.ct-ok>span{font-size:30px}.ct-ok b{display:block;word-break:break-word}.ct-ok small{color:var(--ink2);font-size:12.5px}
 .mc.off{background:rgba(127,127,127,.12);color:var(--ink2);text-decoration:line-through}
 .sp-l{display:block;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--ink);text-decoration:none;font-size:14.5px}.sp-l small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
-.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pj-ct{font-size:16px;margin-left:-6px;cursor:pointer}
+#tomiBtn{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:56;width:60px;height:60px;border-radius:50%;border:0;background:var(--card);box-shadow:0 10px 24px -8px rgba(15,26,46,.5);padding:4px;cursor:pointer;animation:tmf 3s ease-in-out infinite}
+#tomiBtn img{width:100%;height:100%;object-fit:contain}@keyframes tmf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+body:not([data-v]) #tomiBtn,#login:not([hidden])~#tomiBtn{}
+.tm-log{max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.tm-t{display:flex;gap:8px;align-items:flex-start}.tm-t img{width:34px;flex:none}.tm-t>div{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14.5px}.tm-t p{margin:0 0 6px}
+.tm-m{align-self:flex-end;background:var(--accent);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:14.5px;max-width:80%}
+.tm-s{display:inline-block;margin:3px 4px 0 0;border:1px solid var(--line);background:var(--bg,rgba(127,127,127,.08));color:var(--ink);border-radius:99px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.tm-b{display:inline-block;margin:4px 6px 0 0;border:0;border-radius:12px;background:var(--accent);color:#fff;padding:9px 12px;font:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}.tm-b.bad{background:var(--bad)}
+.tm-f{display:flex;gap:8px;margin-top:10px}.tm-f .inp{flex:1}
+.qk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 .qkb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-weight:800;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
-.qkb span{font-size:26px;line-height:1}.qkb.ok{color:var(--ok)}.qkb.on{border:2px solid var(--accent)}
+.qkb span{font-size:24px;line-height:1}.qkb.miss{border-style:dashed;color:var(--ink2)}.qkb.ok{color:var(--ok)}.qkb.on{border:2px solid var(--accent)}
 .qkb i{position:absolute;top:6px;right:8px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:1px 7px}
 .opts{margin-bottom:12px}.opts>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;background:var(--accent);color:#fff;border-radius:16px;padding:15px 16px;font-weight:800;font-size:15.5px;cursor:pointer}
 .opts>summary::-webkit-details-marker{display:none}.opts>summary span{transition:transform .2s;font-size:20px}.opts[open]>summary span{transform:rotate(90deg)}
@@ -400,7 +410,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.25 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.26 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -408,6 +418,7 @@ main{padding-bottom:90px!important}
 <div id="fac"><div class="paper" id="paper"></div><div class="fac-acts" id="facActs" style="flex-wrap:wrap"></div></div>
 <div id="toast"></div>
 <iframe id="pjf" title="Mes projets" hidden></iframe>
+<button id="tomiBtn" onclick="tomi()" aria-label="Tomi, le robot d'Atom"><img src="img/tomi-bonjour.png" alt=""></button>
 <nav id="tabs" aria-label="Onglets"><button class="on" data-tab="a" onclick="onglet('a')"><span>🏠</span>Accueil</button><button data-tab="c" onclick="onglet('c')"><span>👥</span>Clients<i id="tbC" hidden></i></button><button data-tab="m" onclick="onglet('m')"><span>💶</span>Paiements<i id="tbM" hidden></i></button><button data-tab="p" onclick="onglet('p')"><span>📁</span>Projets</button><button data-tab="plus" onclick="plusMenu()"><span>☰</span>Plus</button></nav>
 <div id="pin" role="dialog" aria-modal="true"><div class="pinb" id="pinb"></div></div>
 <div class="preview" id="pv" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:150">Aperçu local v5.0 : rien n'est enregistré en ligne</div>
@@ -627,7 +638,7 @@ function carteClient(c){const [et,cl]=etat(c);const s=c.sp||{};const nd=(c.deman
   const rel=c.relance&&etp(c)!=='actif'?`⏰ ${c.relance<T?'relance en retard':c.relance===T?'relancer aujourd\'hui':'relancer le '+fmt(c.relance).replace(/ \d{4}$/,'')}`:'';
   const quoi=c.sousTitre||(etp(c)==='mission'?[c.adresse,c.fb?'📘 Facebook':'',c.tel].filter(Boolean).join(' · ')||'Mission à démarcher':etp(c)==='dort'&&c.resteAFaire?'Reste : '+c.resteAFaire:[SECT[c.secteur][0],s.panel?'site + panel':(s.site||c.site)?'site':''].filter(Boolean).join(' · '));
   const E=etp(c);const bd=E==='mission'?['p','🎯','Mission']:E==='dort'?['s','💤','Il dort']:s.etat==='bloque'?['r','⛔','Panel bloqué']:nd?['r',nd,nd+' message(s)']:cl==='t-ret'?['r','!',et]:cl==='t-jaune'?['y','€',et]:cl==='t-paye'?['g','✓','Payé']:cl==='t-pro'?['p','…','Prospect']:['s','–',et];
-  return `<button class="pj" onclick="reglClient(${c.id})" aria-label="${esc(c.nom)} : ${esc(bd[2])}"><span class="em" aria-hidden="true">${esc(emo(c))}</span>
+  return `<button class="pj" onclick="reglClient(${c.id})" aria-label="${esc(c.nom)} : ${esc(bd[2])}"><span class="em" aria-hidden="true">${esc(emo(c))}</span>${c.contrat?`<span class="pj-ct" title="Contrat signé" onclick="event.stopPropagation();window.open('${esc(c.contrat.url)}','_blank','noopener')">📄</span>`:''}
    <span class="tx"><b>${esc(c.nom)}</b><small>${esc(quoi)}</small>${rel?`<small style="color:${c.relance<=T?'var(--bad)':'var(--accent2)'};font-weight:700">${rel}</small>`:''}${reste(c)>0&&c.statut==='actif'?`<small style="color:${cl==='t-ret'?'var(--bad)':'#C8960C'};font-weight:700">${eur(reste(c))} à payer</small>`:''}</span>
    ${(()=>{if(E==='actif'&&mensOn(c)){const a=(c.mensuel.liste||[]).some(f=>f.statut!=='payé');return `<span class="num" style="flex:0 0 auto;font-size:12px;font-weight:800;color:${a?'#C8960C':'var(--ok)'}">${a?'⏳ à payer':'✅ Actif'}</span>`}const j=E==='actif'?aboJours(c):null;if(j===null)return '';const col=j<0?'var(--bad)':j<=30?'#C8960C':'var(--ok)';return `<span class="num" style="flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:13px;color:${col};text-align:right;line-height:1.1">${j<0?'J+'+(-j):'J-'+j}<br><small style="font-family:var(--body);font-weight:600;font-size:10.5px;color:var(--ink2)">${j<0?'fini':'restants'}</small></span>`})()}
    <span class="bd ${bd[0]}" title="${esc(bd[2])}">${bd[1]}</span><span class="ch" aria-hidden="true">›</span></button>`}
@@ -689,6 +700,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     ${c.tel?`<a class="qkb" href="${telLink(c)}"><span>📞</span>Appeler</a>`:`<button class="qkb" onclick="editClient(${c.id})"><span>📞</span>Ajouter n°</button>`}
     ${A&&mensOn(c)?`<button class="qkb ${zone==='mensuel'?'on':''}" onclick="reglClient(${c.id},'mensuel')"><span>🗓</span>Factures${(()=>{const n=(c.mensuel.liste||[]).filter(f=>f.statut!=='payé').length;return n?`<i>${n}</i>`:''})()}</button>`:A&&reste(c)>0?`<button class="qkb ok" onclick="confPayer(${c.id})"><span>✅</span>Payé</button>`:A?'':`<button class="qkb ok" onclick="ranger(${c.id},'actif')"><span>🟢</span>Actif</button>`}
     ${A?`<button class="qkb ${zone==='demandes'?'on':''}" onclick="reglClient(${c.id},'demandes')"><span>📩</span>Demandes${nd?`<i>${nd}</i>`:''}</button>`:`<button class="qkb" onclick="editClient(${c.id})"><span>✏️</span>Modifier</button>`}
+    <button class="qkb ${zone==='contrat'?'on':''} ${c.contrat?'':'miss'}" onclick="${c.contrat?`window.open('${esc(c.contrat.url)}','_blank','noopener')`:`reglClient(${c.id},'contrat')`}"><span>📄</span>${c.contrat?'Contrat':'+ Contrat'}</button>
    </div>
    <details class="opts"${zone&&!['mensuel','demandes'].includes(zone)?' open':''}><summary>☰ Toutes les options<span>›</span></summary>
    <div class="rg">
@@ -1225,6 +1237,43 @@ async function supAtom(id){const c=D.clients.find(x=>x.id===id);if(!c)return;
   if(prompt(`Pour confirmer, écris le nom : ${c.nom}`)!==c.nom){toast('Pas supprimé (nom différent)');return}
   const A=window.SB_ASSETS;for(const d of [...(c.docs||[]),c.contrat].filter(Boolean)){try{if(A)await A.delete(d.id)}catch(e){}}
   D.clients=D.clients.filter(x=>x.id!==id);await delC(id);ov.classList.remove('open');render();toast('🗑 '+c.nom+' supprimé d\'Atom')}
+
+/* ---------- 🤖 Tomi, le robot d'Atom : tu écris, il fait ---------- */
+const GH_FN='https://ckepnrivozhjmquzcrfa.supabase.co/functions/v1/atom-github';
+let tomiLog=[];
+const sansAcc=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
+function trouveClient(t){const T2=sansAcc(t);let best=null,bl=0;D.clients.forEach(c=>{const n=sansAcc(c.nom).trim();const mots=n.split(/\s+/).filter(w=>w.length>2);
+  if(n&&T2.includes(n)){if(n.length>bl){best=c;bl=n.length}}else if(mots.length&&mots.some(w=>T2.split(/\s+/).includes(w))&&bl<3){best=c;bl=2}});return best}
+function trouveMois(t){const T2=sansAcc(t);const i=MOIS.findIndex(m=>T2.includes(sansAcc(m)));if(i<0)return T.slice(0,7);let y=+T.slice(0,4);const ym=T2.match(/20\d\d/);if(ym)y=+ym[0];return y+'-'+String(i+1).padStart(2,'0')}
+function tomiDit(t,html){tomiLog.push({de:'t',t,html});tomiRendu()}
+async function ghFn(body){const s=(await window.SB.auth.getSession()).data.session;if(!s)throw new Error('Connecte-toi');
+  const r=await fetch(GH_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s.access_token,apikey:(window.ATOM_CONFIG||{}).supabaseAnonKey||''},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'erreur');return j}
+async function tomiSupGithub(id){const c=D.clients.find(x=>x.id===id);if(!c)return;const L=liensProjet(c);
+  if(!L.repos.length&&!L.dossiers.length){tomiDit('Je ne trouve aucun lien GitHub dans la fiche de '+c.nom+'.');return}
+  if(!confirm(`Supprimer sur GitHub pour ${c.nom} :\n${[...L.repos.map(r=>'• dépôt '+r),...L.dossiers.map(d=>'• aperçu mes-projet/'+d)].join('\n')}\n\nÇa ne peut pas être annulé.`))return;
+  for(const r of L.repos){try{await ghFn({action:'repo',repo:r});tomiDit('✅ Dépôt '+r+' supprimé de GitHub.')}catch(e){tomiDit('❌ Dépôt '+r+' : '+e.message)}}
+  for(const d of L.dossiers){try{await ghFn({action:'dossier',dossier:d});tomiDit('✅ Aperçu mes-projet/'+d+' supprimé.')}catch(e){tomiDit('❌ Aperçu '+d+' : '+e.message)}}
+  tomiDit('Il reste la discussion Claude (toi seul peux la supprimer) puis sa fiche dans Atom.',`${c.chat?`<a class="tm-b" href="${esc(c.chat)}" target="_blank" rel="noopener">💬 Ouvrir la discussion</a>`:''}<button class="tm-b bad" onclick="supAtom(${id}).then(()=>tomiDit('🗑 ${esc(c.nom)} supprimé d\\'Atom.'))">🗑 Supprimer de Atom</button>`)}
+async function tomiCmd(txt){const t=sansAcc(txt);tomiLog.push({de:'m',t:txt});const c=trouveClient(txt);
+  const besoinC=()=>{if(!c){tomiDit('Je ne trouve pas ce client. Écris son nom comme dans Atom 🙂');return true}return false};
+  if(/^(aide|help|\?)/.test(t.trim())||!t.trim())return tomiDit('Voilà ce que je sais faire :',tomiAide());
+  if(/supprim|efface|retire/.test(t)&&/factur/.test(t)){if(besoinC())return;const m=trouveMois(txt),f=(c.mensuel&&c.mensuel.liste||[]).find(x=>x.mois===m);if(!f)return tomiDit('Pas de facture de '+moisTxt(m)+' pour '+c.nom+'.');ov.classList.remove('open');return supMois(c.id,f.id)}
+  if(/envoi|envoy|cree|fais/.test(t)&&/factur/.test(t)){if(besoinC())return;if(!mensOn(c))return tomiDit(c.nom+' n\'est pas à la facture du mois.');return envMois(c.id,trouveMois(txt))}
+  if(/paye|paie|regle|recu/.test(t)){if(besoinC())return;if(mensOn(c)){const f=(c.mensuel.liste||[]).filter(x=>x.statut!=='payé').sort((a,b)=>a.mois.localeCompare(b.mois))[0];if(!f)return tomiDit(c.nom+' n\'a rien à payer 👍');return payeMois(c.id,f.id,/cash|liquide/.test(t)?'Cash':/virement/.test(t)?'Virement':'SumUp')}return confPayer(c.id)}
+  if(/rappel|relance/.test(t)){if(besoinC())return;const f=mensOn(c)?(c.mensuel.liste||[]).find(x=>x.statut!=='payé'):null;return rappelChoix(c.id,f?f.id:'')}
+  if(/contrat/.test(t)){if(besoinC())return;return reglClient(c.id,'contrat')}
+  if(/supprim|efface|retire/.test(t)){if(besoinC())return;if(etp(c)==='actif')return tomiDit(c.nom+' est un client actif : je ne le supprime pas. Passe-le d\'abord en 💤 ou 🎯 si tu es sûr.');
+    return tomiDit('Je supprime « '+c.nom+' » partout ?',`<button class="tm-b bad" onclick="tomiSupGithub(${c.id})">🐙 Supprimer sur GitHub</button><button class="tm-b" onclick="supPartout(${c.id})">📋 Voir tout avant</button>`)}
+  if(/ouvr|montre|voir|fiche/.test(t)&&c)return reglClient(c.id);
+  if(/(qui|combien).*(doi|pay|retard)/.test(t)){onglet('m');return tomiDit('Je t\'ouvre 💶 Paiements.')}
+  if(c)return reglClient(c.id);
+  tomiDit('Je n\'ai pas compris 😅 Essaie comme ça :',tomiAide())}
+function tomiAide(){return ['supprime Brod\'it','envoie la facture de Dori','supprime la facture de Dori décembre','LT Autos a payé en cash','rappel Dori','contrat Washax','ouvre Mat Wash'].map(x=>`<button class="tm-s" onclick="tomiCmd(${JSON.stringify(x).replace(/"/g,'&quot;')})">${esc(x)}</button>`).join('')}
+function tomiRendu(){const b=document.getElementById('tmLog');if(!b)return;b.innerHTML=tomiLog.map(m=>m.de==='m'?`<div class="tm-m">${esc(m.t)}</div>`:`<div class="tm-t"><img src="img/tomi-bonjour.png" alt=""><div><p>${esc(m.t)}</p>${m.html||''}</div></div>`).join('');b.scrollTop=b.scrollHeight}
+function tomi(){if(!tomiLog.length)tomiLog.push({de:'t',t:'Salut Atom 👋 Écris-moi ce que tu veux faire, je m\'en occupe.',html:tomiAide()});
+  $('#sheet').innerHTML=`<div class="sh-h"><div class="row"><h3><img src="img/tomi-bonjour.png" alt="" style="width:30px;vertical-align:middle"> Tomi</h3><button class="btn b-ghost b-sm" onclick="ov.classList.remove('open')">✕</button></div></div>
+   <div class="sh-b"><div id="tmLog" class="tm-log"></div><form class="tm-f" onsubmit="event.preventDefault();const i=this.q;const v=i.value.trim();if(v){i.value='';tomiCmd(v).then(()=>{if(document.getElementById('tmLog'))tomiRendu()})}"><input name="q" class="inp" placeholder="Ex : supprime Brod'it" autocomplete="off"><button class="btn b-acc">➤</button></form></div>`;
+  ov.classList.add('open');tomiRendu();setTimeout(()=>{const i=document.querySelector('.tm-f input');i&&i.focus()},200)}
 function supClient(id){if(supArm!==id){supArm=id;toast('Appuyez encore sur Supprimer pour confirmer');setTimeout(()=>supArm=0,3000);return}
   D.clients=D.clients.filter(x=>x.id!==id);delC(id);ov.classList.remove('open');render();toast('Client supprimé')}
 
