@@ -235,6 +235,7 @@ body:not([data-v=a]) main>[data-v=a],body:not([data-v=m]) main>[data-v=m],body:n
 .kc b{display:block;font-size:24px;font-family:var(--display);margin-top:8px}.kc.r b{color:#DC2626}.kc.g b{color:var(--ok)}.kc small{font-size:11.5px;color:var(--ink2)}
 #tabs{grid-template-columns:repeat(5,1fr)!important}#tabs button{position:relative}#tabs button i{position:absolute;top:2px;right:calc(50% - 22px);background:var(--bad);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 6px}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pg button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg,rgba(127,127,127,.08));border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}.pg i{font-style:normal;font-size:24px}
+.ct-ok{display:flex;gap:12px;align-items:center;background:var(--okbg);border-radius:14px;padding:12px}.ct-ok>span{font-size:30px}.ct-ok b{display:block;word-break:break-word}.ct-ok small{color:var(--ink2);font-size:12.5px}
 .qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .qkb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;font:inherit;font-weight:800;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
 .qkb span{font-size:26px;line-height:1}.qkb.ok{color:var(--ok)}.qkb.on{border:2px solid var(--accent)}
@@ -397,7 +398,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.22 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.23 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -705,6 +706,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     ${A?B('sumup','💳','Lien SumUp pour payer'):''}
     ${A?B('notif','🔔','Envoyer une notification'):''}
     ${A?B('mensuel','🗓','Facture du mois'+((c.mensuel&&c.mensuel.on)?(()=>{const n=(c.mensuel.liste||[]).filter(f=>f.statut!=='payé').length;return n?`<i>${n}</i>`:' ✓'})():'')):''}
+    ${B('contrat','📄',c.contrat?'Contrat signé ✓':'Contrat signé (à ajouter)',c.contrat?'':'warn')}
     ${A?B('peppol','🧾','Facture Peppol'):''}
     ${A?B('demandes','📩','Ses messages'+(nd?`<i>${nd}</i>`:'')):''}
     ${A?(s.etat==='bloque'?`<button class="rgb ok" onclick="etatPanel(${c.id},'actif')"><span>✅</span>Débloquer</button>`:B('bloquer','⛔','Avertir / bloquer','bad')):''}
@@ -714,7 +716,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     <button class="rgb" onclick="onglet('p',${JSON.stringify(c.nom).replace(/"/g,'&quot;')})"><span>📁</span>Tous ses liens (sites, panels, GitHub)</button>
    </div></details>
    ${false&&A&&autoCfg(c).on&&echeanceAuto(c)?`<p class="meta" style="margin:-2px 0 12px;text-align:center">🤖 Lien SumUp automatique : prochain envoi le ${fmt([30,7,0].map(n=>addD(echeanceAuto(c),-n)).find(d=>d>=T)||echeanceAuto(c))}</p>`:''}
-   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva]];
+   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva],['📄','Contrat',c.contrat?'Voir le contrat signé':'',c.contrat?c.contrat.url:'']];
      return `<details class="opts fcd"><summary>🪪 Fiche client<span>›</span></summary><div class="box fc" style="margin-top:8px"><div class="fc-h"><b style="font-size:13px;color:var(--ink2)">${esc(c.nom)}</b><button class="btn b-line b-sm" onclick="editClient(${c.id})">✏️ Modifier</button></div>
       ${L.map(([i,l,v,u])=>`<div class="fc-r"><span class="fc-i">${i}</span><span class="fc-l">${l}</span>${v?(u?`<a class="fc-v" href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(v)}</a>`:`<b class="fc-v">${esc(v)}</b>`):`<span class="fc-v fc-no">—</span>`}</div>`).join('')}${c.tva?`<button class="btn b-line b-sm" style="margin-top:10px" onclick="copierPeppol(${c.id})">📋 Copier pour la facture Peppol</button>`:''}</div></details>`})()}
    <div id="rgz">${zoneRegl(c,zone)}</div>
@@ -722,6 +724,13 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
   </div>`;
   ov.classList.add('open');tick();if(zone==='per')fBind('z');if(zone)setTimeout(()=>{const z=$('#rgz');if(z&&z.scrollIntoView)z.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 function zoneRegl(c,z){const m=D.moi,id=c.id;
+  if(z==='contrat'){const k=c.contrat;
+    return `<div class="box"><h4>📄 Contrat signé</h4>${k?`<div class="ct-ok"><span>📄</span><div><b>${esc(k.name||'Contrat.pdf')}</b><small>Ajouté le ${fmt(k.date)}${k.size?' · '+taille(k.size):''}</small></div></div>
+      <a class="btn b-acc" style="width:100%;margin-top:10px;text-decoration:none;padding:14px" href="${esc(k.url)}" target="_blank" rel="noopener">👁 Ouvrir le contrat</a>
+      <label class="btn b-line" style="width:100%;margin-top:8px;cursor:pointer">🔁 Remplacer par un autre PDF<input type="file" accept="application/pdf,image/*" hidden onchange="ajContrat(${id},this)"></label>`
+     :`<p class="meta" style="margin-bottom:10px">Ajoute le contrat signé de ${esc(c.nom)} (PDF ou photo). Il reste privé : seuls toi et ta femme le voyez.</p>
+      <label class="btn b-acc" style="width:100%;cursor:pointer;padding:15px">📎 Ajouter le contrat signé<input type="file" accept="application/pdf,image/*" hidden onchange="ajContrat(${id},this)"></label>`}
+      <p class="meta" id="ctst" style="margin-top:8px"></p></div>`}
   if(z==='dns'){const s=c.sp||{};const j=s.domaineFin?Math.round((parse(s.domaineFin)-TODAY)/864e5):null;
     return `<div class="box"><h4>🌐 Nom de domaine</h4><p style="font-size:17px;font-weight:800">${esc(s.domaine)}</p>
     <p class="meta" style="font-size:14px;margin:4px 0 12px">${s.domaineFin?`Payé jusqu'au <b>${fmt(s.domaineFin)}</b> · <span style="color:${j<0?'var(--bad)':j<=30?'#C8960C':'var(--ok)'};font-weight:700">${j<0?'expiré':'J-'+j}</span>`:'Date de fin pas encore notée.'}${s.domainePrix?' · '+eur(+s.domainePrix)+' / an':''}</p>
@@ -854,6 +863,13 @@ async function ajDocs(id,inp){const c=D.clients.find(x=>x.id===id);const files=[
     try{const r=await A.upload(f,{type:f.type||undefined});c.docs.push({id:r.id,url:r.url,name:f.name,type:r.contentType||f.type,size:r.sizeBytes||f.size,date:T});ok++}
     catch(e){toast(e&&e.code==='too_large'?f.name+' : trop lourd (max 20 Mo)':e&&e.code==='unsupported_type'?f.name+' : type de fichier non accepté':f.name+' : envoi impossible')}}
   if(ok){await saveC(c);render();fiche(id);toast(ok+' fichier(s) ajouté(s) ✓')}else $('#upst').textContent=''}
+async function ajContrat(id,inp){const c=D.clients.find(x=>x.id===id);const f=inp.files[0];if(!f)return;
+  const A=window.SB_ASSETS||(window.claude&&window.claude.use?await window.claude.use('assets'):null);if(!A){toast('Envoi de fichiers indisponible ici');return}
+  $('#ctst').textContent='Envoi du contrat…';
+  try{const r=await A.upload(f,{type:f.type||undefined});const av=c.contrat;c.contrat={id:r.id,url:r.url,name:f.name,type:r.contentType||f.type,size:r.sizeBytes||f.size,date:T};
+    c.docs=c.docs||[];c.docs.push({id:r.id,url:r.url,name:'Contrat signé · '+f.name,type:r.contentType||f.type,size:r.sizeBytes||f.size,date:T});
+    await saveC(c);render();reglClient(id,'contrat');toast(av?'📄 Contrat remplacé ✓':'📄 Contrat ajouté ✓')}
+  catch(e){$('#ctst').textContent='';toast(e&&e.code==='too_large'?'Trop lourd (max 20 Mo)':'Envoi impossible, réessaie')}}
 let supDocArm='';
 async function supDoc(id,did,btn){if(supDocArm!==did){supDocArm=did;btn.textContent='Sûr ?';setTimeout(()=>{supDocArm='';if(btn.isConnected)btn.textContent='✕'},3000);return}
   const c=D.clients.find(x=>x.id===id);const A=window.SB_ASSETS||(window.claude&&window.claude.use?await window.claude.use('assets'):null);
@@ -1010,6 +1026,7 @@ function render(){const h=$('#hint');if(h)h.hidden=D.code!=='0000';
     if(M.peppol&&!f.peppolOk)td.push({c,t:f.date,ic:'🧾',tx:'Facture Peppol de '+moisTxt(f.mois)+' à envoyer',z:'mensuel'});
     if(f.statut==='payé'&&f.payeLe&&addD(f.payeLe,3)>=T)td.push({c,t:f.payeLe,ic:'💶',tx:'A payé '+moisTxt(f.mois)+' ('+eur(htv(f.montant))+' HTVA'+(f.mode?' · '+f.mode:'')+') ✓',z:'mensuel'});
     if(f.statut!=='payé'&&addD(f.date,10)<T)td.push({c,t:addD(f.date,10),ic:'💳',tx:moisTxt(f.mois)+' en retard, à payer avant le '+fmt(addD(f.date,10)).replace(/ \d{4}$/,'')+' ('+eur(htv(f.montant))+' HTVA)',z:'mensuel'})})});
+  D.clients.filter(c=>etp(c)==='actif'&&!c.contrat).forEach(c=>td.push({c,t:'0',ic:'📄',tx:'Contrat signé pas encore ajouté',z:'contrat'}));
   ((D.moi.hostinger||{}).liste||[]).forEach(x=>{if(x.fin&&x.fin<=addD(T,30))td.push({c:{id:0,nom:'Hostinger',emoji:'🌐'},t:x.fin,ic:x.essai?'⚠️':x.auto?'💳':'⏰',tx:x.nom+' · '+(x.essai?'fin de l\'essai, Hostinger va facturer '+eur(x.prix):x.auto?'renouvelé tout seul ('+eur(x.prix)+')':'à renouveler, sinon il s\'arrête')+' · '+fmt(x.fin),z:'hostinger'})});
   td.sort((a,b)=>a.t.localeCompare(b.t));
   const dm=D.clients.map(c=>{const its=(c.demandes||[]).flatMap(d=>d.items||(d.statut!=='terminée'?[{statut:d.statut==='reçue'?'reçu':'en cours'}]:[]));
