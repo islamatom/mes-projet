@@ -410,7 +410,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.28 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.29 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -731,7 +731,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     <button class="rgb" onclick="onglet('p',${JSON.stringify(c.nom).replace(/"/g,'&quot;')})"><span>📁</span>Tous ses liens (sites, panels, GitHub)</button>
    </div></details>
    ${false&&A&&autoCfg(c).on&&echeanceAuto(c)?`<p class="meta" style="margin:-2px 0 12px;text-align:center">🤖 Lien SumUp automatique : prochain envoi le ${fmt([30,7,0].map(n=>addD(echeanceAuto(c),-n)).find(d=>d>=T)||echeanceAuto(c))}</p>`:''}
-   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva],['📄','Contrat',c.contrat?'Voir le contrat signé':'',c.contrat?c.contrat.url:'']];
+   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva],['📄','Contrat',c.contrat?'Voir le contrat signé':'',c.contrat?c.contrat.url:''],['⏳','Durée',ctFin(c)?c.contratAns+' an'+(+c.contratAns>1?'s':'')+' · jusqu\'au '+fmt(ctFin(c)):'','']];
      return `<details class="opts fcd"><summary>🪪 Fiche client<span>›</span></summary><div class="box fc" style="margin-top:8px"><div class="fc-h"><b style="font-size:13px;color:var(--ink2)">${esc(c.nom)}</b><button class="btn b-line b-sm" onclick="editClient(${c.id})">✏️ Modifier</button></div>
       ${L.map(([i,l,v,u])=>`<div class="fc-r"><span class="fc-i">${i}</span><span class="fc-l">${l}</span>${v?(u?`<a class="fc-v" href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(v)}</a>`:`<b class="fc-v">${esc(v)}</b>`):`<span class="fc-v fc-no">—</span>`}</div>`).join('')}${c.tva?`<button class="btn b-line b-sm" style="margin-top:10px" onclick="copierPeppol(${c.id})">📋 Copier pour la facture Peppol</button>`:''}</div></details>`})()}
    <div id="rgz">${zoneRegl(c,zone)}</div>
@@ -745,7 +745,9 @@ function zoneRegl(c,z){const m=D.moi,id=c.id;
       <label class="btn b-line" style="width:100%;margin-top:8px;cursor:pointer">🔁 Remplacer par un autre PDF<input type="file" accept="application/pdf,image/*" hidden onchange="ajContrat(${id},this)"></label>`
      :`<p class="meta" style="margin-bottom:10px">Ajoute le contrat signé de ${esc(c.nom)} (PDF ou photo). Il reste privé : seuls toi et ta femme le voyez.</p>
       <label class="btn b-acc" style="width:100%;cursor:pointer;padding:15px">📎 Ajouter le contrat signé<input type="file" accept="application/pdf,image/*" hidden onchange="ajContrat(${id},this)"></label>`}
-      <p class="meta" id="ctst" style="margin-top:8px"></p></div>`}
+      <p class="meta" id="ctst" style="margin-top:8px"></p>
+      <h4 style="margin-top:16px">⏳ Durée du contrat</h4><div style="display:flex;gap:8px">${[1,3,5].map(n=>`<button class="btn ${+c.contratAns===n?'b-acc':'b-line'}" style="flex:1" onclick="ctAns(${id},${n})">${n} an${n>1?'s':''}</button>`).join('')}</div>
+      ${ctFin(c)?`<p class="meta" style="margin-top:8px">Du ${fmt(ctDebut(c))} au <b>${fmt(ctFin(c))}</b></p>`:''}</div>`}
   if(z==='dns'){const s=c.sp||{};const j=s.domaineFin?Math.round((parse(s.domaineFin)-TODAY)/864e5):null;
     return `<div class="box"><h4>🌐 Nom de domaine</h4><p style="font-size:17px;font-weight:800">${esc(s.domaine)}</p>
     <p class="meta" style="font-size:14px;margin:4px 0 12px">${s.domaineFin?`Payé jusqu'au <b>${fmt(s.domaineFin)}</b> · <span style="color:${j<0?'var(--bad)':j<=30?'#C8960C':'var(--ok)'};font-weight:700">${j<0?'expiré':'J-'+j}</span>`:'Date de fin pas encore notée.'}${s.domainePrix?' · '+eur(+s.domainePrix)+' / an':''}</p>
@@ -878,6 +880,9 @@ async function ajDocs(id,inp){const c=D.clients.find(x=>x.id===id);const files=[
     try{const r=await A.upload(f,{type:f.type||undefined});c.docs.push({id:r.id,url:r.url,name:f.name,type:r.contentType||f.type,size:r.sizeBytes||f.size,date:T});ok++}
     catch(e){toast(e&&e.code==='too_large'?f.name+' : trop lourd (max 20 Mo)':e&&e.code==='unsupported_type'?f.name+' : type de fichier non accepté':f.name+' : envoi impossible')}}
   if(ok){await saveC(c);render();fiche(id);toast(ok+' fichier(s) ajouté(s) ✓')}else $('#upst').textContent=''}
+function ctDebut(c){return c.debut||(c.contrat&&c.contrat.date)||''}
+function ctFin(c){const d=ctDebut(c),n=+c.contratAns;if(!d||!n)return '';const [y,m,j]=d.slice(0,10).split('-');return (+y+n)+'-'+m+'-'+j}
+function ctAns(id,n){const c=D.clients.find(x=>x.id===id);if(!c)return;c.contratAns=n;if(!c.debut)c.debut=(c.contrat&&c.contrat.date)||T;saveC(c);toast('Contrat de '+n+' an'+(n>1?'s':'')+' ✓');reglClient(id,'contrat')}
 async function ajContrat(id,inp){const c=D.clients.find(x=>x.id===id);const f=inp.files[0];if(!f)return;
   const A=window.SB_ASSETS||(window.claude&&window.claude.use?await window.claude.use('assets'):null);if(!A){toast('Envoi de fichiers indisponible ici');return}
   $('#ctst').textContent='Envoi du contrat…';
@@ -1041,6 +1046,7 @@ function render(){const h=$('#hint');if(h)h.hidden=D.code!=='0000';
     if(M.peppol&&!f.peppolOk)td.push({c,t:f.date,ic:'🧾',tx:'Facture Peppol de '+moisTxt(f.mois)+' à envoyer',z:'mensuel'});
     if(f.statut==='payé'&&f.payeLe&&addD(f.payeLe,3)>=T)td.push({c,t:f.payeLe,ic:'💶',tx:'A payé '+moisTxt(f.mois)+' ('+eur(htv(f.montant))+' HTVA'+(f.mode?' · '+f.mode:'')+') ✓',z:'mensuel'});
     if(f.statut!=='payé'&&addD(f.date,10)<T)td.push({c,t:addD(f.date,10),ic:'💳',tx:moisTxt(f.mois)+' en retard, à payer avant le '+fmt(addD(f.date,10)).replace(/ \d{4}$/,'')+' ('+eur(htv(f.montant))+' HTVA)',z:'mensuel'})})});
+  D.clients.filter(c=>etp(c)==='actif'&&ctFin(c)&&ctFin(c)<=addD(T,90)).forEach(c=>{const f=ctFin(c);td.push({c,t:f,ic:'⏳',tx:f<T?'Contrat terminé le '+fmt(f)+' : à renouveler':'Contrat fini le '+fmt(f)+' : prépare le renouvellement',z:'contrat',urg:f<T?1:0})});
   D.clients.filter(c=>etp(c)==='actif'&&!c.contrat).forEach(c=>td.push({c,t:'0',ic:'📄',tx:'Contrat signé pas encore ajouté',z:'contrat'}));
   ((D.moi.hostinger||{}).liste||[]).forEach(x=>{if(x.fin&&x.fin<=addD(T,30))td.push({c:{id:0,nom:'Hostinger',emoji:'🌐'},t:x.fin,ic:x.essai?'⚠️':x.auto?'💳':'⏰',tx:x.nom+' · '+(x.essai?'fin de l\'essai, Hostinger va facturer '+eur(x.prix):x.auto?'renouvelé tout seul ('+eur(x.prix)+')':'à renouveler, sinon il s\'arrête')+' · '+fmt(x.fin),z:'hostinger'})});
   td.sort((a,b)=>a.t.localeCompare(b.t));
@@ -1185,6 +1191,7 @@ function editClient(id,et0){const n=!id;const c=n?{id:Date.now(),nom:'',secteur:
      <button class="btn b-line b-sm" onclick="$('#lg').insertAdjacentHTML('beforeend','<div class=line><input class=inp placeholder=Produit><input class=inp type=number placeholder=€><button class=\\'btn b-bad b-sm\\' onclick=this.parentNode.remove()>✕</button></div>')">+ Ajouter une ligne</button>
      <p style="font-size:12.5px;color:var(--ink2);margin-top:6px">Ces lignes sont payées une seule fois (mise en place).</p>
      <div data-fx="e"><h4 style="margin-top:16px">📅 Sa formule de paiement</h4>${fUI(c,'e')}</div>
+     <label class="lbl" for="e_contratAns">Durée du contrat</label><select class="inp" id="e_contratAns">${['',1,3,5].map(n=>`<option value="${n}" ${String(c.contratAns||'')===String(n)?'selected':''}>${n?n+' an'+(n>1?'s':''):'— pas encore choisi'}</option>`).join('')}</select>
      <div class="grid2"><div>${f('debut','Début du contrat','date')}</div><div>${f('echeance','Prochaine échéance / RDV','date')}</div></div></div>
    <div class="box nm"><h4>🌐 Site &amp; panel</h4>
      ${g('site','Lien du site','url','https://…')}${g('panel','Lien du panel','url','https://…/panel.html')}
@@ -1203,7 +1210,7 @@ function editClient(id,et0){const n=!id;const c=n?{id:Date.now(),nom:'',secteur:
     $('#etxt').textContent=k==='actif'?'Client qui paie : l\'argent, les rappels et le compteur comptent.':k==='dort'?'Projet pas fini, en pause : pas d\'argent ni de rappels pour l\'instant.':'Magasin à démarcher : juste le nom, sa page Facebook et quelques infos.'};
   document.querySelectorAll('#etg button').forEach(b=>b.onclick=()=>setE(b.dataset.e));setE(etp(c));fBind('e');
   const tv=()=>{const v=$('#e_tva').value,o=$('#tvaOk');if(!v){o.textContent='Obligatoire pour envoyer une facture par Peppol.';o.style.color='';return}const ok=tvaOk(v);o.textContent=ok?'✓ Numéro belge valide':(/^\s*BE/i.test(v)||/^\s*\d/.test(v)?'⚠ Numéro belge pas valide : vérifie les chiffres':'Numéro étranger : vérifie-le toi-même');o.style.color=ok?'var(--ok)':'var(--warn)'};$('#e_tva').oninput=tv;tv();
-  $('#esave').onclick=()=>{['nom','fb','chat','emoji','sousTitre','contact','nomContact','tel','email','relance','relanceNote','adresse','tva','site','lienPaiement','debut','echeance','notes','secteur'].forEach(k=>c[k]=$('#e_'+k).value.trim());c.etape=$('#e_etape').value;norm(c);
+  $('#esave').onclick=()=>{c.contratAns=+$('#e_contratAns').value||null;['nom','fb','chat','emoji','sousTitre','contact','nomContact','tel','email','relance','relanceNote','adresse','tva','site','lienPaiement','debut','echeance','notes','secteur'].forEach(k=>c[k]=$('#e_'+k).value.trim());c.etape=$('#e_etape').value;norm(c);
     if(!c.nom){toast('Donnez un nom au client');return}
     c.peppol=$('#e_peppol').value==='1';Object.assign(c,fRead('e'));if(c.tva&&tvaOk(c.tva))c.tva=tvaFmt(c.tva);if(n&&c.echeance===addM(T,1))c.echeance=addM(c.debut||T,c.periode);
     c.lignes=[...document.querySelectorAll('#lg .line')].map(r=>{const i=r.querySelectorAll('input');return[i[0].value.trim(),+i[1].value||0]}).filter(l=>l[0]);
