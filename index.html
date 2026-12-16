@@ -208,7 +208,7 @@ h2 .c{font-family:var(--body);font-size:13px;color:var(--ink2);font-weight:600}
 .cd-l{margin-top:10px;border-top:1px solid var(--line)}.cd-r{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.cd-r small{display:block;color:var(--ink2);font-size:11.5px}
 .opts.fcd>summary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .tgu{display:flex;gap:4px;margin-bottom:6px}.tgu button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-weight:800;font-size:13px}.tgu button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.dur{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.dur button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 4px;font:inherit;font-weight:800;font-size:13.5px}.dur button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dur{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.pour{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.pour button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 2px;font:inherit;font-weight:800;font-size:12.5px;line-height:1.25}.pour button.on{background:var(--acc,#2563eb);color:#fff;border-color:transparent}.dur button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 4px;font:inherit;font-weight:800;font-size:13.5px}.dur button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .nbell{position:relative}.nbell i{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;line-height:18px;padding:0 5px;text-align:center;animation:nbp 1.6s ease-in-out infinite}
 @keyframes nbp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 .nt{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}.nt-go{flex:1;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
@@ -410,7 +410,7 @@ main{padding-bottom:90px!important}
     <div class="sig-l">Atom · Hassani Mohamed Islam · Rue du Commerce 9, 5300 Andenne<br>TVA BE0748661737 · <a href="tel:+32499374830">0499 37 48 30</a></div>
     <a class="credit" href="https://www.hassanimohamedislam.com" target="_blank" rel="noopener">Développé avec <span>♡</span> par le développeur <b>Atom</b></a>
     <div class="atom-ct"><a href="https://www.instagram.com/islem_atom/" target="_blank" rel="noopener">📷 @islem_atom</a><a href="mailto:islematom@gmail.com">✉️ islematom@gmail.com</a><a href="tel:+32499374830">📞 0499 37 48 30</a></div>
-    <div class="sig-v">Atom · v5.29 · site privé, synchronisé sur ton PC et ton téléphone</div>
+    <div class="sig-v">Atom · v5.30 · site privé, synchronisé sur ton PC et ton téléphone</div>
   </footer>
 </main>
 
@@ -465,7 +465,7 @@ setTimeout(async()=>{
 
 /* ---------- calculs ---------- */
 const totalLignes=c=>c.lignes.reduce((t,l)=>t+(+l[1]||0),0);
-const paye=c=>c.paiements.reduce((t,p)=>t+(+p.montant||0),0);
+const paye=c=>c.paiements.reduce((t,p)=>t+(p.pour?0:(+p.montant||0)),0);
 // ce qu'il doit à ce jour : mise en place + abonnements échus depuis le début
 function du(c){if(c.statut!=='actif')return 0;let t=totalLignes(c);
   if(c.abo&&c.debut&&c.debut<=T){let n=1,d=c.debut;while(addM(d,c.periode)<=T&&n<240){d=addM(d,c.periode);n++}t+=n*c.abo}
@@ -586,7 +586,8 @@ function confPayer(id,depuisFiche){const c=D.clients.find(x=>x.id===id);const R=
   // renouvellement : il avait déjà tout payé avant, ou son compteur finit dans moins de 45 jours
   const jf=aboJours(c);const renouv=c.paiements.length>0||(jf!==null&&jf<=45);
   confirmer({titre:'Confirmer le paiement',texte:`<b>${esc(c.nom)}</b> doit <b>${eur(R)}</b> HTVA · <b>${eur(ttc(R))}</b> TVAC.`,sure:`Je suis sûr que ${esc(c.contact||c.nom)} a bien payé.`,ok:'✓ Confirmer',
-    extra:`<div class="tg2"><button type="button" id="tTout" class="${ac0?'':'on'}">✓ Tout payé<br><small style="font-weight:600">${eur(R)}</small></button><button type="button" id="tAc" class="${ac0?'on':''}">Acompte<br><small style="font-weight:600">une partie</small></button></div>
+    extra:`<label class="lbl">C'est pour quoi ?</label><div class="pour">${[['abo','🧾<br>Site / abo'],['dns','🌐<br>Domaine'],['sms','📱<br>SMS'],['autre','➕<br>Autre']].map(([k,t])=>`<button type="button" data-p="${k}" class="${k==='abo'?'on':''}">${t}</button>`).join('')}</div><input type="hidden" id="ppr" data-k="pour" value="abo"><p class="meta" id="pprInfo" hidden style="margin:-4px 0 10px"></p>
+     <div class="tg2" id="pAboT"><button type="button" id="tTout" class="${ac0?'':'on'}">✓ Tout payé<br><small style="font-weight:600">${eur(R)}</small></button><button type="button" id="tAc" class="${ac0?'on':''}">Acompte<br><small style="font-weight:600">une partie</small></button></div>
      <div class="grid2" style="margin-top:12px"><div><label class="lbl" for="pmt">Montant reçu</label><div class="tgu"><button type="button" id="uHT">HTVA</button><button type="button" id="uTC">TVAC</button></div><input type="hidden" id="pu" data-k="u" value="ht"><input class="inp" id="pmt" data-k="m" type="number" min="0" step="0.01" value="${m}"><small class="meta" id="pconv" style="display:block;margin-top:4px"></small></div>
      <div><label class="lbl" for="pmd">Payé par</label><select class="inp" id="pmd" data-k="mode">${['SumUp','Virement','Cash','Bancontact','Payconiq'].map(x=>`<option ${x===mode0?'selected':''}>${x}</option>`).join('')}</select></div></div>
      <div id="prest" style="margin-top:8px;font-weight:700;font-size:14px"></div>
@@ -595,7 +596,11 @@ function confPayer(id,depuisFiche){const c=D.clients.find(x=>x.id===id);const R=
       <select id="pnm" data-k="nm" hidden>${MOISOPT().replace(`value="${per>=12?12:per}"`,`value="${per>=12?12:per}" selected`)}<option value="60">60 mois</option></select>
       <small class="meta" id="pfin" style="display:block;margin-top:6px"></small></div>`:''}
      <label class="lbl" for="pdt">Date</label><input class="inp" id="pdt" data-k="date" type="date" value="${d0}">`},
-   async v=>{const mt=v.u==='tc'?Math.round(+v.m/1.21*100)/100:+v.m;if(!(mt>0)){toast('Montant incorrect');return}payer(c,mt,v.mode,v.date||T);
+   async v=>{const mt=v.u==='tc'?Math.round(+v.m/1.21*100)/100:+v.m;if(!(mt>0)){toast('Montant incorrect');return}
+     if(v.pour&&v.pour!=='abo'){const nom={dns:'🌐 Domaine',sms:'📱 SMS',autre:'➕ Autre'}[v.pour];c.paiements.push({date:v.date||T,montant:mt,mode:v.mode,pour:v.pour});let x='';
+       if(v.pour==='dns'){const s=spInit(c);s.domaineFin=addM(s.domaineFin&&s.domaineFin>T?s.domaineFin:T,12);x=' · domaine payé jusqu\'au '+fmt(s.domaineFin)}
+       journal(c,nom+' payé : '+eur(mt)+x,'');await saveC(c);render();if(depuisFiche)fiche(id);else if(ov.classList.contains('open'))reglClient(id);toast(c.nom+' : '+nom.slice(3)+' payé ✓'+x);return}
+     payer(c,mt,v.mode,v.date||T);
      let pro='';if(v.prol&&reste(c)<=0&&!mensOn(c)){const n=+v.nm||per;const s=spInit(c);s.ajouts=s.ajouts||[];const av=snap(s);if(!s.aboDebut){s.aboDebut=v.date||T;s.aboMois=n}else if(s.finDate)s.finDate=addM(s.finDate,n);else s.aboMois=(+s.aboMois||0)+n;s.ajouts.push({mois:n,date:T,avant:av,auto:1});journal(c,'⏱ Prolongé de '+n+' mois (paiement)','');pro=` · prolongé jusqu'au ${fmt(aboFin(c))}`}
      await saveC(c);render();
      if(depuisFiche)fiche(id);else if(ov.classList.contains('open'))reglClient(id);const r=reste(c);toast(r>0?`${c.nom} : acompte de ${eur(mt)} ✓ · reste ${eur(r)}`:`${c.nom} : tout payé ✓${pro}`);
@@ -603,6 +608,9 @@ function confPayer(id,depuisFiche){const c=D.clients.find(x=>x.id===id);const R=
   const enTC=()=>$('#pu').value==='tc',vHT=()=>{const x=+$('#pmt').value||0;return enTC()?Math.round(x/1.21*100)/100:x};
   const maj=()=>{const v=vHT(),r=Math.max(0,R-v);$('#pconv').textContent=v?(enTC()?'= '+eur(v)+' HTVA':'= '+eur(ttc(v))+' TVAC'):'';$('#prest').innerHTML=r>0?`<span style="color:#8A6400">🟡 Il restera ${eur(r)} à payer : le client reste en jaune.</span>`:`<span style="color:var(--ok)">🟢 Tout est payé : le client passe en vert.</span>`;
     $('#tTout').classList.toggle('on',r<=0);$('#tAc').classList.toggle('on',r>0)};
+  document.querySelectorAll('.pour button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pour button').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.p,ab=k==='abo';$('#ppr').value=k;
+    ['#pAboT','#prest','#pprol'].forEach(q=>{const e=$(q);if(e)e.style.display=ab?'':'none'});const i=$('#pprInfo');i.hidden=ab;
+    if(!ab){const s=c.sp||{};i.innerHTML=k==='dns'?(s.domaine?'🌐 '+esc(s.domaine)+' · ':'')+(s.domaineFin?'payé jusqu\'au '+fmt(s.domaineFin)+' → passera au '+fmt(addM(s.domaineFin>T?s.domaineFin:T,12)):'sera payé pour 1 an'):'Ce paiement ne touche pas à son abonnement.';$('#pmt').value=k==='dns'&&s.domainePrix?s.domainePrix:'';$('#pmt').focus()}else $('#tTout').click()});
   $('#tTout').onclick=()=>{$('#pmt').value=enTC()?ttc(R):R;maj()};$('#tAc').onclick=()=>{$('#pmt').value='';$('#pmt').focus();maj();$('#prest').innerHTML='<span style="color:#8A6400">Entre le montant de l\'acompte reçu.</span>';$('#tAc').classList.add('on');$('#tTout').classList.remove('on')};
   const majP=()=>{if(!$('#pprol'))return;const v=vHT(),tout=v>=R,n=+$('#pnm').value;const s=c.sp;
     const nf=!s||!s.aboDebut?addM($('#pdt').value||T,n):s.finDate?addM(s.finDate,n):addM(s.aboDebut,(+s.aboMois||0)+n+(s.parrains||[]).length);
@@ -731,7 +739,7 @@ function reglClient(id,zone){const c=D.clients.find(x=>x.id===id);const [et,cl]=
     <button class="rgb" onclick="onglet('p',${JSON.stringify(c.nom).replace(/"/g,'&quot;')})"><span>📁</span>Tous ses liens (sites, panels, GitHub)</button>
    </div></details>
    ${false&&A&&autoCfg(c).on&&echeanceAuto(c)?`<p class="meta" style="margin:-2px 0 12px;text-align:center">🤖 Lien SumUp automatique : prochain envoi le ${fmt([30,7,0].map(n=>addD(echeanceAuto(c),-n)).find(d=>d>=T)||echeanceAuto(c))}</p>`:''}
-   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva],['📄','Contrat',c.contrat?'Voir le contrat signé':'',c.contrat?c.contrat.url:''],['⏳','Durée',ctFin(c)?c.contratAns+' an'+(+c.contratAns>1?'s':'')+' · jusqu\'au '+fmt(ctFin(c)):'','']];
+   ${(()=>{const L=[['👤','Contact',[c.contact,c.nomContact].filter(Boolean).join(' ')],['📍','Adresse',c.adresse,c.adresse?'https://maps.google.com/?q='+encodeURIComponent(c.adresse):''],['📞','Téléphone',c.tel,c.tel?'tel:'+String(c.tel).replace(/[^+0-9]/g,''):''],['✉️','E-mail',c.email,c.email?'mailto:'+c.email:''],['🧾','N° TVA',c.tva],['📄','Contrat',c.contrat?'Voir le contrat signé':'',c.contrat?c.contrat.url:''],['📅','Début contrat',ctDebut(c)?fmt(ctDebut(c)):'',''],['⏳','Durée',ctFin(c)?c.contratAns+' an'+(+c.contratAns>1?'s':'')+' · jusqu\'au '+fmt(ctFin(c)):'','']];
      return `<details class="opts fcd"><summary>🪪 Fiche client<span>›</span></summary><div class="box fc" style="margin-top:8px"><div class="fc-h"><b style="font-size:13px;color:var(--ink2)">${esc(c.nom)}</b><button class="btn b-line b-sm" onclick="editClient(${c.id})">✏️ Modifier</button></div>
       ${L.map(([i,l,v,u])=>`<div class="fc-r"><span class="fc-i">${i}</span><span class="fc-l">${l}</span>${v?(u?`<a class="fc-v" href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(v)}</a>`:`<b class="fc-v">${esc(v)}</b>`):`<span class="fc-v fc-no">—</span>`}</div>`).join('')}${c.tva?`<button class="btn b-line b-sm" style="margin-top:10px" onclick="copierPeppol(${c.id})">📋 Copier pour la facture Peppol</button>`:''}</div></details>`})()}
    <div id="rgz">${zoneRegl(c,zone)}</div>
@@ -746,7 +754,8 @@ function zoneRegl(c,z){const m=D.moi,id=c.id;
      :`<p class="meta" style="margin-bottom:10px">Ajoute le contrat signé de ${esc(c.nom)} (PDF ou photo). Il reste privé : seuls toi et ta femme le voyez.</p>
       <label class="btn b-acc" style="width:100%;cursor:pointer;padding:15px">📎 Ajouter le contrat signé<input type="file" accept="application/pdf,image/*" hidden onchange="ajContrat(${id},this)"></label>`}
       <p class="meta" id="ctst" style="margin-top:8px"></p>
-      <h4 style="margin-top:16px">⏳ Durée du contrat</h4><div style="display:flex;gap:8px">${[1,3,5].map(n=>`<button class="btn ${+c.contratAns===n?'b-acc':'b-line'}" style="flex:1" onclick="ctAns(${id},${n})">${n} an${n>1?'s':''}</button>`).join('')}</div>
+      <label class="lbl" for="ctDeb" style="margin-top:16px">📅 Début du contrat</label><input class="inp" id="ctDeb" type="date" value="${ctDebut(c).slice(0,10)}" onchange="ctDebSet(${id},this.value)">
+      <h4 style="margin-top:12px">⏳ Durée du contrat</h4><div style="display:flex;gap:8px">${[1,3,5].map(n=>`<button class="btn ${+c.contratAns===n?'b-acc':'b-line'}" style="flex:1" onclick="ctAns(${id},${n})">${n} an${n>1?'s':''}</button>`).join('')}</div>
       ${ctFin(c)?`<p class="meta" style="margin-top:8px">Du ${fmt(ctDebut(c))} au <b>${fmt(ctFin(c))}</b></p>`:''}</div>`}
   if(z==='dns'){const s=c.sp||{};const j=s.domaineFin?Math.round((parse(s.domaineFin)-TODAY)/864e5):null;
     return `<div class="box"><h4>🌐 Nom de domaine</h4><p style="font-size:17px;font-weight:800">${esc(s.domaine)}</p>
@@ -882,6 +891,7 @@ async function ajDocs(id,inp){const c=D.clients.find(x=>x.id===id);const files=[
   if(ok){await saveC(c);render();fiche(id);toast(ok+' fichier(s) ajouté(s) ✓')}else $('#upst').textContent=''}
 function ctDebut(c){return c.debut||(c.contrat&&c.contrat.date)||''}
 function ctFin(c){const d=ctDebut(c),n=+c.contratAns;if(!d||!n)return '';const [y,m,j]=d.slice(0,10).split('-');return (+y+n)+'-'+m+'-'+j}
+function ctDebSet(id,v){const c=D.clients.find(x=>x.id===id);if(!c||!v)return;c.debut=v;saveC(c);toast('Début du contrat : '+fmt(v)+' ✓');reglClient(id,'contrat')}
 function ctAns(id,n){const c=D.clients.find(x=>x.id===id);if(!c)return;c.contratAns=n;if(!c.debut)c.debut=(c.contrat&&c.contrat.date)||T;saveC(c);toast('Contrat de '+n+' an'+(n>1?'s':'')+' ✓');reglClient(id,'contrat')}
 async function ajContrat(id,inp){const c=D.clients.find(x=>x.id===id);const f=inp.files[0];if(!f)return;
   const A=window.SB_ASSETS||(window.claude&&window.claude.use?await window.claude.use('assets'):null);if(!A){toast('Envoi de fichiers indisponible ici');return}
@@ -1145,7 +1155,7 @@ function fiche(id){const c=D.clients.find(x=>x.id===id);const [et,cl]=etat(c);
      <div class="tot big"><span>Dû à ce jour</span><b class="num">${eur(du(c))}</b></div>
      <div class="tot"><span>Déjà payé</span><b class="num" style="color:var(--ok)">${eur(paye(c))}</b></div>
      <div class="tot"><span>Reste à payer</span><b class="num" style="color:${reste(c)?'var(--bad)':'var(--ok)'}">${eur(reste(c))}</b></div></div>
-   <div class="box"><h4>Paiements</h4>${c.paiements.map((p,i)=>`<div class="pay"><span>${fmt(p.date)} · ${esc(p.mode||'')}</span><b class="num">${eur(p.montant)}</b><button class="btn b-bad b-sm" onclick="supPay(${c.id},${i})">✕</button></div>`).join('')||'<p style="color:var(--ink2);font-size:14px">Aucun paiement reçu.</p>'}
+   <div class="box"><h4>Paiements</h4>${c.paiements.map((p,i)=>`<div class="pay"><span>${fmt(p.date)} · ${p.pour?{dns:'🌐 Domaine',sms:'📱 SMS',autre:'➕ Autre'}[p.pour]+' · ':''}${esc(p.mode||'')}</span><b class="num">${eur(p.montant)}</b><button class="btn b-bad b-sm" onclick="supPay(${c.id},${i})">✕</button></div>`).join('')||'<p style="color:var(--ink2);font-size:14px">Aucun paiement reçu.</p>'}
      <div class="grid2" style="margin-top:10px"><input class="inp" id="pm" type="number" min="0" step="0.01" placeholder="Montant €" value="${reste(c)||''}"><select class="inp" id="pmo"><option>SumUp</option><option>Virement</option><option>Cash</option><option>Bancontact</option><option>Payconiq</option></select></div>
      <label class="lbl" for="pd">Date du paiement</label><input class="inp" id="pd" type="date" value="${T}">
      ${c.paiements.length?'':`<p style="font-size:12.5px;color:var(--ink2);margin-top:6px">1er paiement : le contrat commence à cette date, et la prochaine échéance est calculée toute seule (${(PER[c.periode]||PER[12])[0].replace('/ ','dans ')}).</p>`}
