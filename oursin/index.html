@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Oursin · Macarons à Oran</title>
+<meta name="description" content="Composez votre coffret de macarons : 4, 8, 12 ou 48 pièces. Livraison 69 wilayas.">
+<meta property="og:title" content="Oursin · La maison du macaron rustique">
+<meta property="og:description" content="Composez votre coffret : 4, 8, 12 ou 48 macarons. Livraison 69 wilayas.">
+<meta property="og:image" content="https://islamatom.github.io/mes-projet/oursin/img/og.jpg">
+<link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f3f4ec;--fond2:#e6ebdc;--encre:#171916;--doux:#565d50;--or:#80611a;--trait:#cdc39f;--carton:#fffdf8;--creux:#ece5d6;--ombre:rgba(50,50,30,.28);--metal:linear-gradient(100deg,#9c7624,#e9cd83 45%,#b88d35 70%,#dcbc6c)}
+[data-theme=nuit]{--fond:#0e1011;--fond2:#191c1e;--encre:#f4efe2;--doux:#b5b0a2;--or:#dcb968;--trait:#4b4229;--carton:#f7f2e6;--creux:#ddd3bd;--ombre:rgba(0,0,0,.75)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Outfit,system-ui,sans-serif;background:var(--fond);color:var(--encre);overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,.f{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,9vw,52px)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+a{color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+svg.m{display:block;width:100%;height:100%;overflow:visible}
+.in{max-width:1000px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--fond);transition:background .4s}
+header .in{display:flex;align-items:center;justify-content:space-between;height:58px}
+.nom{font-size:27px;letter-spacing:.06em;text-decoration:none;color:var(--or)}
+.ic{width:44px;height:44px;display:grid;place-items:center;font-size:19px;border-radius:50%}
+.droite{display:flex}.pan{position:relative}.pan b{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:var(--or);color:var(--fond);font-size:12px;line-height:19px;text-align:center;padding:0 5px}
+/* entree */
+.entree{min-height:calc(100svh - 58px);display:grid;place-content:center;justify-items:center;text-align:center;position:relative;overflow:hidden;padding:10px 24px 40px}
+.logo{width:min(66vw,290px,40svh);position:relative;animation:nait 1.6s cubic-bezier(.2,.8,.2,1) both}
+.logo img{width:100%;display:block}.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff6d8 50%,transparent 60%) 120% 0/260% 100% no-repeat;-webkit-mask:url(img/logo.png) center/100% 100%;mask:url(img/logo.png) center/100% 100%;animation:eclat 5s 1.4s infinite}
+@keyframes nait{from{opacity:0;transform:scale(.86);filter:blur(8px)}}@keyframes eclat{0%{background-position:120% 0}45%,100%{background-position:-60% 0}}
+.entree h1{margin:22px 0 10px;max-width:9em}.entree p{color:var(--doux);max-width:24em}.entree .btn{margin-top:24px;width:auto;min-width:270px}
+.entree .pluie{position:absolute;top:-70px;width:var(--l);opacity:.85;animation:tombe var(--t) var(--d) linear infinite;z-index:-1}
+@keyframes tombe{to{transform:translateY(calc(100svh + 120px)) rotate(var(--a))}}
+/* atelier */
+.atelier{padding:22px 0 26px;scroll-margin-top:44px}
+.atelier .in{max-width:560px}
+h1{font-size:clamp(38px,10.5vw,64px)}.atelier h2{text-align:center;font-size:clamp(36px,10vw,52px)}
+.tailles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+.tailles button{min-height:52px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--trait);font-family:Forum,serif;font-size:27px;line-height:1;transition:background .2s,color .2s,transform .2s}
+.tailles button[aria-pressed=true]{background:var(--metal);color:#1a1406;box-shadow:none}
+.scene{height:302px;display:grid;place-items:center;perspective:900px;position:relative}
+.boite{position:relative;background:var(--carton);padding:9px;border-radius:6px;box-shadow:0 18px 26px -10px var(--ombre),0 2px 0 #cfc6b2;transform-style:preserve-3d;transition:width .35s cubic-bezier(.3,1.3,.5,1)}
+.creux{display:grid;background:var(--creux);box-shadow:inset 0 5px 10px rgba(80,60,20,.25);border-radius:3px;padding:4px;gap:1px}
+.case{padding:0;aspect-ratio:50/62;position:relative;border-radius:8px}
+.case:empty::after{content:"";position:absolute;inset:16% 22%;border-radius:40%;background:rgba(90,70,30,.11)}
+.case .m{position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%) rotate(var(--r))}
+.case .m.pop{animation:pop .34s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.4)}}
+.couv{position:absolute;inset:-4px;border-radius:7px;transform-origin:50% 0;transform:rotateX(112deg);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.5,0,.3,1.25),opacity .2s;display:flex;flex-direction:column;border:solid var(--carton);border-width:0 16px 16px;box-shadow:0 14px 24px -8px var(--ombre)}
+.ferme .couv{transform:none;opacity:1}
+.couv .titre{background:var(--carton);margin:0 -16px;text-align:center;color:#8a6a1f;font:400 25px/1 Forum,serif;letter-spacing:.08em;padding:9px 0 7px;border-radius:7px 7px 0 0}
+.vitre{flex:1;border:1.5px solid #c3a14d;border-radius:12px;background:linear-gradient(115deg,rgba(255,255,255,.5) 8%,rgba(255,255,255,.06) 30%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.28) 72%,transparent 80%);box-shadow:0 0 0 12px var(--carton);margin:2px;position:relative;z-index:-1}
+.ruban{position:absolute;left:-4px;right:-4px;top:54%;height:22px;margin-top:-11px;background:linear-gradient(#9c7624,#f0d891 38%,#b88d35);transform:scaleX(0);transform-origin:left;pointer-events:none;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.ferme .ruban{transform:none;transition:transform .45s .55s}
+.noeud{position:absolute;left:50%;top:54%;width:104px;margin-left:-52px;margin-top:-34px;transform:scale(0);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
+.ferme .noeud{transform:none;transition:transform .5s .95s cubic-bezier(.3,1.9,.5,1)}
+.mot{position:absolute;left:50%;bottom:-20px;max-width:88%;width:max-content;background:#fffdf8;color:#1a2620;font:400 19px/1.15 Forum,serif;padding:9px 15px;border-radius:3px;box-shadow:0 5px 12px rgba(0,0,0,.28);transform:translateX(-50%) rotate(-2.5deg);overflow-wrap:anywhere;z-index:2}
+.mot:empty{display:none}
+.outils{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.outils button{min-height:44px;padding:0 14px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--trait);font-size:15px;font-weight:500}
+.outils button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--or);color:var(--or)}
+.parfums{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.parfums button{padding:7px 2px 5px;border-radius:12px;font-size:13.5px;line-height:1.2;transition:transform .12s,background .2s}
+.parfums button:active{transform:scale(.9)}.parfums button:hover{background:var(--fond2)}
+.parfums .m{width:46px;height:36px;margin:0 auto 5px;filter:drop-shadow(0 4px 3px var(--ombre))}
+.parfums:has(button:disabled){opacity:.4}
+.barre{position:sticky;bottom:0;z-index:8;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--fond);transition:background .4s}
+.btn{letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:8px 18px;border-radius:2px;background:var(--metal);background-size:180% 100%;color:#1a1406;font-weight:600;transition:background-position .6s;text-decoration:none;text-align:center}
+.btn:hover{background-position:90% 0}.btn.b2{background:none;box-shadow:inset 0 0 0 1px var(--or);color:var(--encre)}.btn.vide{background:var(--fond2);color:var(--doux);position:relative;overflow:hidden;isolation:isolate}
+.btn.vide i{position:absolute;inset:0;background:var(--trait);transform-origin:left;transition:transform .3s;z-index:-1}
+.deux{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
+.finir{display:grid;gap:8px;padding:26px 0 8px}[hidden]{display:none!important}
+.champ{display:grid;gap:5px;font-weight:500;font-size:15px}
+.champ input{width:100%;min-height:50px;border:1.5px solid var(--trait);border-radius:2px;background:var(--fond2);padding:0 14px;font-size:17px;font-weight:400}
+.note{font-size:14.5px;color:var(--doux)}
+.vol{position:fixed;z-index:50;pointer-events:none;left:0;top:0}
+/* sections */
+section.s{padding:56px 0}
+.nuitee{background:#0a0c0d;color:#f4efe2;--or:#dcb968;border-block:1px solid #4b4229}
+.nuitee .note{color:#b9c1bb}
+.pyr{display:grid;gap:22px}
+.pyr svg.p{width:100%;max-width:330px;height:340px;margin:auto;display:block}
+input[type=range]{width:100%;accent-color:#dcb968;height:44px}
+.gros{font:400 44px/1 Forum,serif;color:#e3bf68}
+.photos{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:22px}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:2px;min-height:0}
+.photos img:first-child{grid-row:span 2}
+.chamia{display:grid;gap:20px;align-items:center}.chamia img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--fond),0 0 0 2px var(--or)}
+.qte{display:grid;grid-template-columns:54px 1fr 54px;align-items:center;text-align:center;margin:18px 0 10px;box-shadow:inset 0 0 0 1px var(--trait)}.qte button{height:54px;font-size:25px;color:var(--or)}.qte output{font:400 25px/1 Forum,serif}
+@media(min-width:780px){.chamia{grid-template-columns:1.2fr 1fr;gap:40px}}
+.infos{display:grid;gap:26px;margin-top:22px}
+.infos .btn{margin-top:10px}
+footer{padding:30px 0 40px;text-align:center}footer img{width:150px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--fond);color:var(--encre);border-radius:3px 3px 0 0;border-top:1px solid var(--or);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(10,15,12,.6)}dialog[open]{animation:monte .35s cubic-bezier(.2,.9,.3,1)}@keyframes monte{from{transform:translateY(60%)}}
+.dlg{padding:20px 18px 24px;display:grid;gap:14px}.tete{display:flex;justify-content:space-between;align-items:center;gap:10px}.tete h2{font-size:33px}
+.ligne{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--trait);padding-bottom:12px}
+.mini{flex:none;width:66px;background:var(--carton);padding:3px;border-radius:4px;display:grid;gap:1px}.mini i{aspect-ratio:1;border-radius:50%}
+.ligne div:nth-child(2){flex:1;min-width:0}.ligne small{display:block;color:var(--doux);font-size:14px;line-height:1.35}
+.ligne button{min-width:44px;min-height:44px}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choix button{min-height:54px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--trait);font-weight:500}.choix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--or);color:var(--or)}
+.ok{text-align:center;justify-items:center}.ok .m{width:96px;height:76px;animation:saute .6s 3 ease-in-out alternate}@keyframes saute{to{transform:translateY(-14px) rotate(8deg)}}
+@media(min-width:780px){.pyr{grid-template-columns:1fr 1fr;align-items:center}.infos{grid-template-columns:1fr 1fr 1fr}.photos{grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:230px 230px}dialog{margin:auto;border-radius:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="om" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<symbol id="mac" viewBox="0 0 64 50">
+<path d="M4 21C4 7 17 2 32 2s28 5 28 19z" fill="currentColor"/><path d="M4 21C4 7 17 2 32 2s28 5 28 19z" fill="url(#lu)"/>
+<path d="M4 31h56c0 12-13 17-28 17S4 43 4 31z" fill="currentColor"/><path d="M4 31h56c0 12-13 17-28 17S4 43 4 31z" fill="url(#om)"/>
+<path d="M6 23h52v7H6z" fill="currentColor"/><path d="M6 23h52v7H6z" fill="#000" opacity=".2"/>
+<g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="1.5 4.2"><path d="M5 21.5h54M5 31h54"/></g>
+<g fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" stroke-dasharray=".6 4.6"><path d="M7 23h50M7 30h50"/></g>
+<g stroke="#000" stroke-opacity=".13" stroke-width="1" fill="none" stroke-linecap="round"><path d="M15 12l5-3 4 3M34 7l5 3-1 4M47 13l4 3M22 16l6 1M18 39l6 2M38 41l6-2"/></g>
+</symbol></defs></svg>
+
+<header><div class="in"><button class="ic" id="cadenas" aria-label="Accès au panel"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.500 3.500 0 0 1 7 0v3"/></svg></button><a class="nom f" href="#haut">OURSIN</a><div class="droite"><button class="ic" id="theme" aria-label="Mode jour ou nuit">🌙</button><button class="ic pan" id="panier" aria-label="Voir ma commande"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><b id="nb" hidden>0</b></button></div></div></header>
+
+<main id="haut">
+<div class="entree" id="entree"><div class="logo"><img src="img/logo.png" alt="Oursin, Oran"></div><h1>La maison du macaron rustique</h1><p>Vos macarons, choisis un à un, dans un coffret à votre goût.</p><a class="btn" href="#atelier">Composer mon coffret</a></div>
+<div class="atelier" id="atelier"><div class="in">
+<h2>Votre coffret</h2>
+<div class="tailles" id="tailles" role="group" aria-label="Nombre de macarons"></div>
+<div class="scene"><div class="boite" id="boite"><div class="creux" id="creux"></div>
+<div class="couv"><div class="titre">OURSIN</div><div class="vitre"></div></div><div class="ruban"></div>
+<svg class="noeud" viewBox="0 0 104 70" aria-hidden="true"><path d="M50 34L30 68l12-3 5 5 8-32zM54 34l20 34-12-3-5 5-8-32z" fill="#8f6b1f"/><path d="M52 34C34 4 8 2 5 16s18 26 47 18zM52 34C70 4 96 2 99 16S81 42 52 34z" fill="#d9b65f"/><path d="M48 32C36 16 18 12 15 18s12 14 33 14zM56 32c12-16 30-20 33-14s-12 14-33 14z" fill="#8f6b1f"/><rect x="43" y="25" width="18" height="18" rx="6" fill="#f0d891"/></svg>
+<div class="mot" id="carte"></div></div></div>
+<div id="remplir">
+<div class="outils"><button id="pas" aria-pressed="false" hidden></button><button id="surprise">Choix du chef</button><button id="vider">Vider</button></div>
+<div class="parfums" id="parfums"></div>
+</div>
+<div class="finir" id="finir" hidden><label class="champ">Un mot à glisser sur le coffret ?<input id="mot" maxlength="42" placeholder="Joyeux anniversaire Lina" autocomplete="off"></label></div>
+<div class="barre" id="barre"></div>
+<p class="note" id="parnote">Touchez un macaron du coffret pour l'enlever. Les parfums sont des exemples, à confirmer avec Oursin.</p>
+</div></div>
+
+<section class="s" id="chamia"><div class="in chamia"><img src="img/chamia.jpg" alt="Chamia couverte de pistaches entières" loading="lazy"><div><h2>La chamia à la pistache</h2><p style="margin-top:12px">Fondante, et couverte de pistaches entières. À offrir avec vos macarons, ou à garder pour vous.</p>
+<div class="qte"><button id="cm" aria-label="Une boîte de moins">−</button><output id="cq">1 boîte</output><button id="cp" aria-label="Une boîte de plus">+</button></div><button class="btn" id="ca">Ajouter au panier</button></div></div></section>
+
+<section class="s nuitee" id="pyramide"><div class="in pyr"><div><h2>La pyramide de vos grands jours</h2><p style="margin:12px 0 16px">Mariage, fiançailles, baptême : déplacez le curseur, elle grandit avec vos invités.</p>
+<label for="inv" id="invt"></label><input type="range" id="inv" min="20" max="300" step="10" value="80"><p class="gros" id="pieces"></p><p class="note" style="margin:4px 0 18px">En comptant 3 macarons par invité.</p><button class="btn" id="devis">Demander un devis</button></div><svg class="p" id="pyr" viewBox="0 0 260 300" role="img" aria-label="Pyramide de macarons"></svg></div></section>
+
+<section class="s"><div class="in"><h2>La maison du macaron rustique</h2><div class="photos"><img src="img/boite48.jpg" alt="Grande boîte de macarons de toutes les couleurs" loading="lazy"><img src="img/ecrin.jpg" alt="Boîte Oursin avec son logo doré" loading="lazy"><img src="img/couronnes.jpg" alt="Couronnes de macarons rouges et crème" loading="lazy"><img src="img/boites.jpg" alt="Boîtes de macarons prêtes à partir" loading="lazy" style="grid-column:1/-1;max-height:300px"></div></div></section>
+
+<section class="s" style="background:var(--fond2);transition:background .4s"><div class="in"><h2>Chez vous, ou en boutique</h2><div class="infos">
+<div><h3>Livraison</h3><p>À domicile dans les 69 wilayas, en 24 à 48 h.</p><a class="btn" href="#atelier">Composer mon coffret</a></div>
+<div><h3>La boutique, à Oran</h3><p>Venez choisir vos macarons au comptoir.</p><a class="btn b2" href="https://maps.app.goo.gl/BR8mGz5YCD1MSpeD9" target="_blank" rel="noopener">Itinéraire GPS</a></div>
+<div><h3>Une question ?</h3><p>Allergie aux amandes, aux fruits à coque ou aux œufs : appelez-nous avant de commander.</p><a class="btn b2" href="tel:+213670744677">Appeler le 0670 74 46 77</a></div>
+</div></div></section>
+</main>
+<footer><div class="in"><img src="img/logo.png" alt="Oursin Oran"><p><a href="https://www.instagram.com/oursin.sucre_sale/" target="_blank" rel="noopener">@oursin.sucre_sale</a></p><p class="note">Aperçu v1.0</p></div></footer>
+
+<dialog id="dCmd" aria-label="Ma commande"><div class="dlg" id="cmd"></div></dialog>
+<dialog id="dInfo"><div class="dlg" id="info"></div></dialog>
+
+<script>
+const $=i=>document.getElementById(i),P=[["Framboise","#b3202c"],["Fraise","#e4505a"],["Orange","#dd5a1c"],["Citron","#e6b914"],["Pistache","#7f9f58"],["Menthe","#3f9d95"],["Cassis","#61406f"],["Chocolat","#54463b"],["Caramel","#a87a48"],["Vanille","#e6cfa6"]];
+const T={4:[4,62],8:[4,62],12:[4,62],48:[8,94]},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=12,b=[],parN=1,ferme=false,panier=[],mode='livraison';
+const mac=(c,x='')=>`<svg class="m ${x}" viewBox="0 0 64 50" style="color:${c}" aria-hidden="true"><use href="#mac"/></svg>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),rot=i=>(72+(i*37%17))+'deg';
+const lot=()=>n==48?8:4,larg=()=>({4:'min(82vw,310px)',8:'min(72vw,270px)',12:'min(58vw,232px)',48:'min(80vw,292px)'}[n]);
+$('tailles').innerHTML=[4,8,12,48].map(k=>`<button data-n="${k}" aria-label="Boîte de ${k} macarons">${k}</button>`).join('');
+$('parfums').innerHTML=P.map((p,i)=>`<button data-i="${i}">${mac(p[1])}${p[0]}</button>`).join('');
+function grille(){$('boite').style.width=larg();$('creux').style.gridTemplateColumns=`repeat(${T[n][0]},1fr)`;
+ $('creux').innerHTML=Array.from({length:n},(_,i)=>`<button class="case" data-c="${i}" style="--r:${rot(i)}"></button>`).join('');b.forEach((v,i)=>v!=null&&pose(i,v));maj()}
+function pose(i,v,pop){const c=$('creux').children[i];c.innerHTML=mac(P[v][1],pop?'pop':'');c.setAttribute('aria-label','Enlever '+P[v][0])}
+const plein=()=>b.filter(v=>v!=null).length;
+function maj(){const k=plein(),r=n-k;
+ document.querySelectorAll('#tailles button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.n==n));
+ $('pas').hidden=n==4;$('pas').textContent=`Ajouter par ${lot()}`;$('pas').setAttribute('aria-pressed',parN>1);
+ document.querySelectorAll('#parfums button').forEach(x=>x.disabled=!r);
+ $('boite').classList.toggle('ferme',ferme);$('remplir').hidden=ferme;$('finir').hidden=!ferme;$('parnote').hidden=ferme;
+ $('barre').innerHTML=ferme?`<div class="deux"><button class="btn b2" data-a="rouvrir">Modifier</button><button class="btn" data-a="ajout">Ajouter au panier</button></div>`
+ :r?`<div class="btn vide" role="status"><i style="transform:scaleX(${k/n})"></i>${k?`Encore ${r} macaron${r>1?'s':''}`:`Touchez un parfum pour commencer`}</div>`
+ :`<button class="btn" data-a="fermer">Nouer le ruban</button>`;
+ $('nb').hidden=!panier.length;$('nb').textContent=panier.length}
+function vole(de,i,v,d){const A=de.getBoundingClientRect(),c=$('creux').children[i],B=c.getBoundingClientRect();b[i]=v;
+ if(calme){pose(i,v);return}
+ const e=document.createElement('div');e.className='vol';e.style.width='46px';e.innerHTML=mac(P[v][1]);document.body.append(e);
+ const x0=A.left+A.width/2-23,y0=A.top+6,x1=B.left+B.width/2-23,y1=B.top+B.height/2-18,s=B.width*1.22/46;
+ e.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-50}px) rotate(200deg) scale(1.25)`,offset:.55},{transform:`translate(${x1}px,${y1}px) rotate(${360+parseInt(rot(i))}deg) scale(${s})`}],{duration:430,delay:d,easing:'ease-in-out',fill:'both'}).onfinish=()=>{e.remove();if(b[i]===v&&$('creux').children[i])pose(i,v,1)}}
+function ajoute(btn,v,q){let d=0;for(let i=0;i<n&&q;i++)if(b[i]==null){vole(btn,i,v,d);d+=45;q--}navigator.vibrate&&navigator.vibrate(8);maj()}
+$('parfums').onclick=e=>{const x=e.target.closest('button');x&&ajoute(x.querySelector('svg'),+x.dataset.i,parN)};
+$('tailles').onclick=e=>{const x=e.target.closest('button');if(!x)return;n=+x.dataset.n;b=b.filter(v=>v!=null).slice(0,n);ferme=false;parN=n==48?8:1;grille()};
+$('creux').onclick=e=>{const x=e.target.closest('.case');if(!x||ferme||b[x.dataset.c]==null)return;b[x.dataset.c]=null;x.innerHTML='';x.removeAttribute('aria-label');maj()};
+$('pas').onclick=()=>{parN=parN>1?1:lot();maj()};
+$('vider').onclick=()=>{b=[];grille()};
+$('surprise').onclick=()=>{if(!(n-plein())){b=[];grille()}const o=P.map((_,i)=>i).sort(()=>Math.random()-.5);let d=0,j=0;const g=n==48?2:1;for(let i=0;i<n;i++)if(b[i]==null){const v=o[(j/g|0)%10];j++;vole($('parfums').children[v].querySelector('svg'),i,v,d);d+=n==48?16:50}maj()};
+$('mot').oninput=e=>$('carte').textContent=e.target.value;
+$('barre').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;
+ if(a=='fermer'){ferme=true;maj();miettes();$('atelier').scrollIntoView()}
+ if(a=='rouvrir'){ferme=false;$('carte').textContent=$('mot').value='';maj()}
+ if(a=='ajout'){panier.push({n,b:[...b],mot:$('mot').value.trim()});b=[];ferme=false;$('carte').textContent=$('mot').value='';grille();ouvreCmd()}};
+function miettes(){if(calme)return;const r=$('boite').getBoundingClientRect();setTimeout(()=>{for(let i=0;i<26;i++){const e=document.createElement('div');e.className='vol';e.style.cssText+='width:20px';e.innerHTML=mac(P[i%10][1]);document.body.append(e);const x=r.left+r.width/2,y=r.top+r.height/2,a=i/26*6.28,d=130+i%5*28;
+ e.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-40}px) rotate(${i*50}deg)`,opacity:1,offset:.5},{transform:`translate(${x+Math.cos(a)*d*1.2}px,${y+Math.sin(a)*d+190}px) rotate(${i*95}deg)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>e.remove()}},950)}
+const detail=x=>{const c={};x.b.forEach(v=>c[v]=(c[v]||0)+1);return Object.entries(c).map(([v,k])=>k+' '+P[v][0].toLowerCase()).join(', ')};
+const lignes=del=>panier.map((x,i)=>x.ch?`<div class="ligne"><img src="img/chamia.jpg" alt="" style="width:66px;height:50px;object-fit:cover;flex:none"><div><b>Chamia à la pistache</b><small>${x.ch} boîte${x.ch>1?'s':''}</small></div>${del?`<button data-x="${i}" aria-label="Supprimer la chamia">✕</button>`:''}</div>`:`<div class="ligne"><div class="mini" style="grid-template-columns:repeat(${x.n==48?8:4},1fr)">${x.b.map(v=>`<i style="background:${P[v][1]}"></i>`).join('')}</div><div><b>Coffret de ${x.n}</b><small>${detail(x)}${x.mot?`<br>« ${esc(x.mot)} »`:''}</small></div>${del?`<button data-x="${i}" aria-label="Supprimer la boîte de ${x.n}">✕</button>`:''}</div>`).join('');
+const garde={};
+function ouvreCmd(){const liv=mode=='livraison',d=new Date(Date.now()+864e5),min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),g=k=>esc(garde[k]||'');
+ $('cmd').innerHTML=`<div class="tete"><h2>Ma commande</h2><button class="ic" data-f aria-label="Fermer">✕</button></div>`+(panier.length?lignes(1)+`<button class="btn b2" data-f>Ajouter un coffret</button>
+ <div class="choix"><button type="button" data-m="livraison" aria-pressed="${liv}">Livraison</button><button type="button" data-m="retrait" aria-pressed="${!liv}">Retrait à Oran</button></div>
+ <form id="fo" class="dlg" style="padding:0"><label class="champ">Votre nom<input name="nom" required autocomplete="name" value="${g('nom')}"></label>
+ <label class="champ">Votre téléphone<input name="tel" type="tel" required inputmode="tel" autocomplete="tel" pattern="[+0-9 .]{9,17}" title="Votre numéro, par exemple 0550 12 34 56" value="${g('tel')}"></label>
+ ${liv?`<label class="champ">Votre wilaya<input name="wil" required autocomplete="address-level1" value="${g('wil')}"></label><label class="champ">Votre adresse<input name="adr" required autocomplete="street-address" value="${g('adr')}"></label>`:''}
+ <label class="champ">Pour quel jour ?<input name="jour" type="date" required min="${min}" value="${g('jour')}"></label>
+ <p class="note">Prix et frais de livraison : à ajouter avec Oursin.</p><button class="btn">Valider ma commande</button></form>`:`<p>Votre commande est vide pour l'instant.</p><button class="btn" data-f>Composer un coffret</button>`);
+ $('dCmd').open||$('dCmd').showModal()}
+$('cmd').oninput=e=>{if(e.target.name)garde[e.target.name]=e.target.value};
+$('cmd').onclick=e=>{const t=e.target.closest('button');if(!t)return;if('f' in t.dataset){$('dCmd').close();$('atelier').scrollIntoView()}if(t.dataset.x){panier.splice(t.dataset.x,1);maj();ouvreCmd()}if(t.dataset.m){mode=t.dataset.m;ouvreCmd()}};
+$('cmd').onsubmit=e=>{e.preventDefault();const j=new Date(garde.jour+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ $('cmd').innerHTML=`<div class="dlg ok" style="padding:0">${mac(P[0][1])}<h2>Merci, ${esc(garde.nom)}</h2><p>${mode=='livraison'?'Livraison à '+esc(garde.wil):'Retrait en boutique à Oran'}, ${j}.</p></div>${lignes(0)}<p class="note">C'est un aperçu : rien n'a été envoyé. Sur le vrai site, Oursin reçoit la commande tout de suite, avec une sonnerie.</p><button class="btn" data-f>Fermer</button>`;panier=[];maj();$('dCmd').scrollTop=0};
+function info(t,p){$('info').innerHTML=`<div class="tete"><h2>${t}</h2></div><p>${p}</p><button class="btn" onclick="dInfo.close()">D'accord</button>`;$('dInfo').showModal()}
+let cq=1;const cmaj=d=>{cq=Math.min(20,Math.max(1,cq+d));$('cq').textContent=cq+' boîte'+(cq>1?'s':'')};
+$('cm').onclick=()=>cmaj(-1);$('cp').onclick=()=>cmaj(1);$('ca').onclick=()=>{const d=panier.find(x=>x.ch);d?d.ch+=cq:panier.push({ch:cq});cq=1;cmaj(0);maj();ouvreCmd()};
+$('panier').onclick=ouvreCmd;
+$('cadenas').onclick=()=>info('Votre panel sera ici','Commandes, coffrets à préparer, parfums en rupture, livraisons et devis : tout sera derrière ce cadenas, protégé par votre code.');
+$('devis').onclick=()=>info('Devis pyramide',`Pour ${$('inv').value} invités, environ ${$('inv').value*3} macarons. Sur le vrai site, la demande arrive directement chez Oursin. En attendant, appelez le <a href="tel:+213670744677">0670 74 46 77</a>.`);
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
+function pyr(){const g=+$('inv').value,t=Math.round(5+g/300*8),h=270/t,s=Math.min(h*1.36,54);let o='';for(let r=0;r<t;r++){const w=26+r/(t-1)*190,k=Math.max(1,Math.round(w/(s*.98))),y=14+r*h;for(let i=0;i<k;i++){const x=130+(i-(k-1)/2)*(w/k);o+=`<use href="#mac" x="${x-s/2}" y="${y}" width="${s}" height="${s*.78}" style="color:${(r+i)%2?'#ecd9b4':'#b3202c'}"/>`}}
+ $('pyr').innerHTML=`<ellipse cx="130" cy="290" rx="122" ry="8" fill="#c9a44a"/>`+o;$('invt').textContent=g+' invités';$('pieces').textContent=`≈ ${g*3} macarons`}
+$('inv').oninput=pyr;pyr();
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t=='nuit'?'☀️':'🌙';try{localStorage.oursin=t}catch(e){}}
+let t0;try{t0=localStorage.oursin}catch(e){}theme(t0||'nuit');
+$('theme').onclick=()=>theme(document.documentElement.dataset.theme=='nuit'?'jour':'nuit');
+if(!calme)$('entree').insertAdjacentHTML('beforeend',[2,10,20,78,88,94].map((x,i)=>`<div class="pluie" style="left:${x}%;--l:${30+i*17%26}px;--t:${11+i*5%9}s;--d:-${i*3.7}s;--a:${i%2?'':'-'}${300+i*40}deg">${mac(P[i*3%10][1])}</div>`).join(''));
+grille();
+</script>
+</body></html>
