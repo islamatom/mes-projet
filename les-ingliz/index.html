@@ -57,11 +57,20 @@ h1{font-weight:800;font-size:clamp(50px,14.5vw,104px);line-height:1.12}
 @keyframes vent{from{background-position:0 0}to{background-position:100% 100%}}
 .hero p.devise{font:800 clamp(23px,6vw,34px)/1.2 "Baloo Bhaijaan 2",sans-serif;color:#c8102e}
 [data-theme=nuit] .hero p.devise{color:#ff8d95}
-.essai{background:var(--carte);border:2px solid var(--trait);border-radius:26px;padding:22px 14px 8px;margin:30px auto 10px;max-width:520px}
-.mots{font:800 clamp(27px,7.4vw,36px)/1.2 "Baloo Bhaijaan 2",sans-serif}
-.mots span{transition:color .3s}.mots .bon{color:#1c8554}.mots .non{color:#c8102e;text-decoration:underline wavy 2px;text-underline-offset:6px}
-[data-theme=nuit] .mots .bon{color:#54cf95}[data-theme=nuit] .mots .non{color:#ff8d95}
-.sens{color:var(--doux);margin-top:4px}
+.jeu{position:relative;background:var(--carte);border:3px solid #2320b4;border-radius:28px;padding:24px 16px 18px;margin:0 auto 34px;max-width:560px}
+[data-theme=nuit] .jeu{border-color:var(--soleil)}
+.question{font-size:clamp(38px,11vw,62px);line-height:1.15}
+.sens{color:var(--doux);margin-top:4px!important}
+.objet{font-size:clamp(120px,38vw,180px);line-height:1.15;min-height:1.15em}
+.objet span{display:inline-block;animation:tombe .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes tombe{from{transform:translateY(-70px) rotate(-20deg);opacity:0}}
+.objet small{display:block;font:600 20px/1.3 "Readex Pro",sans-serif}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rep button{min-height:56px;border-radius:16px;border:2px solid var(--trait);background:var(--fond);font-weight:600;font-size:17px;padding:4px}
+.rep .bon{background:#1c8554;border-color:#1c8554;color:#fff}.rep .non{background:#c32232;border-color:#c32232;color:#fff}
+.points{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.points i{width:26px;height:8px;border-radius:4px;background:var(--trait)}.points .bon{background:#1c8554}.points .non{background:#c32232}
+[hidden]{display:none!important}
 .avis{font-weight:600;min-height:1.6em;margin-top:12px}
 #parle.on{animation:bat .7s infinite alternate}
 @keyframes bat{to{box-shadow:0 0 0 12px #c8102e40}}
@@ -128,17 +137,19 @@ dialog p{margin:8px 0 18px}
       <a href="https://www.instagram.com/english_it_with_massi/" target="_blank" rel="noopener"><strong data-n="497">497 k</strong><span data-i="abo"></span><em>@english_it_with_massi</em></a>
       <a href="https://www.instagram.com/les_ingliz_school/" target="_blank" rel="noopener"><strong data-n="23.6">23,6 k</strong><span data-i="abo2"></span><em>@les_ingliz_school</em></a>
     </div>
+    <div class="jeu" id="jeu">
+      <h2 class="question" lang="ar" dir="rtl">هادي كي سمّوها<br>بالإنجليزية؟</h2>
+      <p class="sens" data-i="qfr"></p>
+      <div class="objet" id="objet" aria-live="polite"></div>
+      <div class="rep" id="rep" dir="ltr" lang="en"></div>
+      <div class="avis" id="avis" role="status"></div>
+      <div class="cta"><button class="btn b2" id="parle" data-i="parle"></button><button class="btn" id="suite"></button></div>
+      <div class="points" id="points" aria-hidden="true"></div>
+    </div>
     <h1 lang="ar" dir="rtl">تعلّم تهدر،<br>ماشي تحفظ</h1>
     <p class="devise" dir="auto" data-i="h1"></p>
     <p data-i="intro"></p>
     <div class="cta"><a class="btn" href="#inscription" data-i="inscrire"></a></div>
-    <div class="essai">
-      <div class="mots" id="mots" lang="en" dir="ltr"></div>
-      <div class="sens" id="sens"></div>
-      <div class="cta"><button class="btn b2" id="ecoute" data-i="ecoute"></button><button class="btn" id="parle" data-i="parle"></button></div>
-      <div class="avis" id="avis" role="status"></div>
-      <button class="retour" id="autre" data-i="autre"></button>
-    </div>
   </div>
   <svg class="eclair" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#2320b4" d="M0 62L170 34 156 60 400 8V110H0z"/><path fill="var(--soleil)" d="M0 78L190 46 174 74 400 26V111H0z"/></svg>
 </div>
@@ -185,7 +196,7 @@ const ECOLE={
   gps:"Les ingliz school Oran" /* à remplacer par le point GPS exact de la nouvelle adresse */
 };
 const T={
-fr:{h1:"On apprend à parler, pas à réciter.",intro:"L'anglais à Oran avec Massi et son équipe, pour enfants, ados et adultes.",inscrire:"S'inscrire",prof:"Professeur d'anglais, fondateur de l'école",abo:"abonnés Instagram",abo2:"abonnés, l'école",ecoute:"Écouter",parle:"À vous, parlez",autre:"Une autre phrase",oui:"Parlez, on vous écoute…",bravo:"Bravo, bien dit !",presque:"Presque ! Les mots en rouge sont à redire.",micro:"Le micro n'est pas disponible ici. Autorisez-le, ou ouvrez le site dans Chrome ou Safari.",rien:"On n'a rien entendu, réessayez.",
+fr:{h1:"On apprend à parler, pas à réciter.",intro:"L'anglais à Oran avec Massi et son équipe, pour enfants, ados et adultes.",inscrire:"S'inscrire",prof:"Professeur d'anglais, fondateur de l'école",abo:"abonnés Instagram",abo2:"abonnés, l'école",qfr:"Comment on dit ça en anglais ?",parle:"🎤 Le dire",suivant:"Suivant",voir:"Voir mon score",rejouer:"Rejouer",oui:"Parlez, on vous écoute…",bravo:"Bravo !",rate:"Raté ! C'est ",compris:"On a entendu : ",fin5:"Parfait ! Venez passer au niveau au-dessus.",fin3:"Pas mal ! Avec Massi, vous aurez tout bon.",fin0:"C'est pour ça que l'école existe. On vous attend !",micro:"Le micro n'est pas disponible ici. Touchez une réponse.",rien:"On n'a rien entendu, réessayez.",
 h2i:"Votre place en 1 minute",si:"Quelques touches, avec un mini-test pour trouver votre niveau.",
 h2c:"Les cours d'anglais",sc:"Choisissez un cours, l'inscription se prépare toute seule.",choisir:"Choisir",
 h2a:"Venir à l'école",la:"Adresse",lh:"Horaires",lt:"Téléphone",gps:"Ouvrir le GPS",venir:"Adresse et GPS",
@@ -195,7 +206,7 @@ niv:["Débutant","Intermédiaire","Avancé"],q3:"Où peut-on vous joindre ?",fn:
 en:"Écrivez le nom de l'élève.",et:"Le numéro doit avoir 10 chiffres et commencer par 05, 06 ou 07.",
 carte:"Carte d'élève",nivl:"Niveau",fin:"Place demandée",note:"Ceci est un aperçu, rien n'est envoyé. Sur le vrai site, l'école reçoit la demande tout de suite et confirme par WhatsApp.",encore:"Inscrire un autre élève",res:"Niveau trouvé : ",
 cours:[["Enfants","Dès 9 ans, on parle dès les premiers cours"],["Ados","Prendre confiance et oser parler"],["Adultes","Pour le travail, les voyages et le quotidien"],["Conversation","Des groupes pour parler, encore et encore"]]},
-ar:{h1:"Speak it, don't memorise it.",intro:"الإنجليزية في وهران مع Massi وفريقه، للأطفال والمراهقين والكبار.",inscrire:"سجّل الآن",prof:"أستاذ إنجليزية ومؤسس المدرسة",abo:"متابع على إنستغرام",abo2:"متابع للمدرسة",ecoute:"اسمع",parle:"دورك، تكلّم",autre:"جملة أخرى",oui:"تكلّم، نسمعك…",bravo:"أحسنت، نطق جيد!",presque:"قريب! أعد الكلمات الحمراء.",micro:"الميكروفون غير متاح هنا. اسمح باستعماله أو افتح الموقع في Chrome أو Safari.",rien:"لم نسمع شيئا، حاول مرة أخرى.",
+ar:{h1:"Speak it, don't memorise it.",intro:"الإنجليزية في وهران مع Massi وفريقه، للأطفال والمراهقين والكبار.",inscrire:"سجّل الآن",prof:"أستاذ إنجليزية ومؤسس المدرسة",abo:"متابع على إنستغرام",abo2:"متابع للمدرسة",qfr:"اختر الجواب أو قله بصوتك",parle:"🎤 قلها",suivant:"التالي",voir:"النتيجة",rejouer:"العب مرة أخرى",oui:"تكلّم، نسمعك…",bravo:"أحسنت!",rate:"خطأ! الجواب ",compris:"سمعنا: ",fin5:"ممتاز! تعال نرفع المستوى.",fin3:"لا بأس! مع Massi ستجيب على الكل.",fin0:"لهذا فتحنا المدرسة، ننتظرك!",micro:"الميكروفون غير متاح هنا. المس جوابا.",rien:"لم نسمع شيئا، حاول مرة أخرى.",
 h2i:"احجز مكانك في دقيقة",si:"بضع لمسات، مع اختبار صغير لمعرفة مستواك.",
 h2c:"دروس الإنجليزية",sc:"اختر الدرس ويبدأ التسجيل مباشرة.",choisir:"اختيار",
 h2a:"كيف تصل إلينا",la:"العنوان",lh:"أوقات العمل",lt:"الهاتف",gps:"افتح الخريطة",venir:"العنوان والخريطة",
@@ -206,8 +217,8 @@ en:"اكتب اسم التلميذ.",et:"يجب أن يتكون الرقم من 
 carte:"بطاقة التلميذ",nivl:"المستوى",fin:"تم طلب المكان",note:"هذه معاينة فقط ولا يُرسل أي شيء. في الموقع الحقيقي تصل الطلبات إلى المدرسة فورا ويتم التأكيد عبر واتساب.",encore:"تسجيل تلميذ آخر",res:"مستواك: ",
 cours:[["أطفال","من 9 سنوات، الكلام من أول الدروس"],["مراهقون","الثقة والجرأة على الكلام"],["كبار","للعمل والسفر والحياة اليومية"],["محادثة","أفواج للكلام ثم الكلام"]]}};
 const TEST=[["She ___ a teacher.",["am","is","are"],1],["Yesterday, we ___ to the beach.",["go","gone","went"],2],["I have lived in Oran ___ 2015.",["since","for","from"],0],["If I had known, I ___ you.",["will call","would have called","called"],1]];
-const PHRASES=[["I speak English every day.","Je parle anglais tous les jours.","نهدر بالإنجليزية كل يوم."],["Where are you from?","D'où venez-vous ?","منين نتا؟"],["I live in Oran.","J'habite à Oran.","نسكن في وهران."],["Nice to meet you!","Ravi de vous rencontrer !","تشرفنا!"],["Can you help me, please?","Vous pouvez m'aider, s'il vous plaît ?","تقدر تعاونّي من فضلك؟"]];
-const $=s=>document.querySelector(s);let L="fr",ph=0;
+const MOTS=[["🚗","car",["bus","truck"],"Voiture","طوموبيل"],["🔑","key",["lock","door"],"Clé","مفتاح"],["🥄","spoon",["fork","knife"],"Cuillère","مغرف"],["👓","glasses",["windows","mirrors"],"Lunettes","نواظر"],["✂️","scissors",["sisters","razors"],"Ciseaux","مقص"],["👟","shoe",["sock","foot"],"Chaussure","صباط"],["🥖","bread",["beard","butter"],"Pain","خبز"],["⌚","watch",["clock","hour"],"Montre","ساعة"],["☂️","umbrella",["raincoat","cloud"],"Parapluie","مطرية"],["🧅","onion",["union","garlic"],"Oignon","بصل"]];
+const $=s=>document.querySelector(s);let L="fr";
 let S={e:1,c:null,n:null,q:0,ok:0,nom:"",tel:""};
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 
@@ -219,7 +230,7 @@ function langue(){const t=T[L];document.documentElement.lang=L;document.document
  document.querySelectorAll("[data-i]").forEach(n=>n.textContent=m[n.dataset.i]);
  $("#langue").textContent=L=="fr"?"ع":"FR";$("#langue").setAttribute("aria-label",L=="fr"?"العربية":"Français");
  const u=$("#cours");u.textContent="";t.cours.forEach((c,i)=>{const li=el("li"),b=el("button","mini",t.choisir);b.setAttribute("aria-label",t.choisir+" : "+c[0]);
-  b.onclick=()=>{S={...S,c:i,e:2};etape();$("#inscription").scrollIntoView()};li.append(el("h3","",c[0]),el("p","",c[1]),b);u.append(li)});etape();phrase()}
+  b.onclick=()=>{S={...S,c:i,e:2};etape();$("#inscription").scrollIntoView()};li.append(el("h3","",c[0]),el("p","",c[1]),b);u.append(li)});etape();J?carte():partie()}
 
 function etape(){const t=T[L],z=$("#etape");z.textContent="";
  $("#barre").style.width={1:"12%",2:"45%",t:45+S.q*8+"%",3:"80%",4:"100%"}[S.e];
@@ -238,19 +249,28 @@ function etape(){const t=T[L],z=$("#etape");z.textContent="";
  else{titre(t.fin);const c=el("div","eleve");c.append(el("span","",t.carte),el("b","",S.nom),el("div","",t.cours[S.c][0]+" · "+t.niv[S.n]));z.append(c,el("p","note",t.note));
   const b=el("button","retour",t.encore);b.onclick=()=>{S={e:1,c:null,n:null,q:0,ok:0,nom:"",tel:""};etape()};z.append(b)}}
 
-const net=x=>x.toLowerCase().replace(/[^a-z' ]/g,"");
-function phrase(){const m=$("#mots");m.textContent="";PHRASES[ph][0].split(" ").forEach(w=>m.append(el("span","",w)," "));$("#sens").textContent=PHRASES[ph][L=="fr"?1:2];$("#avis").textContent=""}
+const N=5;let J,rec;
+const melange=a=>{a=[...a];for(let i=a.length;i>1;){const k=Math.random()*i--|0;[a[i],a[k]]=[a[k],a[i]]}return a};
+function partie(){const [v,...x]=MOTS;J={l:[v,...melange(x).slice(0,N-1)].map(m=>({m,o:melange([m[1],...m[2]])})),i:0,r:[],dit:""};carte()}
+function carte(anim=true){const t=T[L],fini=J.i>=N,o=$("#objet"),z=$("#rep"),a=$("#avis"),su=$("#suite");z.textContent="";
+ $("#points").replaceChildren(...Array.from({length:N},(_,i)=>el("i",J.r[i]==null?"":J.r[i]?"bon":"non")));
+ $("#parle").hidden=fini||J.r[J.i]!=null;su.hidden=!fini&&J.r[J.i]==null;
+ if(fini){const n=J.r.filter(Boolean).length;o.replaceChildren(el("span","",n+"/"+N));a.textContent=n==N?t.fin5:n>2?t.fin3:t.fin0;su.textContent=t.rejouer;return}
+ const {m,o:op}=J.l[J.i],vu=J.r[J.i]!=null;
+ if(anim)o.replaceChildren(el("span","",m[0]));else if(o.children[1])o.children[1].remove();
+ o.append(el("small","",m[L=="fr"?3:4]));
+ op.forEach(w=>{const b=el("button",vu?(w==m[1]?"bon":w==J.dit?"non":""):"",w);b.disabled=vu;b.onclick=()=>repondre(w);z.append(b)});
+ a.textContent=vu?(J.r[J.i]?t.bravo:t.rate+"“"+m[1]+"”"):"";su.textContent=J.i==N-1?t.voir:t.suivant}
+function repondre(w){if(J.i>=N||J.r[J.i]!=null)return;if(rec)rec.abort();const m=J.l[J.i].m;J.dit=w;J.r[J.i]=w==m[1];carte(false);dire(m[1])}
+$("#suite").onclick=()=>{if(J.i>=N)return partie();J.i++;carte()};
 function dire(p){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}
-function juger(txt){const dits=net(txt).split(" ");let faux=0;[...$("#mots").children].forEach(n=>{const i=dits.indexOf(net(n.textContent));if(i>=0)dits.splice(i,1);else faux++;n.className=i>=0?"bon":"non"});$("#avis").textContent=faux?T[L].presque:T[L].bravo}
-let rec;
-$("#parle").onclick=()=>{if(rec){rec.stop();return}const R=window.SpeechRecognition||window.webkitSpeechRecognition,a=$("#avis"),b=$("#parle");if(!R){a.textContent=T[L].micro;return}
- if("speechSynthesis"in window)speechSynthesis.cancel();phrase();let vu=0;const c=rec=new R();c.lang="en-GB";
- c.onresult=e=>{vu=1;juger(e.results[0][0].transcript)};
- c.onerror=e=>{vu=1;a.textContent=e.error=="no-speech"?T[L].rien:T[L].micro};
- c.onend=()=>{rec=null;b.classList.remove("on");if(!vu)a.textContent=T[L].rien};
- try{c.start();b.classList.add("on");a.textContent=T[L].oui}catch(_){rec=null;a.textContent=T[L].micro}};
-$("#ecoute").onclick=()=>dire(PHRASES[ph][0]);
-$("#autre").onclick=()=>{if(rec)rec.abort();ph=(ph+1)%PHRASES.length;phrase()};
+$("#parle").onclick=()=>{if(rec){rec.stop();return}const t=T[L],R=window.SpeechRecognition||window.webkitSpeechRecognition,a=$("#avis"),b=$("#parle");if(!R){a.textContent=t.micro;return}
+ if("speechSynthesis"in window)speechSynthesis.cancel();let vu=0;const c=rec=new R(),q=J.i;c.lang="en-GB";c.maxAlternatives=4;
+ c.onresult=e=>{vu=1;if(q!=J.i||J.r[q]!=null)return;const bon=J.l[q].m[1],x=[...e.results[0]].map(y=>y.transcript.toLowerCase());
+  if(x.some(y=>y.split(/[^a-z]+/).some(w=>w==bon||w==bon+"s")))repondre(bon);else a.textContent=t.compris+"“"+x[0]+"”"};
+ c.onerror=e=>{if(e.error=="aborted"){vu=1;return}vu=1;a.textContent=e.error=="no-speech"?t.rien:t.micro};
+ c.onend=()=>{if(rec==c)rec=null;b.classList.remove("on");if(!vu)a.textContent=t.rien};
+ try{c.start();b.classList.add("on");a.textContent=t.oui}catch(_){rec=null;a.textContent=t.micro}};
 $("#langue").onclick=()=>{L=L=="fr"?"ar":"fr";langue()};
 $("#theme").onclick=()=>{const n=document.documentElement.dataset.theme!="nuit";document.documentElement.dataset.theme=n?"nuit":"";$("#theme").textContent=n?"☀️":"🌙"};
 $("#cadenas").onclick=()=>$("#dlg").showModal();$("#fermer").onclick=()=>$("#dlg").close();
