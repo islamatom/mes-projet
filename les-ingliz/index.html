@@ -57,10 +57,15 @@ h1{font-weight:800;font-size:clamp(50px,14.5vw,104px);line-height:1.12}
 @keyframes vent{from{background-position:0 0}to{background-position:100% 100%}}
 .hero p.devise{font:800 clamp(23px,6vw,34px)/1.2 "Baloo Bhaijaan 2",sans-serif;color:#c8102e}
 [data-theme=nuit] .hero p.devise{color:#ff8d95}
-.jeu{position:relative;background:var(--carte);border:3px solid #2320b4;border-radius:28px;padding:24px 16px 18px;margin:0 auto 34px;max-width:560px}
+.jeu{position:relative;background:var(--carte);border:3px solid #2320b4;border-radius:28px;padding:24px 16px 18px;margin:88px auto 34px;max-width:560px}
 [data-theme=nuit] .jeu{border-color:var(--soleil)}
-.question{font-size:clamp(38px,11vw,62px);line-height:1.15}
-.sens{color:var(--doux);margin-top:4px!important}
+.tete{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:5px solid var(--soleil);margin:-84px auto 0;background:#2320b4}
+.tete.dit{animation:dit .32s 5 alternate ease-in-out}
+@keyframes dit{to{transform:rotate(-5deg) translateY(-5px)}}
+.question{position:relative;background:var(--soleil);color:#14124f;border-radius:24px;padding:12px 8px 14px;margin-top:20px;font-size:clamp(36px,10.4vw,58px);line-height:1.15}
+.question:before{content:"";position:absolute;top:-15px;left:50%;margin-left:-15px;border:15px solid transparent;border-bottom-color:var(--soleil);border-top:0}
+.question small{display:block;font-size:.55em;color:#2320b4}
+.sens{color:var(--doux);margin-top:10px!important}
 .objet{font-size:clamp(120px,38vw,180px);line-height:1.15;min-height:1.15em}
 .objet span{display:inline-block;animation:tombe .6s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes tombe{from{transform:translateY(-70px) rotate(-20deg);opacity:0}}
@@ -138,7 +143,8 @@ dialog p{margin:8px 0 18px}
       <a href="https://www.instagram.com/les_ingliz_school/" target="_blank" rel="noopener"><strong data-n="23.6">23,6 k</strong><span data-i="abo2"></span><em>@les_ingliz_school</em></a>
     </div>
     <div class="jeu" id="jeu">
-      <h2 class="question" lang="ar" dir="rtl">هادي كي سمّوها<br>بالإنجليزية؟</h2>
+      <img class="tete" id="tete" alt="Massi">
+      <h2 class="question" lang="ar" dir="rtl"><small>ماسي ڨالك</small>هادي كي سمّوها<br>بالإنجليزية؟</h2>
       <p class="sens" data-i="qfr"></p>
       <div class="objet" id="objet" aria-live="polite"></div>
       <div class="rep" id="rep" dir="ltr" lang="en"></div>
@@ -249,7 +255,7 @@ function etape(){const t=T[L],z=$("#etape");z.textContent="";
  else{titre(t.fin);const c=el("div","eleve");c.append(el("span","",t.carte),el("b","",S.nom),el("div","",t.cours[S.c][0]+" · "+t.niv[S.n]));z.append(c,el("p","note",t.note));
   const b=el("button","retour",t.encore);b.onclick=()=>{S={e:1,c:null,n:null,q:0,ok:0,nom:"",tel:""};etape()};z.append(b)}}
 
-const N=5;let J,rec;
+$("#tete").src=$(".photo").src;const N=5;let J,rec;
 const melange=a=>{a=[...a];for(let i=a.length;i>1;){const k=Math.random()*i--|0;[a[i],a[k]]=[a[k],a[i]]}return a};
 function partie(){const [v,...x]=MOTS;J={l:[v,...melange(x).slice(0,N-1)].map(m=>({m,o:melange([m[1],...m[2]])})),i:0,r:[],dit:""};carte()}
 function carte(anim=true){const t=T[L],fini=J.i>=N,o=$("#objet"),z=$("#rep"),a=$("#avis"),su=$("#suite");z.textContent="";
@@ -257,7 +263,7 @@ function carte(anim=true){const t=T[L],fini=J.i>=N,o=$("#objet"),z=$("#rep"),a=$
  $("#parle").hidden=fini||J.r[J.i]!=null;su.hidden=!fini&&J.r[J.i]==null;
  if(fini){const n=J.r.filter(Boolean).length;o.replaceChildren(el("span","",n+"/"+N));a.textContent=n==N?t.fin5:n>2?t.fin3:t.fin0;su.textContent=t.rejouer;return}
  const {m,o:op}=J.l[J.i],vu=J.r[J.i]!=null;
- if(anim)o.replaceChildren(el("span","",m[0]));else if(o.children[1])o.children[1].remove();
+ if(anim){o.replaceChildren(el("span","",m[0]));const h=$("#tete");h.classList.remove("dit");h.offsetWidth;h.classList.add("dit")}else if(o.children[1])o.children[1].remove();
  o.append(el("small","",m[L=="fr"?3:4]));
  op.forEach(w=>{const b=el("button",vu?(w==m[1]?"bon":w==J.dit?"non":""):"",w);b.disabled=vu;b.onclick=()=>repondre(w);z.append(b)});
  a.textContent=vu?(J.r[J.i]?t.bravo:t.rate+"“"+m[1]+"”"):"";su.textContent=J.i==N-1?t.voir:t.suivant}
