@@ -105,7 +105,8 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
  <div class="top"><div><div class="mu">Novembre 2026</div><h1>Mes factures</h1></div><button class="tg" onclick="ph.classList.toggle('dark')">☀/🌙</button></div>
  <p class="mu" style="margin-top:6px">Touchez « Payer » quand c'est payé. C'est tout.</p>
  <div id="list"></div>
- <button class="big" onclick="notif()" style="background:#5b4bff">▶ Simuler : ma femme paie (tu reçois la notif)</button>
+ <button class="big" onclick="notif()" style="background:#5b4bff">🔔 Simuler : ma femme paie une facture</button>
+ <button class="big" onclick="notifAdd()" style="background:#0ea5e9">🔔 Simuler : ma femme ajoute une facture</button>
  <div class="note">Aperçu 1.5 — rien n'est envoyé. Clique partout pour tester.</div><button class="lnk" onclick="restart()">↺ Revoir le début</button>
 </div>
 
@@ -208,6 +209,7 @@ function render(){list.innerHTML=B.map((b,i)=>`<div class="bill ${b.p?'paid':''}
 function pay(i){if(B[i].p){if(!B[i].p.startsWith('Moi')){tt.textContent='⚠️ Déjà payé !';ts.textContent=B[i].n+' — payé par '+B[i].p;toast.classList.add('op');setTimeout(()=>toast.classList.remove('op'),3000)}return}cur=i;shn.textContent='— '+B[i].n;o1.classList.remove('sel');o2.classList.remove('sel');o1.querySelector('b').textContent='📷 Ajouter une photo (preuve)';sh.classList.add('op');ov.classList.add('op')}
 function closeS(){if(cur!=null&&!B[cur].p){B[cur].p='Moi · 23/11 12:41';render()}sh.classList.remove('op');ov.classList.remove('op');cur=null}
 function save(){const b=B[cur];b.p='Moi · 23/11 12:41';b.ph=o1.classList.contains('sel');b.pro=o2.classList.contains('sel');render();sh.classList.remove('op');ov.classList.remove('op');cur=null}
+function notifAdd(){if(B.some(b=>b.n=='Crèche'))return;B.push({n:'Crèche',s:'Ajoutée par Ma femme',m:'120 €',d:'05/12',c:'#f59e0b',ic:Object.keys(I)[0]});tt.textContent='Ma femme a ajouté une facture';ts.textContent='Crèche · 120 € · avant le 05/12';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function notif(){const i=B.findIndex(b=>!b.p);if(i<0)return;B[i].p='Ma femme · 23/11 12:42';B[i].ph=true;tt.textContent='Ma femme a payé '+B[i].n;ts.textContent=B[i].m+' · preuve jointe 📷';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function go(s,b){['home','foyer','compta'].forEach(x=>document.getElementById('s-'+x).classList.toggle('hide',x!==s));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 function pick(el){document.querySelectorAll('.who div').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
