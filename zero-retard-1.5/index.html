@@ -107,6 +107,7 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
  <button class="big" onclick="scan()" style="margin:12px 0 4px">📷 Scanner une facture</button>
  <div id="list"></div>
  <button class="big" onclick="notif()" style="background:#5b4bff">🔔 Simuler : ma femme paie une facture</button>
+ <button class="big" onclick="rappel()" style="background:#f59e0b">⏰ Simuler : rappel « à payer bientôt »</button>
  <button class="big" onclick="notifAdd()" style="background:#0ea5e9">🔔 Simuler : ma femme ajoute une facture</button>
  <div class="note">Aperçu 1.5 — rien n'est envoyé. Clique partout pour tester.</div><button class="lnk" onclick="restart()">↺ Revoir le début</button>
 </div>
@@ -148,6 +149,19 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
  <div class="pro"><span class="mu">Communication</span><b style="font-size:13px;color:var(--ok)">+++090/9337/55493+++ ✓</b></div>
  <p class="mu" style="font-size:11px">✓ Communication structurée vérifiée (chiffre de contrôle correct)</p>
  <button class="big" onclick="saveScan()">Enregistrer</button>
+</div>
+
+<!-- RAPPEL -->
+<div class="toast" id="rpt" onclick="rpt.classList.remove('op');rps.classList.add('op');ov.classList.add('op')" style="cursor:pointer"><div class="ic" style="background:#f59e0b;width:36px;height:36px">⏰</div><div><b>Engie · 85,40 € à payer</b><div class="mu">Avant le 05/01 — dans 3 jours. Touche pour voir.</div></div></div>
+<div class="sheet" id="rps" style="z-index:47">
+ <h2 style="margin-top:0">⏰ Engie — 85,40 €</h2><p class="mu">À payer avant le <b>05/01</b> (dans 3 jours)</p>
+ <button class="big" onclick="rps.classList.remove('op');ov.classList.remove('op');pay(0)">💳 Payer maintenant</button>
+ <h2>⏰ Me rappeler plus tard</h2>
+ <div class="opt" onclick="later('demain')"><b>Demain</b></div>
+ <div class="opt" onclick="later('dans 3 jours')"><b>Dans 3 jours</b><span class="mu" style="margin-left:auto;color:#e23b2e">⚠️ après l'échéance</span></div>
+ <div class="opt" onclick="later('le jour de mon salaire (le 1er)')"><b>💰 Le jour de mon salaire</b></div>
+ <div class="opt" onclick="later('le '+(prompt('Quelle date ?','03/01')||'03/01'))"><b>📅 Choisir une date</b></div>
+ <p class="mu" style="font-size:12px;margin-top:8px">L'app te rappelle aussi toute seule : 3 jours avant, la veille et le jour même.</p>
 </div>
 
 <!-- MESSAGE WHATSAPP -->
@@ -230,10 +244,12 @@ function ico(b){return `<div class="ic" style="background:${b.c}">${b.brand?b.br
 function render(){list.innerHTML=B.map((b,i)=>`<div class="bill ${b.p?'paid':''}" ${b.late&&!b.p?'style="background:#e23b2e18;border:1.5px solid #e23b2e88"':''} style="animation-delay:${i*.07}s">${ico(b)}<div class="bi"><b>${b.n}</b><small ${b.late&&!b.p?'style="color:#e23b2e;font-weight:700"':''}>${b.s} · ${b.m} · ${b.late&&!b.p?'⚠ En retard depuis le '+b.d:'avant le '+b.d}</small>${b.p?`<span class="tag">✓ Payé par ${b.p} ${b.ph?'· 📷':''}${b.pro?'<span class="badge">💼 Comptable</span>':''}</span>`:''}</div><button class="pb" onclick="pay(${i})">${b.p?'✓':'Payer'}</button></div>`).join('');
  const c=B.filter(b=>b.pro);clist.innerHTML=c.length?c.map(b=>`<div class="pro"><span>${b.n} <span class="mu">${b.m}</span></span><span>${b.ph?'📷':''} 💼</span></div>`).join(''):'<p class="mu">Rien pour l\'instant. Coche « Frais pro » quand tu paies une facture.</p>'}
 function pay(i){if(B[i].p){if(!B[i].p.startsWith('Moi')){tt.textContent='⚠️ Déjà payé !';ts.textContent=B[i].n+' — payé par '+B[i].p;toast.classList.add('op');setTimeout(()=>toast.classList.remove('op'),3000)}return}cur=i;shn.textContent='— '+B[i].n;o1.classList.remove('sel');o2.classList.remove('sel');o1.querySelector('b').textContent='📷 Ajouter une photo (preuve)';sh.classList.add('op');ov.classList.add('op')}
-function closeS(){if(cur!=null&&!B[cur].p){B[cur].p='Moi · 23/11 12:41';render()}sh.classList.remove('op');ov.classList.remove('op');cur=null}
+function closeS(){rps.classList.remove('op');res.classList.remove('op');wa.classList.remove('op');if(cur!=null&&!B[cur].p){B[cur].p='Moi · 23/11 12:41';render()}sh.classList.remove('op');ov.classList.remove('op');cur=null}
 function save(){const b=B[cur];b.p='Moi · 23/11 12:41';b.ph=o1.classList.contains('sel');b.pro=o2.classList.contains('sel');render();sh.classList.remove('op');ov.classList.remove('op');cur=null}
 function scan(){scnt.textContent='🔍 Lecture de la facture…';scn.classList.remove('hide');setTimeout(()=>scnt.textContent='✓ QR code de paiement trouvé',1400);setTimeout(()=>{scn.classList.add('hide');res.classList.add('op');ov.classList.add('op')},2300)}
 function saveScan(){res.classList.remove('op');ov.classList.remove('op');if(!B.some(b=>b.n=='Engie (scan)'))B.unshift({n:'Engie (scan)',s:'Électricité · IBAN + communication ✓',m:'85,40 €',d:'05/01',brand:'E',c:'#1e88e5'});render()}
+function rappel(){rpt.classList.add('op');setTimeout(()=>rpt.classList.remove('op'),6000)}
+function later(w){rps.classList.remove('op');ov.classList.remove('op');tt.textContent='👍 OK, je te le rappelle '+w;ts.textContent=w.includes('3 jours')?'⚠️ Attention : ce sera après l\'échéance, des frais de retard sont possibles':'Engie · 85,40 €';toast.classList.add('op');setTimeout(()=>toast.classList.remove('op'),4000)}
 function notifAdd(){if(B.some(b=>b.n=='Crèche'))return;B.push({n:'Crèche',s:'Ajoutée par Ma femme',m:'120 €',d:'05/12',c:'#f59e0b',ic:Object.keys(I)[0]});tt.textContent='Ma femme a ajouté une facture';ts.textContent='Crèche · 120 € · avant le 05/12';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function notif(){const i=B.findIndex(b=>!b.p);if(i<0)return;B[i].p='Ma femme · 23/11 12:42';B[i].ph=true;tt.textContent='Ma femme a payé '+B[i].n;ts.textContent=B[i].m+' · preuve jointe 📷';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function go(s,b){['home','foyer','compta'].forEach(x=>document.getElementById('s-'+x).classList.toggle('hide',x!==s));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
