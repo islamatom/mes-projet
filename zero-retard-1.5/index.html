@@ -38,7 +38,7 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
 #splash .lg{width:110px;height:110px;background:#fff;border-radius:30px;display:grid;place-items:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
 #splash svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .6s forwards}
 #splash p{color:#fff;font-weight:800;font-size:24px;text-align:center;margin-top:14px;animation:up .5s .8s both}
-@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes bm{50%{top:calc(100% - 3px)}}@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes up{from{opacity:0;transform:translateY(12px)}}
 .pro{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:16px;padding:12px;margin:6px 0}
 .badge{font-size:11px;background:#5b4bff22;color:#7c6cff;border-radius:8px;padding:2px 6px;margin-left:4px}
 .note{background:#fff7d6;color:#6b5500;border-radius:12px;padding:10px;font-size:12px;margin-top:14px}
@@ -104,6 +104,7 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
 <div class="scr" id="s-home">
  <div class="top"><div><div class="mu">Novembre 2026</div><h1>Mes factures</h1></div><button class="tg" onclick="ph.classList.toggle('dark')">☀/🌙</button></div>
  <p class="mu" style="margin-top:6px">Touchez « Payer » quand c'est payé. C'est tout.</p>
+ <button class="big" onclick="scan()" style="margin:12px 0 4px">📷 Scanner une facture</button>
  <div id="list"></div>
  <button class="big" onclick="notif()" style="background:#5b4bff">🔔 Simuler : ma femme paie une facture</button>
  <button class="big" onclick="notifAdd()" style="background:#0ea5e9">🔔 Simuler : ma femme ajoute une facture</button>
@@ -126,6 +127,27 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
  <h2>Mon compte</h2>
  <div class="pro"><span>☁️ Sauvegardé</span><span class="mu" id="accw" style="color:var(--ok)">✓ avec Apple</span></div>
  <p class="mu" style="font-size:12px">Nouveau téléphone ? Connecte-toi, tout revient.</p>
+</div>
+
+<!-- SCAN -->
+<div class="scr hide" id="scn" style="z-index:46;background:#000;color:#fff;text-align:center;padding-top:70px">
+ <div style="position:relative;margin:0 auto;width:250px;height:340px;background:#fff;color:#222;border-radius:8px;text-align:left;padding:16px;font-size:10px;line-height:1.5">
+  <b style="font-size:16px;color:#1e88e5">ENGIE</b><br>Facture n° 2026-118842<br><br>Montant à payer : <b>85,40 €</b><br>À payer avant le : <b>05/01/2027</b><br><br>IBAN : BE21 7340 1234 5603<br>BIC : KREDBEBB<br>Communication :<br><b>+++090/9337/55493+++</b>
+  <div style="position:absolute;right:14px;bottom:14px;width:56px;height:56px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px"></div>
+  <div id="beam" style="position:absolute;left:0;right:0;height:3px;background:#22c55e;box-shadow:0 0 14px #22c55e;top:0;animation:bm 1.4s linear infinite"></div>
+ </div>
+ <p id="scnt" style="margin-top:22px">🔍 Lecture de la facture…</p>
+</div>
+<div class="sheet" id="res" style="z-index:47">
+ <h2 style="margin-top:0">✨ Facture lue toute seule</h2><p class="mu">Vérifie, tu peux corriger.</p>
+ <div class="pro"><span class="mu">Fournisseur</span><b>Engie</b></div>
+ <div class="pro"><span class="mu">Montant</span><b>85,40 €</b></div>
+ <div class="pro"><span class="mu">Échéance</span><b>05/01/2027 🔔</b></div>
+ <div class="pro"><span class="mu">IBAN</span><b style="font-size:13px">BE21 7340 1234 5603</b></div>
+ <div class="pro"><span class="mu">Banque</span><b>KBC</b></div>
+ <div class="pro"><span class="mu">Communication</span><b style="font-size:13px;color:var(--ok)">+++090/9337/55493+++ ✓</b></div>
+ <p class="mu" style="font-size:11px">✓ Communication structurée vérifiée (chiffre de contrôle correct)</p>
+ <button class="big" onclick="saveScan()">Enregistrer</button>
 </div>
 
 <!-- MESSAGE WHATSAPP -->
@@ -171,6 +193,7 @@ h1{font-size:28px;font-weight:800}h2{font-size:17px;margin:18px 0 8px}
 <div class="sheet" id="sh">
  <h2 style="margin-top:0">✅ Payé ! <span class="mu" id="shn"></span></h2>
  <p class="mu">Tu veux ajouter quelque chose ? (pas obligatoire)</p>
+ <div style="display:flex;gap:8px;margin:6px 0 4px"><button class="pb" style="flex:1;background:#5b4bff" onclick="this.textContent='✓ IBAN copié'">📋 Copier l'IBAN</button><button class="pb" style="flex:1;background:#5b4bff" onclick="this.textContent='✓ Copiée'">📋 Copier la communication</button></div>
  <div class="opt" id="o1" onclick="this.classList.toggle('sel');this.querySelector('b').textContent=this.classList.contains('sel')?'📷 Photo ajoutée ✓':'📷 Ajouter une photo (preuve)'"><b>📷 Ajouter une photo (preuve)</b></div>
  <div class="opt" id="o2" onclick="this.classList.toggle('sel')"><b>💼 Frais pro : à déclarer au comptable</b></div>
  <button class="big" onclick="save()">Terminé</button>
@@ -209,6 +232,8 @@ function render(){list.innerHTML=B.map((b,i)=>`<div class="bill ${b.p?'paid':''}
 function pay(i){if(B[i].p){if(!B[i].p.startsWith('Moi')){tt.textContent='⚠️ Déjà payé !';ts.textContent=B[i].n+' — payé par '+B[i].p;toast.classList.add('op');setTimeout(()=>toast.classList.remove('op'),3000)}return}cur=i;shn.textContent='— '+B[i].n;o1.classList.remove('sel');o2.classList.remove('sel');o1.querySelector('b').textContent='📷 Ajouter une photo (preuve)';sh.classList.add('op');ov.classList.add('op')}
 function closeS(){if(cur!=null&&!B[cur].p){B[cur].p='Moi · 23/11 12:41';render()}sh.classList.remove('op');ov.classList.remove('op');cur=null}
 function save(){const b=B[cur];b.p='Moi · 23/11 12:41';b.ph=o1.classList.contains('sel');b.pro=o2.classList.contains('sel');render();sh.classList.remove('op');ov.classList.remove('op');cur=null}
+function scan(){scnt.textContent='🔍 Lecture de la facture…';scn.classList.remove('hide');setTimeout(()=>scnt.textContent='✓ QR code de paiement trouvé',1400);setTimeout(()=>{scn.classList.add('hide');res.classList.add('op');ov.classList.add('op')},2300)}
+function saveScan(){res.classList.remove('op');ov.classList.remove('op');if(!B.some(b=>b.n=='Engie (scan)'))B.unshift({n:'Engie (scan)',s:'Électricité · IBAN + communication ✓',m:'85,40 €',d:'05/01',brand:'E',c:'#1e88e5'});render()}
 function notifAdd(){if(B.some(b=>b.n=='Crèche'))return;B.push({n:'Crèche',s:'Ajoutée par Ma femme',m:'120 €',d:'05/12',c:'#f59e0b',ic:Object.keys(I)[0]});tt.textContent='Ma femme a ajouté une facture';ts.textContent='Crèche · 120 € · avant le 05/12';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function notif(){const i=B.findIndex(b=>!b.p);if(i<0)return;B[i].p='Ma femme · 23/11 12:42';B[i].ph=true;tt.textContent='Ma femme a payé '+B[i].n;ts.textContent=B[i].m+' · preuve jointe 📷';toast.classList.add('op');render();setTimeout(()=>toast.classList.remove('op'),3000)}
 function go(s,b){['home','foyer','compta'].forEach(x=>document.getElementById('s-'+x).classList.toggle('hide',x!==s));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
