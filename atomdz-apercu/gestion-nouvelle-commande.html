@@ -25,9 +25,16 @@ ul{list-style:none;margin:6px 0;padding:0}li{display:flex;justify-content:space-
 .nt{display:flex;flex-direction:column;flex:1}.nt b{font-size:17px}.nt small{opacity:.92;font-size:14px;margin-top:3px}.nt em{font-style:normal;font-size:13px;margin-top:6px}.go{font-size:30px;font-weight:800}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}@keyframes blink{50%{opacity:.25}}
 .card[hidden]{display:none}.reset{display:block;margin:6px auto 0;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit}
+
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff4e0;color:#8a4b00;font-size:14px}
+@media(prefers-color-scheme:dark){.warn{background:#3a2a10;color:#ffcf8a}}
+.ask{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:14px;background:rgba(22,163,74,.1);border:2px solid #16a34a}
+.ask[hidden]{display:none}.ask b{font-size:15px}.ask button{padding:13px;border-radius:12px;border:1px solid var(--ln);background:rgba(127,127,127,.08);color:var(--tx);font:inherit;font-weight:800}
+.ask button.ok{background:#16a34a;border-color:#16a34a;color:#fff;font-size:16px}.ask button.no{color:#dc2626}.ask div{display:flex;gap:8px}.ask div button{flex:1}
+.done{margin-top:10px;padding:12px;border-radius:12px;font-weight:800;text-align:center}
 </style></head><body><main>
 <h1>📋 Atom Gestion — commandes avec photos</h1>
-<p class="note">🔴 Une commande pas encore vue s’affiche en rouge : appuie dessus pour voir les infos. Aperçu avec de fausses commandes. Ce que toi et Salima verrez dans « 🇩🇿 Commandes du site » et « 🇪🇺 Commandes de l'Europe ».</p>
+<p class="note">🔴 Une commande pas encore vue s’affiche en rouge : appuie dessus pour voir les infos. Puis appuie sur 📞 Appeler : il te demande ce que le client a répondu. Aperçu avec de fausses commandes. Ce que toi et Salima verrez dans « 🇩🇿 Commandes du site » et « 🇪🇺 Commandes de l'Europe ».</p>
 <button class="newbtn" data-for="c1"><span class="dot"></span><span class="nt"><b>🔴 NOUVELLE COMMANDE</b><small>#AT-1234 · Aujourd’hui 11:20 · 40 100 DA</small><em>👆 Appuie pour voir la commande</em></span><span class="go">›</span></button>
 <div class="card" id="c1" hidden><div class="r1"><span class="no">#AT-1234</span><span class="pill b">🆕 Nouvelle</span></div>
 <div class="name">Karim Benali</div><div class="ph">📞 <a href="#">0550 12 34 56</a></div>
@@ -39,7 +46,9 @@ ul{list-style:none;margin:6px 0;padding:0}li{display:flex;justify-content:space-
 <ul><li><span>🚚 Livraison</span><b>À domicile · 600 DA</b></li><li><span>📺 Appareil</span><b>TV</b></li><li><span>📞 2e numéro</span><b>0770 00 00 00</b></li></ul>
 <p class="where">📝 Appeler avant de livrer</p>
 <div class="tot"><span>Aujourd'hui 11:20</span><b>40 100 DA</b></div>
-<div class="btns"><a href="#">📞 Appeler</a><a class="w" href="#">💬 WhatsApp</a></div></div>
+<div class="btns"><a href="#" class="call">📞 Appeler</a><a class="w call" href="#">💬 WhatsApp</a></div>
+<p class="warn">⚠️ <b>Pas encore confirmée</b> — appelle le client, puis dis ce qu’il a répondu.</p>
+<div class="ask" hidden><b>📞 Le client a répondu ? Qu’est-ce qu’il a dit ?</b><button class="ok" data-st="✅ Confirmée — tu peux l’envoyer à DHD">✅ Il confirme la commande</button><div><button data-st="📵 Pas de réponse — rappelle plus tard">📵 Pas de réponse</button><button data-st="⏸ Reportée — à rappeler">⏸ Rappeler plus tard</button></div><button class="no" data-st="❌ Commande annulée">❌ Il annule la commande</button></div></div>
 <button class="newbtn eu" data-for="c2"><span class="dot"></span><span class="nt"><b>🔴 NOUVELLE COMMANDE 🇪🇺</b><small>#AT-1240 · Aujourd’hui 09:05 · 94 €</small><em>👆 Appuie pour voir la commande</em></span><span class="go">›</span></button>
 <div class="card eu" id="c2" hidden><div class="r1"><span class="no">#AT-1240</span><span class="pill e">🇪🇺 Europe</span><span class="pill g">💳 Payée</span></div>
 <div class="name">Sofia M.</div><div class="ph">📞 <a href="#">+32 470 12 34 56</a></div>
@@ -49,4 +58,7 @@ ul{list-style:none;margin:6px 0;padding:0}li{display:flex;justify-content:space-
 <div class="tot"><span>Aujourd'hui 09:05</span><b>94 €</b></div>
 <div class="btns"><a href="#">📞 Appeler</a><a class="w" href="#">💬 WhatsApp</a></div></div>
 <button class="reset" onclick="location.reload()">↻ Remettre les commandes en « pas vues »</button>
-</main><script>document.querySelectorAll(".newbtn").forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.for).hidden=false;b.remove();});</script></body></html>
+</main><script>document.querySelectorAll(".newbtn").forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.for).hidden=false;b.remove();});
+document.querySelectorAll(".call").forEach(a=>a.onclick=e=>{e.preventDefault();const c=a.closest(".card");c.querySelector(".warn").hidden=true;c.querySelector(".ask").hidden=false;});
+document.querySelectorAll(".ask button[data-st]").forEach(b=>b.onclick=()=>{const k=b.closest(".ask");const d=document.createElement("div");d.className="done";d.textContent=b.dataset.st;d.style.background=b.classList.contains("ok")?"#16a34a22":b.classList.contains("no")?"#dc262622":"#f59e0b22";k.replaceWith(d);});
+</script></body></html>
