@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoAtom App - aperçu v1.0</title>
+<style>
+:root{--bg:#07080f;--card:#151829;--tx:#fff;--mu:#9aa0bd;--ac:#7c5cff}
+.light{--bg:#eef0f8;--card:#fff;--tx:#14162a;--mu:#646a86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:14px;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button,input{font:inherit;background:var(--card);color:var(--tx);border:3px solid transparent;border-radius:14px;padding:12px;cursor:pointer;transition:transform .15s}
+button:focus,button:hover,input:focus{border-color:var(--ac);outline:0;transform:scale(1.04)}
+input{width:100%;margin:5px 0}.go,.on{background:var(--ac);color:#fff}
+.center{text-align:center;max-width:380px;margin:auto}.id{font:bold 34px monospace;margin:10px}.qr svg{width:170px;height:170px;border-radius:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tiles button{padding:44px 6px;font-size:20px}
+.cols{display:grid;grid-template-columns:1fr 2fr;gap:10px}.cols>div{display:flex;flex-direction:column;gap:6px}
+.screen{aspect-ratio:16/9;background:#000;color:#fff;border-radius:14px;display:grid;place-items:center;text-align:center}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.posters button{aspect-ratio:2/3;background:linear-gradient(160deg,var(--ac),#111);color:#fff}
+small{color:var(--mu)}@media(max-width:600px){.cols{grid-template-columns:1fr}}
+</style><body><main id="m"></main>
+<script>
+const QR=`<svg xmlns="http://www.w3.org/2000/svg" width="148" height="148" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h1m4 0h1m3 0h1m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h2m3 0h2m1 0h2m3 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m3 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m3 0h1m3 0h1m1 0h1m1 0h1m-23 1h1m5 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m-32 1h1m1 0h4m5 0h2m2 0h1m3 0h1m1 0h1m1 0h1m4 0h4m-31 1h1m1 0h1m2 0h1m3 0h1m4 0h4m1 0h3m2 0h2m1 0h1m1 0h2m-32 1h2m3 0h1m3 0h3m2 0h3m5 0h1m1 0h7m-29 1h3m1 0h2m2 0h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m3 0h2m-33 1h3m2 0h1m5 0h4m1 0h1m2 0h2m2 0h1m1 0h2m3 0h3m-33 1h1m2 0h2m1 0h3m2 0h1m1 0h1m6 0h3m2 0h3m3 0h1m-30 1h1m2 0h1m1 0h5m1 0h3m6 0h1m1 0h2m1 0h4m1 0h1m-31 1h2m1 0h2m1 0h1m2 0h4m2 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-32 1h2m2 0h1m7 0h1m1 0h1m2 0h4m1 0h1m2 0h1m2 0h4m-32 1h2m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m1 0h2m1 0h1m-33 1h2m1 0h3m1 0h1m2 0h1m4 0h2m1 0h3m1 0h1m2 0h2m1 0h4m-31 1h1m1 0h8m1 0h1m4 0h1m4 0h4m2 0h2m1 0h2m-33 1h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-30 1h1m3 0h1m1 0h3m2 0h1m3 0h1m1 0h2m3 0h1m3 0h1m2 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m1 0h1m5 0h2m3 0h3m1 0h2m1 0h1m1 0h1m1 0h3m-32 1h8m4 0h1m2 0h2m1 0h1m1 0h1m3 0h6m1 0h1m-24 1h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m3 0h4m4 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m1 0h2m3 0h1m2 0h1m2 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m3 0h1m2 0h1m1 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h4m3 0h5m1 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m2 0h3m1 0h2m-33 1h1m5 0h1m2 0h1m1 0h4m1 0h1m1 0h1m3 0h1m2 0h1m1 0h4m-31 1h7m1 0h1m2 0h2m4 0h1m5 0h2m2 0h1m3 0h1"/></g></svg>`,ID="STO-48K2-91",S={v:"sign",srv:0,cat:0,ch:0,name:"Ciné Box"},m=document.getElementById("m");
+const CATS=[["Sport",["Sport 1","Sport 2","Sport 3"]],["Info",["Info 1","Info 2"]],["Enfants",["Kids 1","Kids 2","Kids 3"]]];
+function go(v){S.v=v;draw()}
+const bar=t=>`<div class="top">${S.v=="home"?`<b>${S.name}</b>`:`<button onclick="go('home')">⬅ Retour</button>`}<b>${t}</b><span><small>Expire le 25/12/2027</small> <button onclick="document.body.classList.toggle('light')">☀/🌙</button></span></div>`;
+function draw(){
+ let h="";
+ if(S.v=="sign")h=`<div class="center"><h2>${S.name}</h2><p>Scannez pour vous inscrire avec votre téléphone</p><div class="qr">${QR}</div><p><button onclick="go('form')">📝 Remplir ici</button></p></div>`;
+ if(S.v=="form")h=`<div class="center"><h2>Inscription</h2><input id="a" placeholder="Prénom"><input id="b" placeholder="Nom"><input id="c" type="tel" placeholder="Téléphone"><button class="go" onclick="if(a.value&&b.value&&c.value.length>7)go('id');else alert('Remplissez les 3 champs')">Continuer</button></div>`;
+ if(S.v=="id")h=`<div class="center"><p>Votre ID</p><div class="id">${ID}</div><p><small>Donnez cet ID à votre vendeur. La TV démarre toute seule dès l'activation.</small></p><button onclick="window.open('https://wa.me/?text='+encodeURIComponent('Voici mon ID : '+ID))">💬 Envoyer mon ID</button> <button class="go" onclick="go('home')">▶ Simuler l'activation</button></div>`;
+ if(S.v=="home")h=bar("Accueil")+`<div class="tiles"><button onclick="go('live')">📡<br>Direct</button><button onclick="S.kind='Film';go('vod')">🎬<br>Films</button><button onclick="S.kind='Série';go('vod')">🍿<br>Séries</button><button onclick="go('set')">⚙️<br>Réglages</button></div>`;
+ if(S.v=="live"){const c=CATS[S.cat];h=bar("Direct")+`<p>${CATS.map((x,i)=>`<button class="${i==S.cat?"on":""}" onclick="S.cat=${i};S.ch=0;draw()">${x[0]}</button> `).join("")}</p><div class="cols"><div>${c[1].map((n,i)=>`<button class="${i==S.ch?"on":""}" onclick="S.ch=${i};draw()">${i+1}. ${n}</button>`).join("")}</div><div><div class="screen"><div>▶<br>${c[1][S.ch]}<br><small>lecteur vidéo</small></div></div></div></div>`}
+ if(S.v=="vod")h=bar(S.kind+"s")+`<div class="posters">${[1,2,3,4,5,6,7,8].map(i=>`<button onclick="S.title='${S.kind} ${i}';go('play')">${S.kind} ${i}</button>`).join("")}</div>`;
+ if(S.v=="play")h=bar(S.title)+`<div class="screen"><div>▶<br>${S.title}<br><small>lecteur vidéo</small></div></div>`;
+ if(S.v=="set")h=bar("Réglages")+`<p>Serveur</p><p>${[0,1].map(i=>`<button class="${i==S.srv?"on":""}" onclick="S.srv=${i};draw()">Serveur ${i+1}</button> `).join("")}</p><p><small>ID : ${ID} · Version 1.0</small></p><button onclick="alert('Vous avez la dernière version (1.0)')">⬇ Mettre à jour</button>`;
+ m.innerHTML=h;m.style.animation="none";m.offsetWidth;m.style.animation="";m.querySelector("button,input")?.focus();
+}
+addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const l=[...m.querySelectorAll("button")];l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus()}if((e.key=="Escape"||e.key=="Backspace")&&!["sign","form","id"].includes(S.v))go("home")});
+draw();
+</script></body></html>
