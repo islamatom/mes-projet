@@ -38,8 +38,8 @@ function draw(){
   h=`<div class="card"><h3>${S.v=="a"?"Admin":"Espace vendeur"}</h3><input id="code" type="password" inputmode="numeric" placeholder="Code (0000)"><button class="go" onclick="unlock()">Entrer</button></div>`;
  } else if(S.v=="v"){
   h=`<div class="card"><h3>💳 Mes crédits : ${S.vend[0].c}</h3><small>1 activation = 1 crédit</small></div>
-  ${actForm()}
   <div class="card"><h3>Mes clients (${S.cl.filter(c=>!c.v).length})</h3><input placeholder="🔍 Chercher : nom, téléphone ou ID" oninput="S.q=this.value;$('#list').innerHTML=clist()" value="${esc(S.q||"")}"><div id="list">${clist()}</div></div>
+  ${actForm()}
   <div class="card"><h3>🌐 Mes DNS</h3>${S.dns.map((d,k)=>`<div class="row"><small>${esc(d)}</small><button onclick="editDns(${k})">✏️</button></div>`).join("")}<input id="nd" placeholder="Nouveau DNS"><button class="go" onclick="addDns()">Ajouter</button></div>
   <div class="card"><h3>🎨 Ma marque</h3><input value="${esc(S.name)}" onchange="S.name=this.value;S.vend[0].n=this.value;draw()"><input type="color" value="${S.color}" onchange="S.color=this.value;draw()"></div>`;
  } else {
