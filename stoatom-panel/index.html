@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoAtom Panel - aperçu v1.4</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StoAtom Panel - aperçu v1.5</title>
 <style>
 :root{--bg:#0d0f1a;--card:#171a2b;--tx:#f2f3fa;--mu:#9aa0bd;--ac:#7c5cff;--bd:#272b42}
 .light,:root:has(body.light){--bg:#f3f4fa;--card:#fff;--tx:#15172a;--mu:#646a86;--bd:#e0e2ee}
@@ -17,7 +17,7 @@ small{color:var(--mu)}h3{margin:0 0 10px}
 .id{font:bold 28px monospace;letter-spacing:2px;margin:8px 0}
 .qr svg{width:150px;height:150px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles div{background:var(--ac);border-radius:12px;padding:22px 4px;animation:in .6s}
-</style><body><header><small style="width:100%">StoAtom Panel · v1.4</small>
+</style><body><header><small style="width:100%">StoAtom Panel · v1.5</small>
 <button data-v="tv">📺 TV client</button><button data-v="v">🧑‍💼 Vendeur</button><button data-v="a">👑 Admin</button>
 <button id="th" style="margin-left:auto">☀/🌙</button></header><main id="m"></main>
 <script>
@@ -50,7 +50,8 @@ function draw(){
 }
 function prof(){const p=$("#fp").value.trim(),n=$("#fn").value.trim(),t=$("#ft").value.trim();if(!p||!n||t.replace(/\D/g,"").length<8)return alert("Remplis le prénom, le nom et un numéro valide");S.prof={p,n,t};draw()}
 function who(){const i=$("#i").value.trim().toUpperCase();$("#who").innerHTML=i==ID&&S.prof?`<p>👤 <b>${esc(S.prof.p+" "+S.prof.n)}</b><br>📞 ${esc(S.prof.t)}</p>`:""}
-function clist(){const q=(S.q||"").toLowerCase();return S.cl.map((c,k)=>(S.v!="a"&&c.v)||!(c.n+c.t+c.id).toLowerCase().includes(q)?"":`<div style="padding:10px 0;border-bottom:1px solid var(--bd)"><b>🟢 ${esc(c.n)}</b><br><small>📞 ${esc(c.t||"—")} · ${esc(c.id)}${S.v=="a"?"<br>🧑‍💼 Vendeur : "+esc(c.v<0?"Admin":S.vend[c.v].n):""}</small>
+function match(c,q){const h=(c.n+" "+c.id).toLowerCase(),d=(c.t||"").replace(/\s/g,""),n=q.replace(/\s/g,"");return (/^\d+$/.test(n)&&d.includes(n))||q.split(/\s+/).every(w=>h.includes(w))}
+function clist(){const q=(S.q||"").toLowerCase();return S.cl.map((c,k)=>(S.v!="a"&&c.v)||!match(c,q)?"":`<div style="padding:10px 0;border-bottom:1px solid var(--bd)"><b>🟢 ${esc(c.n)}</b><br><small>📞 ${esc(c.t||"—")} · ${esc(c.id)}${S.v=="a"?"<br>🧑‍💼 Vendeur : "+esc(c.v<0?"Admin":S.vend[c.v].n):""}</small>
  ${c.acc.map((a,j)=>`<div class="row"><small>Serveur ${j+1} : ${esc(S.dns[a.d])}<br>👤 ${esc(a.u)}${S.v=="a"?" · 🔑 "+esc(a.p):""}</small><span><button onclick="S.ed={k:${k},j:${j}};draw()">✏️</button>${c.acc.length>1?` <button onclick="delAcc(${k},${j})">🗑</button>`:""}</span></div>${S.ed&&S.ed.k==k&&S.ed.j==j?form(a):""}`).join("")}
  ${S.ed&&S.ed.k==k&&S.ed.j<0?form({d:0,u:""}):`<button onclick="S.ed={k:${k},j:-1};draw()">➕ Ajouter un serveur</button>`} <button onclick="if(confirm('Supprimer ce client ?')){S.ed=null;free(${k})}">Supprimer</button></div>`).join("")||"<small>Aucun client</small>"}
 function form(a){return `<select id="ed">${S.dns.map((d,i)=>`<option value="${i}" ${i==a.d?"selected":""}>${esc(d)}</option>`).join("")}</select><input id="eu" placeholder="Username" value="${esc(a.u)}"><input id="ep" type="password" placeholder="Password"><button class="go" onclick="save()">Enregistrer</button>`}
