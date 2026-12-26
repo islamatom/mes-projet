@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px
 .sun::before{content:"";position:absolute;z-index:-1;width:440px;height:440px;left:50%;top:50%;margin:-220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,196,40,.55) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 69%);mask:radial-gradient(circle,#000 25%,transparent 69%);animation:tourne 40s linear infinite}
 .sun::after{content:"";position:absolute;z-index:-1;width:320px;height:320px;left:50%;top:50%;margin:-160px;border-radius:50%;background:radial-gradient(circle,#ffd94f 30%,rgba(255,217,79,0) 70%);animation:brille 4s ease-in-out infinite}
 .lever{opacity:0;transform:translateY(70px) scale(.8);transition:1.4s cubic-bezier(.2,.8,.3,1)}.vu .lever{opacity:1;transform:none}
-.halo{position:relative;width:230px;height:230px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);animation:flotte 6s ease-in-out infinite}
+.halo{position:relative;width:270px;height:270px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);animation:flotte 6s ease-in-out infinite}
 .halo::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(#ffd45c,#ff9fc2,#ffe58a,#c9a0e8,#ffd45c);z-index:-1;filter:blur(14px);opacity:.75;animation:tourne 12s linear infinite}
 .halo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 h1{font-size:2.7rem;color:var(--prune)}
