@@ -94,6 +94,12 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 .an2027 .millesime{font-size:5.6rem;line-height:1;margin-bottom:4px;background:linear-gradient(100deg,#ffe27a 30%,#fff 50%,#ffe27a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 3.5s linear infinite}
 .an2027 .btn{background:#fff;color:#8a2f72}
 @keyframes reflet{from{background-position:120% 0}to{background-position:-130% 0}}
+.col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.col.deux{grid-template-columns:repeat(2,1fr)}.col.un{grid-template-columns:1fr}
+.col>div{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:14px 8px;box-shadow:var(--shadow);line-height:1.45}
+.col i{font-style:normal;font-size:2rem;animation:flotte 4s ease-in-out infinite}
+.col b{color:var(--c);font-size:.98rem}.col small{color:var(--soft);font-size:.85rem}
+.colt{text-align:center;color:var(--prune);font-size:1.5rem;margin:24px 0 12px}
+@media(min-width:760px){.col.un{grid-template-columns:repeat(3,1fr)}.col.deux{grid-template-columns:repeat(4,1fr)}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.vu{opacity:1;transform:none}
 .modal{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:18px;display:none}
 .modal.on{display:block;animation:entre .3s}
@@ -160,6 +166,16 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
     </div>
   </div>
   <div class="chips"><span class="chip">Stress</span><span class="chip">Émotions</span><span class="chip">Confiance en soi</span><span class="chip">Concentration</span><span class="chip">Périodes de changement</span><span class="chip">Connaissance de soi</span></div>
+</section>
+
+<section id="colere" class="reveal">
+  <div class="deco">🍃 🍃 🍃</div><h2>Les visages de la colère</h2><p class="sub">Et vous, comment s'exprime la vôtre ?</p>
+<div class="col un"><div style="--c:#e4572e"><i>🔥</i><b>Extérieure</b><span>Un feu qui explose<br><small>Cris, gestes brusques</small></span></div><div style="--c:#2f7fd0"><i>💧</i><b>Intérieure</b><span>Une eau retenue<br><small>Culpabilité, repli</small></span></div><div style="--c:#b08a3c"><i>🌬️</i><b>Passive</b><span>Un vent caché<br><small>Sarcasme, distance</small></span></div></div>
+  <h3 class="colt">Autres nuances</h3>
+<div class="col "><div style="--c:#c0392b"><i>🌋</i><b>Chaude</b><small>Volcanique</small></div><div style="--c:#3b8ea5"><i>🏔️</i><b>Froide</b><small>Maîtrisée</small></div><div style="--c:#c9822b"><i>⏳</i><b>Longue</b><small>Persistante</small></div></div>
+  <h3 class="colt">Chemins d'expression</h3>
+<div class="col deux"><div style="--c:#d63b2f"><i>❗</i><b>Agressive</b><small>Directe</small></div><div style="--c:#d0872a"><i>🎭</i><b>Passive-agressive</b><small>Indirecte</small></div><div style="--c:#7b4bb0"><i>😬</i><b>Refoulée</b><small>Contenue</small></div><div style="--c:#4f9a4a"><i>🦋</i><b>Assertive</b><small>Constructive</small></div></div>
+  <p style="text-align:center;margin-top:22px"><a class="btn" href="#rdv">Apprivoiser ma colère</a></p>
 </section>
 
 <section id="tarifs" class="reveal">
