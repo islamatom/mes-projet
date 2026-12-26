@@ -84,6 +84,16 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 .bird svg{animation:aile .5s ease-in-out infinite alternate}
 @keyframes vole{0%{transform:translate(-60px,0);opacity:0}10%,80%{opacity:.75}100%{transform:translate(105vw,-45vh);opacity:0}}
 @keyframes aile{to{transform:scaleY(.6)}}
+.papi{position:fixed;z-index:2;pointer-events:none;opacity:.85;animation:papillon ease-in-out infinite}
+.papi .ail{animation:battre .35s ease-in-out infinite alternate}
+@keyframes battre{to{transform:scaleX(.3)}}
+@keyframes papillon{0%,100%{transform:translate(0,0) rotate(-10deg)}25%{transform:translate(22vw,-14vh) rotate(18deg)}50%{transform:translate(-8vw,-24vh) rotate(-16deg)}75%{transform:translate(-20vw,-6vh) rotate(12deg)}}
+.an2027{position:relative;overflow:hidden;text-align:center;border-radius:30px;padding:30px 22px 34px;background:linear-gradient(135deg,#5b2a7e,#b84a8e 55%,#f29a6b);color:#fff;box-shadow:var(--shadow)}
+.an2027 h2{color:#fff;margin-bottom:12px}
+.an2027 p{max-width:460px;margin:0 auto 20px}
+.an2027 .millesime{font-size:5.6rem;line-height:1;margin-bottom:4px;background:linear-gradient(100deg,#ffe27a 30%,#fff 50%,#ffe27a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 3.5s linear infinite}
+.an2027 .btn{background:#fff;color:#8a2f72}
+@keyframes reflet{from{background-position:120% 0}to{background-position:-130% 0}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.vu{opacity:1;transform:none}
 .modal{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:18px;display:none}
 .modal.on{display:block;animation:entre .3s}
@@ -97,7 +107,7 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 @keyframes tombe{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translateY(105vh) rotate(260deg);opacity:0}}
 @media(min-width:760px){.about{grid-template-columns:1fr 1.5fr;align-items:center}h1{font-size:3.6rem}}
 #apropos{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.lever{opacity:1;transform:none}*{animation:none!important}.reveal{opacity:1;transform:none}.bird{display:none}}
+@media(prefers-reduced-motion:reduce){.lever{opacity:1;transform:none}*{animation:none!important}.reveal{opacity:1;transform:none}.bird,.papi,.spark{display:none}}
 </style>
 </head>
 <body>
@@ -113,6 +123,15 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
   <p>Kinésiologie et soins énergétiques à Héron<br>Enfants · Ados · Adultes</p>
   <p class="quote">« Tout ce qui ne s'exprime pas s'imprime dans le corps »</p>
   <div class="actions"><a class="btn" href="#rdv">Prendre rendez-vous</a><a class="btn line" href="#apropos">Qui suis-je ?</a></div>
+</section>
+
+<section class="reveal an" style="padding-top:20px;padding-bottom:0">
+  <div class="an2027">
+    <p class="millesime serif">2027</p>
+    <h2>L'année où vous vous libérez</h2>
+    <p>Déposez ce qui pèse, gardez ce qui vous fait briller. Et si cette année, vous choisissiez <b>vous</b> ?</p>
+    <a class="btn" href="#rdv">🕊️ Je commence 2027 plus libre</a>
+  </div>
 </section>
 
 <section id="apropos" class="reveal">
@@ -224,9 +243,11 @@ const night=v=>{document.documentElement.classList.toggle('nuit',v);$('#mode').t
 night(store.get('fee-nuit',false));
 $('#mode').onclick=()=>{const v=!document.documentElement.classList.contains('nuit');night(v);store.set('fee-nuit',v)};
 
-for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';s.style.color=i%2?'#f5b800':'#f07aa8';s.textContent=i%3?'✦':'❀';s.style.cssText+=`left:${Math.random()*100}vw;font-size:${8+Math.random()*10}px;animation-duration:${11+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;document.body.append(s)}
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.style.color=i%2?'#f5b800':'#f07aa8';s.textContent=i%4?['🌸','🌼','🌺'][i%3]:'✦';s.style.cssText+=`left:${Math.random()*100}vw;font-size:${11+Math.random()*11}px;animation-duration:${11+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;document.body.append(s)}
 const BIRD='<svg viewBox="-70 -75 120 100" width="100%"><path fill="currentColor" d="M2 6C-6 -26 -30 -46 -62 -48C-46 -34 -40 -18 -36 0C-44 4 -56 6 -66 18C-46 18 -30 20 -20 16C-4 22 18 18 30 4L46 0L33 -5C30 -14 16 -14 12 -5C10 -32 22 -56 46 -70C16 -66 -4 -36 2 6Z"/></svg>';
-for(let i=0;i<6;i++){const s=document.createElement('span');s.className='bird';s.innerHTML=BIRD;s.style.cssText=`top:${25+Math.random()*65}vh;width:${20+Math.random()*22}px;color:${['#7b3aa0','#e05a92','#f0ab1e'][i%3]};animation-duration:${13+Math.random()*9}s;animation-delay:${i*2.6-3}s`;document.body.append(s)}
+for(let i=0;i<3;i++){const s=document.createElement('span');s.className='bird';s.innerHTML=BIRD;s.style.cssText=`top:${25+Math.random()*65}vh;width:${20+Math.random()*22}px;color:${['#7b3aa0','#e05a92','#f0ab1e'][i%3]};animation-duration:${13+Math.random()*9}s;animation-delay:${i*2.6-3}s`;document.body.append(s)}
+const PAP=(a,b)=>`<svg viewBox="-50 -40 100 80" width="100%"><g class="ail"><path fill="${a}" d="M-2 0C-10-30-45-42-47-22C-48-6-28 2-2 2ZM2 0C10-30 45-42 47-22C48-6 28 2 2 2Z"/><path fill="${b}" d="M-2 4C-30 2-40 20-28 30C-16 40-6 22-2 8ZM2 4C30 2 40 20 28 30C16 40 6 22 2 8Z"/></g><ellipse cy="3" rx="3" ry="18" fill="#5b2a7e"/><path d="M0-13Q-3-24-10-29M0-13Q3-24 10-29" stroke="#5b2a7e" stroke-width="2" fill="none"/></svg>`;
+[['#f4749f','#ffbe3d'],['#b06fd0','#f7a1bd'],['#ffb52e','#ff8fab'],['#e05a92','#8d4bb0'],['#ff9fc2','#ffd45c'],['#8d4bb0','#f4749f']].forEach((c,i)=>{const s=document.createElement('span');s.className='papi';s.innerHTML=PAP(...c);s.style.cssText=`top:${12+Math.random()*70}vh;left:${5+Math.random()*80}vw;width:${24+Math.random()*16}px;animation-duration:${14+Math.random()*10}s;animation-delay:${-i*3}s`;document.body.append(s)});
 const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('vu')),{threshold:.08});$$('.reveal').forEach(e=>io.observe(e));
 new IntersectionObserver(l=>$('#float').classList.toggle('off',l[0].isIntersecting)).observe($('#rdv'));
 
