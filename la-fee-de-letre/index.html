@@ -80,6 +80,10 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 .float{position:fixed;bottom:16px;left:16px;right:16px;z-index:15;max-width:360px;margin:auto;text-align:center;transition:transform .3s}
 .float.off{transform:translateY(140%)}
 .spark{position:fixed;top:-20px;z-index:1;pointer-events:none;color:var(--or);animation:tombe linear infinite}
+.bird{position:fixed;left:0;z-index:1;pointer-events:none;opacity:0;animation:vole linear infinite}
+.bird svg{animation:aile .5s ease-in-out infinite alternate}
+@keyframes vole{0%{transform:translate(-60px,0);opacity:0}10%,80%{opacity:.75}100%{transform:translate(105vw,-45vh);opacity:0}}
+@keyframes aile{to{transform:scaleY(.6)}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.vu{opacity:1;transform:none}
 .modal{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:18px;display:none}
 .modal.on{display:block;animation:entre .3s}
@@ -93,7 +97,7 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 @keyframes tombe{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translateY(105vh) rotate(260deg);opacity:0}}
 @media(min-width:760px){.about{grid-template-columns:1fr 1.5fr;align-items:center}h1{font-size:3.6rem}}
 #apropos{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.lever{opacity:1;transform:none}*{animation:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lever{opacity:1;transform:none}*{animation:none!important}.reveal{opacity:1;transform:none}.bird{display:none}}
 </style>
 </head>
 <body>
@@ -221,6 +225,8 @@ night(store.get('fee-nuit',false));
 $('#mode').onclick=()=>{const v=!document.documentElement.classList.contains('nuit');night(v);store.set('fee-nuit',v)};
 
 for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';s.style.color=i%2?'#f5b800':'#f07aa8';s.textContent=i%3?'✦':'❀';s.style.cssText+=`left:${Math.random()*100}vw;font-size:${8+Math.random()*10}px;animation-duration:${11+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;document.body.append(s)}
+const BIRD='<svg viewBox="-70 -75 120 100" width="100%"><path fill="currentColor" d="M2 6C-6 -26 -30 -46 -62 -48C-46 -34 -40 -18 -36 0C-44 4 -56 6 -66 18C-46 18 -30 20 -20 16C-4 22 18 18 30 4L46 0L33 -5C30 -14 16 -14 12 -5C10 -32 22 -56 46 -70C16 -66 -4 -36 2 6Z"/></svg>';
+for(let i=0;i<6;i++){const s=document.createElement('span');s.className='bird';s.innerHTML=BIRD;s.style.cssText=`top:${25+Math.random()*65}vh;width:${20+Math.random()*22}px;color:${['#7b3aa0','#e05a92','#f0ab1e'][i%3]};animation-duration:${13+Math.random()*9}s;animation-delay:${i*2.6-3}s`;document.body.append(s)}
 const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('vu')),{threshold:.08});$$('.reveal').forEach(e=>io.observe(e));
 new IntersectionObserver(l=>$('#float').classList.toggle('off',l[0].isIntersecting)).observe($('#rdv'));
 
