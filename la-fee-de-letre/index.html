@@ -94,12 +94,19 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
 .an2027 .millesime{font-size:5.6rem;line-height:1;margin-bottom:4px;background:linear-gradient(100deg,#ffe27a 30%,#fff 50%,#ffe27a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 3.5s linear infinite}
 .an2027 .btn{background:#fff;color:#8a2f72}
 @keyframes reflet{from{background-position:120% 0}to{background-position:-130% 0}}
-.col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.col.deux{grid-template-columns:repeat(2,1fr)}.col.un{grid-template-columns:1fr}
-.col>div{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:14px 8px;box-shadow:var(--shadow);line-height:1.45}
-.col i{font-style:normal;font-size:2rem;animation:flotte 4s ease-in-out infinite}
-.col b{color:var(--c);font-size:.98rem}.col small{color:var(--soft);font-size:.85rem}
-.colt{text-align:center;color:var(--prune);font-size:1.5rem;margin:24px 0 12px}
-@media(min-width:760px){.col.un{grid-template-columns:repeat(3,1fr)}.col.deux{grid-template-columns:repeat(4,1fr)}}
+#colere{position:relative;z-index:3;padding:30px 12px 40px}
+.affiche{max-width:640px;margin:0 auto;text-align:center;background:radial-gradient(circle at 50% 0,#fffef8,#fdf6e3);color:#3d3325;border:1px solid #eadfbd;border-radius:30px;padding:20px 14px 28px;box-shadow:0 18px 50px rgba(150,120,50,.18)}
+.br{display:block;width:100%;max-width:340px;margin:8px auto}.br.rev{transform:scaleX(-1)}
+.script{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.8rem;color:#56703a;line-height:1.1}.script.mid{color:#8a5a26;margin-bottom:14px}
+.affiche h2{font-size:3.6rem;letter-spacing:.06em;color:#a4542a;margin:0}
+.q{font-weight:600;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:22px;border-left:6px solid var(--c);padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(120,95,40,.09)}
+.affiche i{font-style:normal;display:grid;place-items:center;width:66px;height:66px;flex:none;border-radius:50%;font-size:2.1rem;background:radial-gradient(circle,var(--f) 55%,transparent 72%);animation:flotte 4s ease-in-out infinite}
+.row p{line-height:1.4}.row b{display:block;color:var(--c);font-size:1.15rem}.row em{display:block;font-style:normal;font-weight:600}.row small{color:#6f6450;font-size:.92rem}
+.tl{display:grid;gap:9px}.tl.trois{grid-template-columns:repeat(3,1fr)}.tl.deux{grid-template-columns:repeat(2,1fr)}
+.tl>div{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:18px;border-bottom:4px solid var(--c);padding:8px 4px 12px;line-height:1.4}
+.tl b{color:var(--c);font-size:.98rem}.tl small{color:#6f6450}
+.fin{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;margin:22px 10px 18px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.vu{opacity:1;transform:none}
 .modal{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:18px;display:none}
 .modal.on{display:block;animation:entre .3s}
@@ -129,6 +136,24 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
   <p>Kinésiologie et soins énergétiques à Héron<br>Enfants · Ados · Adultes</p>
   <p class="quote">« Tout ce qui ne s'exprime pas s'imprime dans le corps »</p>
   <div class="actions"><a class="btn" href="#rdv">Prendre rendez-vous</a><a class="btn line" href="#apropos">Qui suis-je ?</a></div>
+</section>
+
+<section id="colere">
+  <div class="affiche">
+    <svg class="br " viewBox="0 0 320 48" aria-hidden="true"><path d="M8 26Q90 16 160 24T312 22" fill="none" stroke="#a8864f" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="34" cy="14" rx="15" ry="6.5" transform="rotate(-28 34 14)" fill="#9cb26a"/><ellipse cx="62" cy="34" rx="15" ry="6.5" transform="rotate(28 62 34)" fill="#c3c77a"/><ellipse cx="90" cy="14" rx="15" ry="6.5" transform="rotate(-28 90 14)" fill="#7f9c58"/><ellipse cx="118" cy="34" rx="15" ry="6.5" transform="rotate(28 118 34)" fill="#9cb26a"/><ellipse cx="146" cy="14" rx="15" ry="6.5" transform="rotate(-28 146 14)" fill="#c3c77a"/><ellipse cx="174" cy="34" rx="15" ry="6.5" transform="rotate(28 174 34)" fill="#7f9c58"/><ellipse cx="202" cy="14" rx="15" ry="6.5" transform="rotate(-28 202 14)" fill="#9cb26a"/><ellipse cx="230" cy="34" rx="15" ry="6.5" transform="rotate(28 230 34)" fill="#c3c77a"/><ellipse cx="258" cy="14" rx="15" ry="6.5" transform="rotate(-28 258 14)" fill="#7f9c58"/><ellipse cx="286" cy="34" rx="15" ry="6.5" transform="rotate(28 286 34)" fill="#9cb26a"/></svg>
+    <p class="script">Les visages de la</p>
+    <h2>COLÈRE</h2>
+    <p class="q">Laquelle vous ressemble ?</p>
+    <div class="row" style="--c:#b8321f;--f:#ffdccb"><i>🔥</i><p><b>Colère extérieure</b><em>Un feu qui explose</em><small>Cris, gestes brusques</small></p></div><div class="row" style="--c:#1d63ad;--f:#d6eaff"><i>💧</i><p><b>Colère intérieure</b><em>Une eau retenue</em><small>Culpabilité, repli</small></p></div><div class="row" style="--c:#8a6a1f;--f:#fbedc4"><i>🌬️</i><p><b>Colère passive</b><em>Un vent caché</em><small>Sarcasme, distance</small></p></div>
+    <svg class="br " viewBox="0 0 320 48" aria-hidden="true"><path d="M8 26Q90 16 160 24T312 22" fill="none" stroke="#a8864f" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="34" cy="14" rx="15" ry="6.5" transform="rotate(-28 34 14)" fill="#9cb26a"/><ellipse cx="62" cy="34" rx="15" ry="6.5" transform="rotate(28 62 34)" fill="#c3c77a"/><ellipse cx="90" cy="14" rx="15" ry="6.5" transform="rotate(-28 90 14)" fill="#7f9c58"/><ellipse cx="118" cy="34" rx="15" ry="6.5" transform="rotate(28 118 34)" fill="#9cb26a"/><ellipse cx="146" cy="14" rx="15" ry="6.5" transform="rotate(-28 146 14)" fill="#c3c77a"/><ellipse cx="174" cy="34" rx="15" ry="6.5" transform="rotate(28 174 34)" fill="#7f9c58"/><ellipse cx="202" cy="14" rx="15" ry="6.5" transform="rotate(-28 202 14)" fill="#9cb26a"/><ellipse cx="230" cy="34" rx="15" ry="6.5" transform="rotate(28 230 34)" fill="#c3c77a"/><ellipse cx="258" cy="14" rx="15" ry="6.5" transform="rotate(-28 258 14)" fill="#7f9c58"/><ellipse cx="286" cy="34" rx="15" ry="6.5" transform="rotate(28 286 34)" fill="#9cb26a"/></svg>
+    <p class="script mid">Autres nuances</p>
+    <div class="tl trois"><div style="--c:#b8321f;--f:#ffdccb"><i>🌋</i><b>Chaude</b><small>Volcanique</small></div><div style="--c:#22738c;--f:#d5eef4"><i>🏔️</i><b>Froide</b><small>Maîtrisée</small></div><div style="--c:#a5641a;--f:#ffe7c2"><i>⏳</i><b>Longue</b><small>Persistante</small></div></div>
+    <svg class="br rev" viewBox="0 0 320 48" aria-hidden="true"><path d="M8 26Q90 16 160 24T312 22" fill="none" stroke="#a8864f" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="34" cy="14" rx="15" ry="6.5" transform="rotate(-28 34 14)" fill="#9cb26a"/><ellipse cx="62" cy="34" rx="15" ry="6.5" transform="rotate(28 62 34)" fill="#c3c77a"/><ellipse cx="90" cy="14" rx="15" ry="6.5" transform="rotate(-28 90 14)" fill="#7f9c58"/><ellipse cx="118" cy="34" rx="15" ry="6.5" transform="rotate(28 118 34)" fill="#9cb26a"/><ellipse cx="146" cy="14" rx="15" ry="6.5" transform="rotate(-28 146 14)" fill="#c3c77a"/><ellipse cx="174" cy="34" rx="15" ry="6.5" transform="rotate(28 174 34)" fill="#7f9c58"/><ellipse cx="202" cy="14" rx="15" ry="6.5" transform="rotate(-28 202 14)" fill="#9cb26a"/><ellipse cx="230" cy="34" rx="15" ry="6.5" transform="rotate(28 230 34)" fill="#c3c77a"/><ellipse cx="258" cy="14" rx="15" ry="6.5" transform="rotate(-28 258 14)" fill="#7f9c58"/><ellipse cx="286" cy="34" rx="15" ry="6.5" transform="rotate(28 286 34)" fill="#9cb26a"/></svg>
+    <p class="script mid">Chemins d'expression</p>
+    <div class="tl deux"><div style="--c:#b8321f;--f:#ffdccb"><i>❗</i><b>Agressive</b><small>Directe</small></div><div style="--c:#a5641a;--f:#ffe7c2"><i>🎭</i><b>Passive-agressive</b><small>Indirecte</small></div><div style="--c:#6a3a9c;--f:#ece0fa"><i>😬</i><b>Refoulée</b><small>Contenue</small></div><div style="--c:#35792f;--f:#ddf1d4"><i>🦋</i><b>Assertive</b><small>Constructive</small></div></div>
+    <p class="fin">La colère n'est pas un défaut : c'est un message. Écoutons-le ensemble.</p>
+    <a class="btn" href="#rdv">Apprivoiser ma colère</a>
+  </div>
 </section>
 
 <section class="reveal an" style="padding-top:20px;padding-bottom:0">
@@ -166,16 +191,6 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
     </div>
   </div>
   <div class="chips"><span class="chip">Stress</span><span class="chip">Émotions</span><span class="chip">Confiance en soi</span><span class="chip">Concentration</span><span class="chip">Périodes de changement</span><span class="chip">Connaissance de soi</span></div>
-</section>
-
-<section id="colere" class="reveal">
-  <div class="deco">🍃 🍃 🍃</div><h2>Les visages de la colère</h2><p class="sub">Et vous, comment s'exprime la vôtre ?</p>
-<div class="col un"><div style="--c:#e4572e"><i>🔥</i><b>Extérieure</b><span>Un feu qui explose<br><small>Cris, gestes brusques</small></span></div><div style="--c:#2f7fd0"><i>💧</i><b>Intérieure</b><span>Une eau retenue<br><small>Culpabilité, repli</small></span></div><div style="--c:#b08a3c"><i>🌬️</i><b>Passive</b><span>Un vent caché<br><small>Sarcasme, distance</small></span></div></div>
-  <h3 class="colt">Autres nuances</h3>
-<div class="col "><div style="--c:#c0392b"><i>🌋</i><b>Chaude</b><small>Volcanique</small></div><div style="--c:#3b8ea5"><i>🏔️</i><b>Froide</b><small>Maîtrisée</small></div><div style="--c:#c9822b"><i>⏳</i><b>Longue</b><small>Persistante</small></div></div>
-  <h3 class="colt">Chemins d'expression</h3>
-<div class="col deux"><div style="--c:#d63b2f"><i>❗</i><b>Agressive</b><small>Directe</small></div><div style="--c:#d0872a"><i>🎭</i><b>Passive-agressive</b><small>Indirecte</small></div><div style="--c:#7b4bb0"><i>😬</i><b>Refoulée</b><small>Contenue</small></div><div style="--c:#4f9a4a"><i>🦋</i><b>Assertive</b><small>Constructive</small></div></div>
-  <p style="text-align:center;margin-top:22px"><a class="btn" href="#rdv">Apprivoiser ma colère</a></p>
 </section>
 
 <section id="tarifs" class="reveal">
