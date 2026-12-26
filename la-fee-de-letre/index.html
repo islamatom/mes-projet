@@ -198,7 +198,7 @@ footer a{color:var(--prune);font-weight:700;text-decoration:none}
       <label for="adresse">Adresse</label><input id="adresse" autocomplete="street-address" placeholder="Rue, numéro, code postal, ville" required>
       <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" required>
       <label for="situation">Expliquez un peu votre situation</label><textarea id="situation" rows="4" placeholder="Ce que vous vivez en ce moment, ce que vous aimeriez améliorer… Quelques lignes suffisent." required></textarea>
-      <label class="check"><input type="checkbox" id="ok" required><span>J'accepte que Katty lise ces informations pour préparer la séance.</span></label>
+      <p class="test">Vos informations sont lues uniquement par Katty.</p>
       <div class="nav"><button class="btn line" type="button" data-go="1">Retour</button><button class="btn" type="submit">Envoyer ✨</button></div>
     </form>
     <div class="step" style="text-align:center">
@@ -274,7 +274,6 @@ $('#form').onsubmit=e=>{e.preventDefault();
   if(bad){$('#'+bad).focus();return $('#err').textContent='Il manque une information.'}
   if(v('tel').replace(/\D/g,'').length<9){$('#tel').focus();return $('#err').textContent='Vérifiez le numéro de téléphone.'}
   if(!$('#mail').checkValidity()){$('#mail').focus();return $('#err').textContent="Vérifiez l'adresse e-mail."}
-  if(!$('#ok').checked)return $('#err').textContent='Cochez la case avant d\'envoyer.';
   const r={sv,day,hr,prenom:v('prenom'),nom:v('nom'),enfant:sv===2?'':v('enfant'),tel:v('tel'),adresse:v('adresse'),mail:v('mail'),situation:v('situation')};
   dem.unshift(r);store.set('fee-rdv',dem);
   $('#recap').textContent=`${r.prenom}, votre demande pour le ${day} à ${hr} est notée.`;
