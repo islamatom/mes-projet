@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Yeston · aperçu</title>
+<style>
+:root{--bg:#0b1430;--card:#141f45;--txt:#f4f1e8;--mut:#a9b2d0;--acc:#e8d9b0;--on:#0b1430}
+html.jour{--bg:#f6f3ea;--card:#fff;--txt:#0b1430;--mut:#59627f;--acc:#0b1430;--on:#f6f3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,sans-serif;transition:background .4s,color .4s}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid #8883}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3em}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:10px 16px;background:var(--card);color:var(--txt)}
+button:active{transform:scale(.95)}
+.big{background:var(--acc);color:var(--on);font-weight:700;padding:14px 26px}
+section{max-width:900px;margin:auto;padding:40px 16px}
+.hero{text-align:center}
+.hero h1{font-size:clamp(34px,9vw,64px);line-height:1.1;margin:12px 0}
+.hero p{color:var(--mut);margin-bottom:22px}
+.fly{width:150px;animation:fly 4s ease-in-out infinite}
+@keyframes fly{50%{transform:translateY(-12px) rotate(-3deg)}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:16px;text-align:center;opacity:0;transform:translateY(30px);transition:.6s}
+.card.vu{opacity:1;transform:none}
+.card svg.h{width:80%;transition:transform .4s}.card:hover svg.h{transform:scale(1.06)}
+.tailles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.tailles button{padding:6px 11px;background:transparent;border:1px solid #8886;font-size:13px}
+.tailles button.sel{background:var(--acc);color:var(--on)}
+.prix{font-size:22px;font-weight:800;margin-bottom:10px}
+#pan{position:fixed;inset:auto 0 0 0;max-height:85vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px;z-index:10;transform:translateY(105%);transition:.4s;box-shadow:0 -10px 40px #0006}
+#pan.open{transform:none}
+.l{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #8883}
+input,select{width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1px solid #8886;background:var(--bg);color:var(--txt);font:inherit}
+.note{color:var(--mut);font-size:13px;text-align:center}
+footer{padding:30px 16px 60px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="logo">YESTON</div><div><button id="mode" aria-label="Mode jour ou nuit">☀</button> <button id="voir">🛒 <b id="n">0</b></button></div></header>
+<section class="hero">
+<svg class="fly" viewBox="0 0 200 130" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cigogne"><path d="M70 72C90 58 118 62 132 66C145 48 150 30 165 28c8-1 12 5 9 10c-12 4-14 22-24 36c-14 18-52 20-80-2L30 84l22-18z"/><path d="M174 32l22 8-24 1"/><path d="M84 66C74 34 52 16 20 12c14 14 16 24 30 30c-10 0-16-2-22-4c10 18 28 24 44 28"/><path d="M92 86l-8 36M112 87l6 35"/></svg>
+<h1>Porte ton envol.</h1>
+<p>Hoodies Yeston · XS à XXL · livraison en Europe et en Algérie</p>
+<a href="#col"><button class="big">Voir la collection</button></a>
+</section>
+<section id="col"><div class="grid" id="g"></div><p class="note" style="margin-top:18px">Aperçu : modèles, prix et logo provisoires.</p></section>
+<footer class="note">© Yeston · yeston.be</footer>
+<div id="pan"><div class="l"><b>Mon panier</b><button id="fermer">✕</button></div><div id="items"></div>
+<form id="f"><input required placeholder="Nom et prénom" autocomplete="off"><input required placeholder="Téléphone" inputmode="tel" autocomplete="off"><input required placeholder="Adresse de livraison" autocomplete="off">
+<select aria-label="Pays"><option>Belgique</option><option>France</option><option>Autre pays d'Europe</option><option>Algérie</option></select>
+<p style="margin:14px 0;text-align:center"><button class="big">Payer en ligne · <span id="tot">0 €</span></button></p></form>
+<p class="note" id="msg"></p></div>
+<script>
+const P=[["Hoodie Cigogne · Bleu nuit","#1b2a5c","#e8d9b0"],["Hoodie Cigogne · Noir","#17171b","#f4f1e8"],["Hoodie Cigogne · Crème","#e9e0c8","#1b2a5c"]],prix=49,T=["XS","S","M","L","XL","XXL"],C=[];
+const $=id=>document.getElementById(id);
+const hoodie=(c,a)=>`<svg class="h" viewBox="0 0 220 220" aria-hidden="true"><path d="M75 35c5-25 65-25 70 0l35 18 28 90-30 10-18-48v100H60V105l-18 48-30-10 28-90z" fill="${c}" stroke="#8887" stroke-width="2"/><path d="M75 35c2 45 68 45 70 0c-12-14-58-14-70 0z" fill="#0004"/><path d="M75 155h70l14 35H61z" fill="#0002"/><path d="M98 63v35M122 63v35" stroke="${a}" stroke-width="3"/><path d="M85 122q18-6 30 0q8-20 20-18l12 4-13 1q-6 22-18 24q-14 6-31-11zM98 122q-6-18-24-22q12 14 14 22M106 131l-3 17M116 130l4 18" fill="none" stroke="${a}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+P.forEach(([nom,c,a])=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=hoodie(c,a)+`<h3>${nom}</h3><div class="tailles">${T.map(t=>`<button>${t}</button>`).join('')}</div><div class="prix">${prix} €</div><button class="big add">Ajouter au panier</button>`;
+let taille;d.querySelectorAll('.tailles button').forEach(b=>b.onclick=()=>{taille=b.textContent;d.querySelectorAll('.tailles button').forEach(x=>x.classList.toggle('sel',x===b))});
+const add=d.querySelector('.add');add.onclick=()=>{if(!taille){add.textContent='Choisis ta taille 👆'}else{C.push([nom,taille]);maj();add.textContent='Ajouté ✓'}setTimeout(()=>add.textContent='Ajouter au panier',1500)};
+$('g').append(d)});
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('vu')));document.querySelectorAll('.card').forEach(c=>io.observe(c));
+function maj(){$('n').textContent=C.length;$('tot').textContent=C.length*prix+' €';$('msg').textContent='';
+$('items').innerHTML=C.map(([n,t],i)=>`<div class="l"><span>${n} · ${t}</span><span>${prix} € <button data-i="${i}" aria-label="Retirer">🗑</button></span></div>`).join('')||'<p class="note">Ton panier est vide.</p>'}
+$('items').onclick=e=>{const b=e.target.closest('button');if(b){C.splice(b.dataset.i,1);maj()}};
+$('voir').onclick=()=>$('pan').classList.add('open');$('fermer').onclick=()=>$('pan').classList.remove('open');
+$('f').onsubmit=e=>{e.preventDefault();$('msg').textContent=C.length?"Aperçu : aucun paiement et aucune donnée envoyée.":"Ajoute d'abord un hoodie."};
+const h=document.documentElement,mode=j=>{h.classList.toggle('jour',j);$('mode').textContent=j?'🌙':'☀'};
+try{mode(localStorage.yj==='1')}catch(e){}
+$('mode').onclick=()=>{const j=!h.classList.contains('jour');mode(j);try{localStorage.yj=j?'1':'0'}catch(e){}};
+maj();
+</script></body></html>
